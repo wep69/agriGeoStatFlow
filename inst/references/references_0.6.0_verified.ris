@@ -1,0 +1,61 @@
+TY  - JOUR
+AU  - Pebesma, Edzer J.
+TI  - Multivariable geostatistics in S: the gstat package
+JO  - Computers & Geosciences
+PY  - 2004
+VL  - 30
+IS  - 7
+SP  - 683
+EP  - 691
+DO  - 10.1016/j.cageo.2004.03.012
+ER  -
+
+TY  - CPAPER
+AU  - Brenning, Alexander
+TI  - Spatial cross-validation and bootstrap for the assessment of prediction rules in remote sensing: the R package sperrorest
+T2  - 2012 IEEE International Geoscience and Remote Sensing Symposium
+PY  - 2012
+SP  - 5372
+EP  - 5375
+DO  - 10.1109/IGARSS.2012.6352393
+ER  -
+
+TY  - JOUR
+AU  - Roberts, David R.
+AU  - Bahn, Volker
+AU  - Ciuti, Simone
+AU  - Boyce, Mark S.
+AU  - Elith, Jane
+AU  - Guillera-Arroita, Gurutzeta
+AU  - Hauenstein, Severin
+AU  - Lahoz-Monfort, José J.
+AU  - Schröder, Boris
+AU  - Thuiller, Wilfried
+AU  - Warton, David I.
+AU  - Wintle, Brendan A.
+AU  - Hartig, Florian
+AU  - Dormann, Carsten F.
+TI  - Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure
+JO  - Ecography
+PY  - 2017
+VL  - 40
+IS  - 8
+SP  - 913
+EP  - 929
+DO  - 10.1111/ecog.02881
+ER  -
+
+TY  - JOUR
+AU  - Meyer, Hanna
+AU  - Reudenbach, Christoph
+AU  - Hengl, Tomislav
+AU  - Katurji, Marwan
+AU  - Nauss, Thomas
+TI  - Improving performance of spatio-temporal machine learning models using forward feature selection and target-oriented validation
+JO  - Environmental Modelling & Software
+PY  - 2018
+VL  - 101
+SP  - 1
+EP  - 9
+DO  - 10.1016/j.envsoft.2017.12.001
+ER  -

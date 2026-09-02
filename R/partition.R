@@ -1,0 +1,5 @@
+#' Create compact spatial partitions
+#' @export
+gs_partition <- function(data, n_groups, min_n=1L, compact=TRUE, seed=NULL) {
+  data<-.gs_point_sf(data,"gs_partition()");n_groups<-as.integer(n_groups);min_n<-as.integer(min_n);if(length(n_groups)!=1L||n_groups<2L||n_groups>nrow(data)).gs_abort("`n_groups` must be between 2 and the number of observations.","agrigeostat_error_design");if(min_n<1L||n_groups*min_n>nrow(data)).gs_abort("`min_n` is incompatible with the requested number of groups.","agrigeostat_error_design");if(!is.null(seed))set.seed(seed);X<-scale(.gs_coords(data));km<-stats::kmeans(X,centers=n_groups,nstart=if(compact)20 else 1,iter.max=100);tab<-table(km$cluster);if(any(tab<min_n)).gs_abort("Compact partitioning produced a group smaller than `min_n`; reduce n_groups or min_n.","agrigeostat_error_design");assignment<-as.integer(km$cluster);groups<-split(seq_len(nrow(data)),assignment);GeoStatPartition(train=data,test=data,assignment=assignment,scheme="compact_partition",seed=as.numeric(seed%||%numeric()),metadata=list(groups=groups,centers=km$centers,sizes=as.integer(tab),compact=isTRUE(compact)))
+}

@@ -1,0 +1,41 @@
+TY  - JOUR
+AU  - Gräler, Benedikt
+AU  - Pebesma, Edzer
+AU  - Heuvelink, Gerard B. M.
+TI  - Spatio-Temporal Interpolation using gstat
+JO  - The R Journal
+PY  - 2016
+VL  - 8
+IS  - 1
+SP  - 204
+EP  - 218
+DO  - 10.32614/RJ-2016-014
+ER  - 
+
+TY  - JOUR
+AU  - Pebesma, Edzer
+TI  - spacetime: Spatio-Temporal Data in R
+JO  - Journal of Statistical Software
+PY  - 2012
+VL  - 51
+IS  - 7
+SP  - 1
+EP  - 30
+DO  - 10.18637/jss.v051.i07
+ER  - 
+
+TY  - JOUR
+AU  - Gasch, Caley K.
+AU  - Hengl, Tomislav
+AU  - Gräler, Benedikt
+AU  - Meyer, Hanna
+AU  - Magney, Troy S.
+AU  - Brown, David J.
+TI  - Spatio-temporal interpolation of soil water, temperature, and electrical conductivity in 3D + T: The Cook Agronomy Farm data set
+JO  - Spatial Statistics
+PY  - 2015
+VL  - 14
+SP  - 70
+EP  - 90
+DO  - 10.1016/j.spasta.2015.04.001
+ER  - 

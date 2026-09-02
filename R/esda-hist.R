@@ -1,0 +1,3 @@
+#' Histogram and summary statistics
+#' @export
+gs_hist <- function(data,response,bins=12,transform="none") {data<-.gs_point_sf(data,"gs_hist()");q<-rlang::enquo(response);r<-.gs_col_name(data,q);x<-data[[r]];if(!is.numeric(x)) .gs_abort("Response must be numeric.","agrigeostat_error_esda");summ<-tibble::tibble(n=sum(is.finite(x)),mean=mean(x,na.rm=TRUE),median=stats::median(x,na.rm=TRUE),sd=stats::sd(x,na.rm=TRUE),q1=stats::quantile(x,.25,na.rm=TRUE),q3=stats::quantile(x,.75,na.rm=TRUE));p<-ggplot2::ggplot(data.frame(value=x),ggplot2::aes(x=.data$value))+ggplot2::geom_histogram(bins=bins)+ggplot2::labs(x=r,y="Count");list(summary=summ,plot=p)}

@@ -1,0 +1,3 @@
+#' Convenience interpolation fit
+#' @export
+gs_interpolate <- function(data,response,method=c("ok","sk","uk","block","idw"),variogram="auto",engine="gstat",geometry=NULL,neighborhood=NULL,covariates=NULL,...){method<-match.arg(method);if(is.null(geometry))geometry<-geom_2d();if(is.null(neighborhood))neighborhood<-nb();v<-if(is.character(variogram)&&length(variogram)==1L&&variogram=="auto")NULL else variogram;q<-rlang::enquo(response);r<-.gs_col_name(data,q);sp<-gs_spec(data,r,covariates=covariates,geometry=geometry,variogram=v,neighborhood=neighborhood,engine=engine,method=method,...);gs_fit(sp)}

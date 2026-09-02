@@ -1,0 +1,3 @@
+#' Diagnose a fitted model or CV object
+#' @export
+gs_diagnostics <- function(object){if(.gs_is_s7(object,GeoStatFit)){cv<-try(gs_cv(object),silent=TRUE);checks<-list(engine=object@engine,method=object@method,crs=gs_crs_check(object@data,TRUE,"return"),variogram=object@variogram_fit@diagnostics%||%list(),cv_ok=!inherits(cv,"try-error"));details<-if(inherits(cv,"try-error"))list(cv_error=as.character(cv)) else list(cv=cv)}else if(.gs_is_s7(object,GeoStatCV)){checks<-list(n=object@metadata$n,metrics=object@metrics);details<-list(predictions=object@predictions)}else .gs_abort("Unsupported diagnostics object.","agrigeostat_error_diagnostics");GeoStatDiagnostics(checks=checks,details=details,context=class(object)[1])}

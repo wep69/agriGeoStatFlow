@@ -1,0 +1,42 @@
+# R build artifacts
+*.tar.gz
+*.zip
+*.Rcheck/
+*.Rproj.user/
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Validation subfolders (local only, not versioned) — keep reports and releases for provenance
+_validation/builds/
+_validation/checks/
+_validation/libraries/
+_validation/logs/
+_validation/pkgdown-staging/
+_validation/work/
+# _validation/reports/  # keep reports
+# _validation/releases/ # keep SHA sums and manifests
+
+# pkgdown site (gh-pages branch holds site)
+docs/
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+
+# Rstudio
+*.Rproj
+
+# Backup and temp
+*~
+*.bak
+*.tmp
+*.log
+
+# Cheatsheet (future tutorial, not in tarball)
+cheatsheet/
+
+# Env
+.env

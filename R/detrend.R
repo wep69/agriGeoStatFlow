@@ -1,0 +1,4 @@
+.gs_poly_rhs<-function(order){if(order==1L)".x + .y" else if(order==2L)".x + .y + I(.x^2) + I(.x*.y) + I(.y^2)" else ".x + .y + I(.x^2) + I(.x*.y) + I(.y^2) + I(.x^3) + I(.x^2*.y) + I(.x*.y^2) + I(.y^3)"}
+#' Detrend a spatial response
+#' @export
+gs_detrend <- function(data,response,formula=NULL,order=1L,keep_trend=TRUE){data<-.gs_point_sf(data,"gs_detrend()");q<-rlang::enquo(response);r<-.gs_col_name(data,q);order<-as.integer(order);if(!order%in%1:3).gs_abort("`order` must be 1, 2 or 3.","agrigeostat_error_transform");xy<-.gs_coords(data);fr<-sf::st_drop_geometry(data);fr$.x<-xy[,1];fr$.y<-xy[,2];if(is.null(formula))formula<-stats::as.formula(paste(r,"~",.gs_poly_rhs(order)));fit<-stats::lm(formula,data=fr);tr<-as.numeric(stats::predict(fit,newdata=fr));res<-as.numeric(data[[r]]-tr);out<-data;if(keep_trend){out[[paste0(r,"_trend")]]<-tr;out[[paste0(r,"_residual")]]<-res};GeoStatDetrend(data=out,model=fit,trend=tr,residuals=res,response=r,formula=formula)}

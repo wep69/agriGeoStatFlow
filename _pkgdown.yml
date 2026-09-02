@@ -1,0 +1,184 @@
+url: https://wep69.github.io/agriGeoStatFlow/
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2c7a3f"
+    border-radius: 0.4rem
+
+navbar:
+  title: agriGeoStatFlow
+  bg: dark
+  structure:
+    left:  [intro, reference, articles, tutorials, news]
+    right: [search, github]
+  components:
+    intro: "Get started"
+    reference: "Reference"
+    articles: "Articles"
+    tutorials:
+      text: Tutorials
+      href: articles/v00-foundations-to-advanced-tutorial.html
+    news: "Changelog"
+
+reference:
+  - title: "Data and Geometry"
+    contents:
+      - gs_data
+      - gs_validate_data
+      - gs_crs_check
+      - geom_2d
+      - gs_spec
+      - vgm_spec
+      - nb
+      - aniso
+  - title: "Exploratory and Variography"
+    contents:
+      - gs_esda
+      - gs_hist
+      - gs_qq
+      - gs_voronoi
+      - gs_trend
+      - gs_vario_cloud
+      - gs_variogram
+      - gs_fit_variogram
+  - title: "Fitting and Prediction"
+    contents:
+      - gs_fit
+      - gs_predict
+      - gs_interpolate
+      - gs_cv
+      - gs_compare
+      - gs_diagnostics
+      - gs_prediction_grid
+  - title: "Transformations and Detrending"
+    contents:
+      - transform_spec
+      - nst_options
+      - gs_transform
+      - decluster
+      - gs_decluster
+      - gs_detrend
+      - meas_error
+  - title: "Deterministic Interpolation"
+    contents:
+      - gs_idw
+      - gs_polynomial
+      - gs_rbf
+  - title: "Sampling Design"
+    contents:
+      - sampling_spec
+      - gs_inclusion_probs
+      - gs_sample
+      - gs_balance
+      - gs_partition
+      - gs_next_campaign
+  - title: "Multivariate and Advanced Kriging"
+    contents:
+      - gs_cross_variogram
+      - gs_lmc
+      - gs_interpolate_multi
+      - gs_indicator
+      - gs_probability
+      - gs_disjunctive
+      - gs_check_bivariate
+  - title: "3D Soil Geostatistics"
+    contents:
+      - geom_3d
+      - dirs_3d
+      - aniso_3d
+      - depth_function
+      - gs_depth_standardise
+      - gs_validate_3d
+      - gs_voxel_grid
+      - gs_slice
+      - gs_section
+      - gs_write_ncdf
+  - title: "Spatiotemporal"
+    contents:
+      - st_spec
+      - st_cov
+      - gs_variogram_st
+      - gs_fit_st
+      - gs_predict_st
+      - gs_temporal_grid
+  - title: "Simulation, Resampling and Uncertainty"
+    contents:
+      - spcv_blocks
+      - spcv_kmeans
+      - spcv_buffer
+      - spcv_ltlo
+      - gs_simulate
+      - gs_bootstrap
+      - gs_uncertainty
+  - title: "Bayesian"
+    contents:
+      - prior_spec
+      - mesh_auto
+      - gs_bayes
+      - gs_prior_predictive
+      - gs_posterior_predict
+      - gs_pp_check
+      - gs_loo
+      - gs_bayes_diagnostics
+  - title: "Geo-ML"
+    contents:
+      - ml_ranger
+      - gs_ml
+      - gs_ml_tune
+      - gs_residual_kriging
+      - gs_aoa
+      - gs_explain
+  - title: "Automation and Provenance"
+    contents:
+      - auto_search
+      - gs_auto
+      - gs_rank_models
+      - geostat_engines
+      - gs_py_status
+      - gs_py_install
+      - gs_provenance
+  - title: "Publication and Reproducibility"
+    contents:
+      - gs_table
+      - gs_plot
+      - gs_report
+      - gs_reproducibility_bundle
+      - gs_tour
+      - gs_capabilities
+
+articles:
+  - title: "Foundations to Advanced"
+    contents:
+      - v00-foundations-to-advanced-tutorial
+      - v01-data-geometry-crs-units
+      - v02-esda-and-spatial-structure
+      - v03-variography-basic-to-advanced
+      - v04-deterministic-and-classical-kriging
+      - v05-transformations-declustering-detrending
+      - v06-validation-comparison-neighborhoods
+      - v07-spatial-sampling-design
+      - v08-multivariate-advanced-kriging
+      - v09-soil-geostatistics-3d
+      - v10-spatiotemporal-geostatistics
+      - v11-simulation-resampling-uncertainty
+      - v12-bayesian-model-based-geostatistics
+      - v13-geo-machine-learning
+      - v14-automation-python-provenance
+      - v15-publication-reproducibility-teaching
+      - v98-api-example-catalog
+
+authors:
+  Walter Esfrain Pereira:
+    href: https://orcid.org/0000-0003-1085-0191
+  Magali Haidee Pereira Martinez:
+    href: https://orcid.org/0009-0009-5419-959X
+
+home:
+  links:
+    - text: "Report a bug"
+      href: https://github.com/wep69/agriGeoStatFlow/issues
+    - text: "Browse source"
+      href: https://github.com/wep69/agriGeoStatFlow
+
+development:
+  mode: auto

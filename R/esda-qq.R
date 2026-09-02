@@ -1,0 +1,3 @@
+#' Normal or general QQ diagnostic
+#' @export
+gs_qq <- function(data,response,against="normal") {data<-.gs_point_sf(data,"gs_qq()");q<-rlang::enquo(response);r<-.gs_col_name(data,q);x<-sort(data[[r]][is.finite(data[[r]])]);if(is.character(against)&&length(against)==1L&&against=="normal"){theo<-stats::qnorm(stats::ppoints(length(x)));df<-data.frame(theoretical=theo,observed=x)}else{y<-if(is.character(against)&&length(against)==1L&&against%in%names(data))data[[against]] else against;y<-sort(y[is.finite(y)]);p<-seq(.01,.99,length.out=min(length(x),length(y)));df<-data.frame(theoretical=stats::quantile(y,p),observed=stats::quantile(x,p))};ggplot2::ggplot(df,ggplot2::aes(x=.data$theoretical,y=.data$observed))+ggplot2::geom_point()+ggplot2::geom_abline(slope=1,intercept=0)}

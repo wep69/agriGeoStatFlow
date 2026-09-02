@@ -1,0 +1,17 @@
+citHeader("To cite agriGeoStatFlow in publications, use:")
+
+bibentry(
+  bibtype = "Manual",
+  title = "agriGeoStatFlow: Unified Geostatistical Workflows for Agronomy",
+  author = c(
+    person("Walter Esfrain", "Pereira"),
+    person("Magali Haidee", "Pereira Martinez")
+  ),
+  year = "2026",
+  note = "R package version 1.0.0",
+  textVersion = paste(
+    "Pereira WE, Pereira Martinez MH (2026).",
+    "agriGeoStatFlow: Unified Geostatistical Workflows for Agronomy.",
+    "R package version 1.0.0."
+  )
+)

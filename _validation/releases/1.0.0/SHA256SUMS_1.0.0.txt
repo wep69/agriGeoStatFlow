@@ -1,0 +1,3 @@
+accdfb69bc95c63a140e8d0fbd4db73ac1f2594acebab470b3e2f8278b6d79dc  agriGeoStatFlow_1.0.0.tar.gz
+913f95e701e569eded9e23a0cec54e51803c0928779dc4ad47d9cdd18cb6d9eb  agriGeoStatFlow_1.0.0.zip
+7a4595fd0ec20e0c5660516954e17d4ea2275c95ecbf3fd80cd5c1a0eaac9fd8  FREEZE_MANIFEST_1.0.0.md

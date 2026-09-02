@@ -1,0 +1,102 @@
+TY  - JOUR
+AU  - Pebesma, Edzer J.
+TI  - Multivariable geostatistics in S: the gstat package
+JO  - Computers & Geosciences
+PY  - 2004
+VL  - 30
+IS  - 7
+SP  - 683
+EP  - 691
+DO  - 10.1016/j.cageo.2004.03.012
+ER  -
+
+TY  - JOUR
+AU  - Gräler, Benedikt
+AU  - Pebesma, Edzer
+AU  - Heuvelink, Gerard
+TI  - Spatio-Temporal Interpolation using gstat
+JO  - The R Journal
+PY  - 2016
+VL  - 8
+IS  - 1
+SP  - 204
+EP  - 218
+DO  - 10.32614/RJ-2016-014
+ER  -
+
+TY  - JOUR
+AU  - Box, George E. P.
+AU  - Cox, David R.
+TI  - An Analysis of Transformations
+JO  - Journal of the Royal Statistical Society: Series B (Methodological)
+PY  - 1964
+VL  - 26
+IS  - 2
+SP  - 211
+EP  - 243
+DO  - 10.1111/j.2517-6161.1964.tb00553.x
+ER  -
+
+TY  - COMP
+AU  - Nychka, Douglas
+AU  - Furrer, Reinhard
+AU  - Paige, John
+AU  - Sain, Stephan
+TI  - fields: Tools for Spatial Data
+DO  - 10.5065/D6W957CT
+N1  - Persistent software reference; current package versions may be newer than the DOI-archived release.
+ER  -
+
+TY  - JOUR
+AU  - Stevens, Don L.
+AU  - Olsen, Anthony R.
+TI  - Spatially Balanced Sampling of Natural Resources
+JO  - Journal of the American Statistical Association
+PY  - 2004
+VL  - 99
+IS  - 465
+SP  - 262
+EP  - 278
+DO  - 10.1198/016214504000000250
+ER  -
+
+TY  - JOUR
+AU  - Grafström, Anton
+AU  - Lundström, Niklas L. P.
+AU  - Schelin, Lina
+TI  - Spatially Balanced Sampling through the Pivotal Method
+JO  - Biometrics
+PY  - 2012
+VL  - 68
+IS  - 2
+SP  - 514
+EP  - 520
+DO  - 10.1111/j.1541-0420.2011.01699.x
+ER  -
+
+TY  - JOUR
+AU  - Minasny, Budiman
+AU  - McBratney, Alex B.
+TI  - A conditioned Latin hypercube method for sampling in the presence of ancillary information
+JO  - Computers & Geosciences
+PY  - 2006
+VL  - 32
+IS  - 9
+SP  - 1378
+EP  - 1388
+DO  - 10.1016/j.cageo.2005.12.009
+ER  -
+
+TY  - CHAP
+AU  - Ortiz, Julián M.
+AU  - Oz, Bora
+AU  - Deutsch, Clayton V.
+TI  - A Step by Step Guide to Bi-Gaussian Disjunctive Kriging
+T2  - Geostatistics Banff 2004
+PY  - 2005
+VL  - 2
+SP  - 1097
+EP  - 1102
+PB  - Springer
+DO  - 10.1007/978-1-4020-3610-1_114
+ER  -

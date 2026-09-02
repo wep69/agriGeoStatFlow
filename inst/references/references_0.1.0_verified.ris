@@ -1,0 +1,27 @@
+TY  - JOUR
+AU  - Pebesma, Edzer J.
+TI  - Multivariable geostatistics in S: the gstat package
+JO  - Computers & Geosciences
+PY  - 2004
+VL  - 30
+IS  - 7
+SP  - 683
+EP  - 691
+DO  - 10.1016/j.cageo.2004.03.012
+UR  - https://doi.org/10.1016/j.cageo.2004.03.012
+ER  -
+
+TY  - JOUR
+AU  - Gräler, Benedikt
+AU  - Pebesma, Edzer
+AU  - Heuvelink, Gerard
+TI  - Spatio-Temporal Interpolation using gstat
+JO  - The R Journal
+PY  - 2016
+VL  - 8
+IS  - 1
+SP  - 204
+EP  - 218
+DO  - 10.32614/RJ-2016-014
+UR  - https://doi.org/10.32614/RJ-2016-014
+ER  -

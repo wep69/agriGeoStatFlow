@@ -1,0 +1,94 @@
+Package: agriGeoStatFlow
+Type: Package
+Title: Unified Geostatistical Workflows for Agronomy
+Version: 1.0.0
+Authors@R: c(
+    person("Walter Esfrain", "Pereira", email = "walterufpb@yahoo.com.br",
+           role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0003-1085-0191")),
+    person("Magali Haidee", "Pereira Martinez", role = "aut",
+           comment = c(ORCID = "0009-0009-5419-959X"))
+    )
+Description: Provides an agronomy-first, engine-aware workflow for spatial data
+    validation, exploratory spatial data analysis, empirical and fitted
+    variograms, preprocessing, deterministic interpolation, classical and
+    multivariate kriging, sampling design, three-dimensional soil
+    geostatistics, spatiotemporal modeling, simulation, spatial resampling,
+    bootstrap uncertainty, Bayesian model-based geostatistics, spatial
+    machine learning, auditable automated model search, engine capability
+    discovery, optional Python interoperability, publication-oriented output,
+    guided teaching workflows, and cryptographic reproducibility bundles.
+    Version 1.0.0 freezes the public scientific API at 100 functions and adds
+    communication and reproducibility tools without changing authoritative
+    numerical results or making optional engines mandatory.
+License: MIT + file LICENSE
+URL: https://github.com/wep69/agriGeoStatFlow, https://wep69.github.io/agriGeoStatFlow/
+BugReports: https://github.com/wep69/agriGeoStatFlow/issues
+Encoding: UTF-8
+LazyData: false
+Depends: R (>= 4.3.0)
+Imports:
+    S7 (>= 0.2.2),
+    sf,
+    stars,
+    units,
+    gstat (>= 2.1-6),
+    rlang,
+    vctrs,
+    tibble,
+    ggplot2,
+    stats,
+    utils,
+    methods,
+    Matrix,
+    jsonlite,
+    digest
+Suggests:
+    deldir,
+    crosstalk,
+    plotly,
+    terra,
+    fields,
+    expint,
+    MASS,
+    BalancedSampling,
+    clhs,
+    spsann,
+    spbal,
+    Spbsampling,
+    mvtnorm,
+    mpspline2,
+    ncdf4,
+    aqp,
+    sftime,
+    spacetime,
+    sp,
+    sperrorest,
+    CAST,
+    future.apply,
+    INLA,
+    brms,
+    posterior,
+    loo,
+    spBayes,
+    spTimer,
+    sdmTMB,
+    tmbstan,
+    rstan,
+    coda,
+    sdmTMBextra,
+    ingredients,
+    DALEX,
+    mlr3,
+    ranger,
+    reticulate,
+    sessioninfo,
+    flextable,
+    quarto,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+
