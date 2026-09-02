@@ -1,0 +1,25 @@
+pandoc: '3.9'
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  v00-foundations-to-advanced-tutorial: v00-foundations-to-advanced-tutorial.html
+  v01-data-geometry-crs-units: v01-data-geometry-crs-units.html
+  v02-esda-and-spatial-structure: v02-esda-and-spatial-structure.html
+  v03-variography-basic-to-advanced: v03-variography-basic-to-advanced.html
+  v04-deterministic-and-classical-kriging: v04-deterministic-and-classical-kriging.html
+  v05-transformations-declustering-detrending: v05-transformations-declustering-detrending.html
+  v06-validation-comparison-neighborhoods: v06-validation-comparison-neighborhoods.html
+  v07-spatial-sampling-design: v07-spatial-sampling-design.html
+  v08-multivariate-advanced-kriging: v08-multivariate-advanced-kriging.html
+  v09-soil-geostatistics-3d: v09-soil-geostatistics-3d.html
+  v10-spatiotemporal-geostatistics: v10-spatiotemporal-geostatistics.html
+  v11-simulation-resampling-uncertainty: v11-simulation-resampling-uncertainty.html
+  v12-bayesian-model-based-geostatistics: v12-bayesian-model-based-geostatistics.html
+  v13-geo-machine-learning: v13-geo-machine-learning.html
+  v14-automation-python-provenance: v14-automation-python-provenance.html
+  v15-publication-reproducibility-teaching: v15-publication-reproducibility-teaching.html
+  v98-api-example-catalog: v98-api-example-catalog.html
+last_built: 2026-09-02T21:57Z
+urls:
+  reference: https://wep69.github.io/agriGeoStatFlow/reference
+  article: https://wep69.github.io/agriGeoStatFlow/articles
