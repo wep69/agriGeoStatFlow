@@ -29,9 +29,7 @@ jobs:
           pak::pak("pkgdown", ask = FALSE)
         shell: Rscript {0}
       - name: Build site
-        run: |
-          pak::local_install(upgrade = FALSE, ask = FALSE)
-          pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
+        run: pkgdown::build_site_github_pages(new_process = FALSE, install = TRUE)
         shell: Rscript {0}
       - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
@@ -40,4 +38,3 @@ jobs:
           branch: gh-pages
           clean: true
           single-commit: true
-
