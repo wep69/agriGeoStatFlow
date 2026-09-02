@@ -9,6 +9,11 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+
 # 1. Purpose of this vignette
 
 Version 0.8.0 adds a machine-learning layer to `agriGeoStatFlow`, but the package does not treat machine learning as a replacement for geostatistics or spatial design. The purpose of the new layer is narrower and more useful: fit flexible predictive relationships between an agronomic response and environmental covariates, evaluate those relationships under spatially realistic resampling, quantify conditional response quantiles when a quantile forest is appropriate, identify residual spatial structure that may justify residual kriging, and map the predictor-space domain in which the validation result is expected to apply.

@@ -8,6 +8,11 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
+```
+
+
 # 1. Purpose
 
 This vignette introduces the version 0.5.0 x-y-time workflow in `agriGeoStatFlow`. It is intended for agricultural monitoring problems where repeated observations are collected over a spatial network, including soil moisture, salinity, temperature, crop status, disease intensity and pest surveillance.
@@ -139,7 +144,7 @@ The simple-sum-metric model additionally carries a joint nugget.
 
 # 7. Fit the space-time model
 
-```{r}
+```{r, eval=FALSE}
 fit_st <- gs_fit_st(
   emp_st,
   covariance = cov_sep,

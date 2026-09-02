@@ -1,6 +1,6 @@
 #' Declare a spatiotemporal covariance specification
 #' @export
-st_cov <- function(model = c("separable","product_sum","metric","sum_metric","simple_sum_metric"), space, time = NULL, joint = NULL, sill = NULL, nugget = NULL, st_ani = NULL, k = NULL) {
+st_cov <- function(model = c("separable","product_sum","metric","sum_metric","simple_sum_metric"), space = NULL, time = NULL, joint = NULL, sill = NULL, nugget = NULL, st_ani = NULL, k = NULL) {
   model<-match.arg(model)
   okv<-function(x)is.null(x)||.gs_is_s7(x,VariogramSpec)||inherits(x,"variogramModel")
   if(!okv(space)||!okv(time)||!okv(joint)) .gs_abort("`space`, `time`, and `joint` must be VariogramSpec/gstat variogram models as required.","agrigeostat_error_st")
@@ -29,3 +29,4 @@ st_cov <- function(model = c("separable","product_sum","metric","sum_metric","si
   if(m=="sum_metric") return(gstat::vgmST("sumMetric",space=spv,time=tv,joint=jv,stAni=cov@st_ani[1],temporalUnit=temporal_unit))
   gstat::vgmST("simpleSumMetric",space=spv,time=tv,joint=jv,nugget=cov@nugget[1],stAni=cov@st_ani[1],temporalUnit=temporal_unit)
 }
+
