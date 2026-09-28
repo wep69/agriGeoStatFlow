@@ -25,6 +25,7 @@ gs_depth_standardise <- function(data, top, bottom, response, depths, id, method
       ans<-tryCatch(fn(prof, var_name="value", lam=.1), error=function(e) NULL)
       if(is.null(ans)) .gs_abort(paste0("mpspline2 failed for profile `",zid,"`. Use layerwise or validate the profile support."),"agrigeostat_error_numerical")
       # Adapter supports common return fields; if unavailable, fail rather than inventing a spline.
+      if(!is.data.frame(ans)&&is.list(ans)&&length(ans)>=1L&&is.null(ans[["var.1cm"]])&&is.null(ans[["est_1cm"]])&&is.null(ans[["spline"]])&&is.null(ans[["predictions"]]))ans<-ans[[1L]]
       vals<-NULL
       for(nm in c("var.1cm","est_1cm","spline","predictions")) if(!is.null(ans[[nm]])){vals<-as.numeric(ans[[nm]]);break}
       if(is.null(vals)) .gs_abort("Unrecognized mpspline2 return structure; no silent approximation was used.","agrigeostat_error_engine")

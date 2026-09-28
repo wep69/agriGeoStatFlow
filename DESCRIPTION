@@ -1,7 +1,7 @@
 Package: agriGeoStatFlow
 Type: Package
 Title: Unified Geostatistical Workflows for Agronomy
-Version: 1.0.0
+Version: 1.0.1
 Authors@R: c(
     person("Walter Esfrain", "Pereira", email = "walterufpb@yahoo.com.br",
            role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0003-1085-0191")),
@@ -91,4 +91,3 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2
-

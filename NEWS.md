@@ -1,3 +1,34 @@
+# agriGeoStatFlow 1.0.1
+
+## Patch release (audited-tutorial findings)
+
+Fixes six behaviors reported by the audited tutorial study against 1.0.0. No
+public API changes: 100 functions, 39 S7 classes, 139 exports.
+
+- `gs_transform()` with `backtransform = "bias_corrected"` now applies the
+  log-scale mean correction `exp(sigma2 / 2)` when the residual variance is
+  supplied in the spec state (`spec@state <- list(sigma2 = <value>)`), and
+  otherwise refuses with a scientific message instead of silently returning
+  the naive back-transformation. Non-log-scale methods are refused explicitly.
+- `gs_cv()` now refuses co-kriging, indicator, probability, disjunctive and
+  other non-LOOCV methods with a scientific message directing to `gs_validate()`
+  with a `gs_subset()` partition, instead of failing with an S7 property error.
+  Ordinary, simple, universal, block and IDW cross-validation are unchanged.
+- `gs_bayes(engine = "inla-spde", family = binomial())` now fits: `Ntrials` is
+  sized from the observed and prediction rows instead of `nrow()` over the
+  list returned by `INLA::inla.stack.data()`.
+- `gs_bayes(engine = "brms")` now builds priors with `+` so the `brmsprior`
+  class survives (previously `c()` silently stripped it), and forwards an
+  optional `backend` argument (e.g. `backend = "cmdstanr"`) to `brms::brm()`.
+- `gs_bayes(engine = "sdmTMB")` now normalizes a character `family` to the
+  corresponding family object before calling `sdmTMB::sdmTMB()`.
+- `gs_bayes_diagnostics()` now passes `posterior::rhat()` et al. as functions
+  to `posterior::summarise_draws()` instead of relying on name resolution in
+  the caller environment (which failed inside the package namespace).
+- `gs_depth_standardise(method = "equal_area_spline")` now unwraps the
+  per-profile sublists returned by current `mpspline2` releases before reading
+  the 1 cm estimates.
+
 # agriGeoStatFlow 1.0.0
 
 ## Consolidated Scientific Release

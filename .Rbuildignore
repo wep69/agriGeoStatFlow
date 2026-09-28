@@ -15,4 +15,5 @@
 ^validate_.*\.ps1$
 ^WINDOWS_LOCAL_VALIDATION.*\.md$
 ^COMMIT_MESSAGE.*\.md$
+^tutorial_agriGeoStatFlow$
 

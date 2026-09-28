@@ -82,7 +82,7 @@
              control.compute=list(dic=TRUE,waic=TRUE,cpo=TRUE,config=TRUE),verbose=FALSE)
   if(!is.null(cf))args$control.family<-cf
   if(!is.null(cfix))args$control.fixed<-cfix
-  if(fam=="binomial")args$Ntrials<-rep(1,nrow(INLA::inla.stack.data(stk)))
+  if(fam=="binomial")args$Ntrials<-rep(1L,nrow(data)+if(is.null(newdata))0L else nrow(newdata))
   fit<-do.call(INLA::inla,args)
   if(!is.null(newdata))pred_index<-INLA::inla.stack.index(stk,"pred")$data
   list(fit=fit,mesh=mesh_obj,spde=spde,stack=stk,pred_index=pred_index,fixed_template=fx$template)
