@@ -13,6 +13,30 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
+## Executed synthetic workflow (Phase 4 documentation)
+
+The chunk below is **executed at vignette build** on small synthetic data
+(known pattern, not field evidence). Across the 17 vignettes, 24 of 640
+chunks execute at build (this synthetic workflow in each vignette, plus 7
+pre-existing chunks); the remaining reference chunks are declared skips
+(see below), not computed results. In the Bayesian/ML/automation
+vignettes the executed chunk is declarations only (prior/mesh, learner,
+registry), not an engine fit.
+
+```{r fase4-executed, eval=TRUE}
+library(agriGeoStatFlow)
+ml_ranger(num_trees = 500)
+spcv_blocks(k = 5, seed = 1)
+head(gs_capabilities(module = "geo_ml_qrf"))
+```
+
+> **Declared skip:** ML fits need the optional ranger backend and spatial resampling; learner/resampling declarations above are executed. This is a declared
+> guard, not a silent one: no result below is presented as computed at build
+> time unless its chunk is marked `eval=TRUE`.
+
+
+
+
 
 # 1. Purpose of this vignette
 

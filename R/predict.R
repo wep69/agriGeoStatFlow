@@ -1,4 +1,13 @@
 #' Predict from a geostatistical fit
+#'
+#' `chunk_size` really chunks `sf` prediction rows (results are
+#' row-bound in order); chunked `stars` prediction is an explicit error
+#' rather than a silent no-op. Missing CRS on either side is an error.
+#' Missing predictions are counted in a warning and in the
+#' `agrigeostat_prediction_status` attribute, and prediction far beyond
+#' the fitted range warns about extrapolation. Declared measurement
+#' error and ellipse/sector neighborhoods are honoured by filtered /
+#' custom-neighbourhood prediction on `sf` newdata.
 #' @export
 gs_predict <- function(object, newdata,
                        type = c("prediction", "se", "probability", "se_indicator", "quantile"),
@@ -6,11 +15,49 @@ gs_predict <- function(object, newdata,
   if (!.gs_is_s7(object, GeoStatFit))
     .gs_abort("`object` must be GeoStatFit.", "agrigeostat_error_prediction")
   type <- match.arg(type)
-  if (object@method == "ml") return(.gs_predict_ml(object, newdata, type, quantiles = quantiles))
-  if (object@method == "rk") return(.gs_predict_rk(object, newdata, type, quantiles = quantiles))
+  if (!is.null(chunk_size)) {
+    if (length(chunk_size)!=1L || !is.finite(chunk_size) || chunk_size<1)
+      .gs_abort("`chunk_size` must be a positive integer.", "agrigeostat_error_prediction")
+    chunk_size <- as.integer(chunk_size)
+    if (!inherits(newdata, "sf"))
+      .gs_abort("Chunked prediction is implemented for sf newdata; chunk_size with stars grids is refused rather than silently ignored. Convert the grid to points or drop chunk_size.",
+                "agrigeostat_error_prediction")
+    if (nrow(newdata) > chunk_size) {
+      idx <- split(seq_len(nrow(newdata)), ceiling(seq_len(nrow(newdata))/chunk_size))
+      parts <- lapply(idx, function(ii)
+        gs_predict(object, newdata[ii,,drop=FALSE], type=type, ...,
+                   chunk_size=NULL, quantiles=quantiles))
+      if (all(vapply(parts, inherits, logical(1), "sf"))) {
+        out <- do.call(rbind, parts)
+        attr(out,"agrigeostat_prediction_status") <- list(
+          n=nrow(out),
+          n_missing_prediction=if("prediction"%in%names(out)) sum(!is.finite(out$prediction)) else NA_integer_,
+          chunk_size=chunk_size, n_chunks=length(parts))
+        return(out)
+      }
+      .gs_abort("Chunked prediction produced non-sf parts that cannot be row-bound.",
+                "agrigeostat_error_prediction")
+    }
+  }
+  if (object@method %in% c("ml", "rk")) {
+    aoa_opts <- .gs_parse_aoa_opts(list(...))
+    if (object@method == "ml")
+      return(.gs_predict_ml(object, newdata, type, quantiles = quantiles,
+                            aoa_opts = aoa_opts))
+    return(.gs_predict_rk(object, newdata, type, quantiles = quantiles,
+                          aoa_opts = aoa_opts))
+  }
   if (type == "quantile") .gs_abort("`type = 'quantile'` is currently implemented for pure Geo-ML QRF fits only.", "agrigeostat_error_prediction")
+  if (!is.null(quantiles)) .gs_abort("`quantiles` applies only to Geo-ML QRF fits; refusing to silently ignore it.", "agrigeostat_error_prediction")
   if (!inherits(newdata, c("sf", "stars")))
     .gs_abort("`newdata` must be sf or stars.", "agrigeostat_error_prediction")
+  if (.gs_needs_custom_predict(object)) {
+    if (type %in% c("probability","se_indicator"))
+      .gs_abort("Probability output is defined only for IK, PK, or DK fits.", "agrigeostat_error_prediction")
+    out <- .gs_predict_custom(object, newdata, type)
+    .gs_warn_prediction_status(out, object, newdata)
+    return(out)
+  }
   if (inherits(newdata,"stars") && isTRUE(attr(newdata,"agrigeostat_voxel"))) {
     if(object@spec@geometry@dimension!=3L || object@spec@geometry@mode!="3d") .gs_abort("Voxel prediction requires a full 3D fit.","agrigeostat_error_3d")
     pts<-.gs_voxel_points(newdata,object@spec@geometry)
@@ -21,9 +68,7 @@ gs_predict <- function(object, newdata,
     dims<-dim(newdata[[1]]); arr<-array(vals,dim=dims); out<-newdata; out[[1]]<-arr; names(out)<-if(type=="se")"se" else "prediction"
     return(GeoStatVoxel(data=out,type=type,geometry=object@spec@geometry,provenance=object@provenance))
   }
-  if (!is.na(sf::st_crs(object@data)) && !is.na(sf::st_crs(newdata)) &&
-      sf::st_crs(object@data) != sf::st_crs(newdata))
-    .gs_abort("Training and prediction CRS differ.", "agrigeostat_error_prediction")
+  .gs_check_crs_pair(object@data, newdata, "prediction")
 
   if (object@method == "uk") {
     miss <- setdiff(object@spec@covariates, names(newdata))
@@ -31,6 +76,7 @@ gs_predict <- function(object, newdata,
       paste0("Missing UK covariates: ", paste(miss, collapse = ", ")),
       "agrigeostat_error_prediction"
     )
+    if (inherits(newdata,"sf")) .gs_check_covariates(newdata, object@spec@covariates, "prediction")
   }
 
   # Advanced probability-producing families introduced in 0.3.0.
@@ -155,7 +201,42 @@ gs_predict <- function(object, newdata,
     .gs_abort("Probability output is defined only for IK, PK, or DK fits.",
               "agrigeostat_error_prediction")
   }
+  .gs_warn_prediction_status(out, object, newdata)
   out
+}
+
+.gs_warn_prediction_status <- function(out, object, newdata) {
+  vals <- if (inherits(out,"sf") && "prediction" %in% names(out)) out$prediction
+          else if (inherits(out,"sf") && "se" %in% names(out)) out$se else NULL
+  if (!is.null(vals)) {
+    n_miss <- sum(!is.finite(vals))
+    if (n_miss > 0L)
+      .gs_warn(sprintf("Prediction returned %d missing/non-finite value(s) of %d (e.g. empty neighborhood); they are kept as NA and counted, never dropped.",
+                       n_miss, length(vals)),
+               "agrigeostat_warning_prediction")
+  }
+  # Extrapolation guardrail: nearest training location far beyond the
+  # fitted practical range (or the training extent for IDW).
+  if (inherits(newdata,"sf") && inherits(object@data,"sf") &&
+      isTRUE(tryCatch(all(sf::st_geometry_type(newdata)=="POINT"), error=function(e) FALSE))) {
+    rng <- tryCatch(max(object@variogram_fit@backend_fit$range), error=function(e) NA_real_)
+    xy_tr <- tryCatch(.gs_coords(object@data), error=function(e) NULL)
+    xy_te <- tryCatch(.gs_coords(newdata), error=function(e) NULL)
+    if (!is.null(xy_tr) && !is.null(xy_te) && nrow(xy_te)) {
+      # distance to the training bounding box (lower bound on the
+      # nearest-training-location distance; cheap for large supports)
+      dx <- pmax(min(xy_tr[,1]) - xy_te[,1], xy_te[,1] - max(xy_tr[,1]), 0)
+      dy <- pmax(min(xy_tr[,2]) - xy_te[,2], xy_te[,2] - max(xy_tr[,2]), 0)
+      dmin <- sqrt(dx^2 + dy^2)
+      thresh <- if (is.finite(rng) && rng>0) 3*rng else max(stats::dist(xy_tr))
+      n_far <- sum(dmin > thresh)
+      if (n_far > 0L)
+        .gs_warn(sprintf("Extrapolation: %d prediction location(s) lie farther than %.4g from every training location (3x the fitted range / training extent); predictions there are essentially the trend/mean with near-sill variance.",
+                         n_far, thresh),
+                 "agrigeostat_warning_prediction")
+    }
+  }
+  invisible(out)
 }
 
 .gs_probability_product <- function(newdata, values, names_out, object, type) {

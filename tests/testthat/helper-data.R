@@ -6,3 +6,14 @@ make_soil <- function() {
   d$elevation_m <- 120 + 0.02*d$x + 0.01*d$y
   sf::st_as_sf(d, coords = c("x","y"), crs = 31985)
 }
+
+gp_field <- function(xy, psill = 1, range = 300, nugget = 0.1) {
+  d <- as.matrix(dist(xy)); S <- psill * exp(-d / range)
+  diag(S) <- diag(S) + nugget
+  as.numeric(t(chol(S + diag(1e-10, nrow(xy)))) %*% rnorm(nrow(xy)))
+}
+mk_sf <- function(xy, z, extra = list()) {
+  d <- data.frame(x = xy[,1], y = xy[,2], z = z)
+  for (nm in names(extra)) d[[nm]] <- extra[[nm]]
+  sf::st_as_sf(d, coords = c("x","y"), crs = 31985)
+}

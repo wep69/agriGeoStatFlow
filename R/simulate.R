@@ -14,7 +14,12 @@
   S
 }
 .gs_unconditional_values <- function(object, support, nsim, seed=NULL) {
-  if(!is.null(seed))set.seed(seed);S<-.gs_covariance_matrix(object,support);n<-nrow(S);mu<-if(object@method=="sk")as.numeric(object@spec@options$mean) else mean(object@data[[object@response]],na.rm=TRUE);R<-tryCatch(chol(S),error=function(e)chol(S+diag(1e-8,n)));Z<-matrix(stats::rnorm(n*nsim),nrow=n,ncol=nsim);sweep(t(R)%*%Z,1,mu,"+")
+  .gs_with_seed(seed, {
+    S<-.gs_covariance_matrix(object,support);n<-nrow(S)
+    mu<-if(object@method=="sk")as.numeric(object@spec@options$mean) else mean(object@data[[object@response]])
+    R<-tryCatch(chol(S),error=function(e)chol(S+diag(1e-8,n)))
+    Z<-matrix(stats::rnorm(n*nsim),nrow=n,ncol=nsim);sweep(t(R)%*%Z,1,mu,"+")
+  })
 }
 #' Generate conditional or unconditional Gaussian simulations
 #' @export
@@ -22,12 +27,12 @@ gs_simulate <- function(object, newdata, nsim = 100L, conditional = TRUE, engine
   if(!.gs_is_s7(object,GeoStatFit)) .gs_abort("`object` must be GeoStatFit.","agrigeostat_error_simulation")
   nsim<-as.integer(nsim);if(length(nsim)!=1L||is.na(nsim)||nsim<1L).gs_abort("`nsim` must be a positive integer.","agrigeostat_error_simulation")
   if(!inherits(newdata,c("sf","stars"))) .gs_abort("`newdata` must be sf or stars.","agrigeostat_error_simulation")
-  if(!is.na(sf::st_crs(object@data)) && !is.na(sf::st_crs(newdata)) && sf::st_crs(object@data) != sf::st_crs(newdata)) .gs_abort("Training and simulation-support CRS differ.","agrigeostat_error_simulation")
+  .gs_check_crs_pair(object@data,newdata,"simulation support")
   if(!is.null(engine)&&engine!=object@engine) .gs_abort("Explicit simulation engine disagrees with the fitted engine.","agrigeostat_error_engine")
-  nsp<-.gs_support_n(newdata);.gs_memory_gate(nsp,nsim,multiplier=1,limit_mb=512);if(!is.null(seed))set.seed(seed)
+  nsp<-.gs_support_n(newdata);.gs_memory_gate(nsp,nsim,multiplier=1,limit_mb=512)
   if(isTRUE(conditional)) {
     if(object@engine!="gstat"||!object@method%in%c("ok","sk","uk")) .gs_abort("Conditional simulation in 0.6.0 supports gstat OK/SK/UK fits only.","agrigeostat_error_simulation")
-    raw<-tryCatch(stats::predict(object@engine_fit,newdata=newdata,nsim=nsim,debug.level=0,...),error=function(e).gs_abort(paste0("gstat conditional simulation failed: ",conditionMessage(e)),"agrigeostat_error_simulation",parent=e));source<-"conditional_simulation"
+    raw<-tryCatch(.gs_with_seed(seed,stats::predict(object@engine_fit,newdata=newdata,nsim=nsim,debug.level=0,...)),error=function(e).gs_abort(paste0("gstat conditional simulation failed: ",conditionMessage(e)),"agrigeostat_error_simulation",parent=e));source<-"conditional_simulation"
   } else {raw<-.gs_unconditional_values(object,newdata,nsim,seed);source<-"unconditional_simulation"}
   prov<-list(package_version=.gs_package_version(),engine=object@engine,engine_version=if(object@engine=="gstat")as.character(utils::packageVersion("gstat")) else NA_character_,method=object@method,uncertainty_source=source,timestamp=as.character(Sys.time()))
   GeoStatSimulation(data=raw,nsim=nsim,conditional=isTRUE(conditional),engine=object@engine,seed=if(is.null(seed))numeric() else as.numeric(seed),support=if(inherits(newdata,"stars"))"grid" else "points",provenance=prov)

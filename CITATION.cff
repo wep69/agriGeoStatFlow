@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "agriGeoStatFlow: Unified Geostatistical Workflows for Agronomy"
+type: software
+version: 1.3.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/wep69/agriGeoStatFlow"
+authors:
+  - family-names: "Pereira"
+    given-names: "Walter Esfrain"
+    orcid: "https://orcid.org/0000-0003-1085-0191"
+  - family-names: "Pereira Martinez"
+    given-names: "Magali Haidee"
+    orcid: "https://orcid.org/0009-0009-5419-959X"
+keywords:
+  - geostatistics
+  - kriging
+  - agronomy
+  - spatial statistics
+  - uncertainty

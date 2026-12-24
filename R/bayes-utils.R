@@ -34,7 +34,7 @@
 .gs_inla_spde <- function(mesh_obj,p){
   rr<-p$range
   if(is.null(rr)||!length(p$sigma)).gs_abort("INLA-SPDE requires range and sigma prior intent. Use prior_spec(reference=TRUE) or supply them explicitly.","agrigeostat_error_prior")
-  INLA::inla.spde2.pcmatern(mesh_obj,prior.range=c(rr$value,rr$prob),prior.sigma=c(p$sigma,0.05))
+  INLA::inla.spde2.pcmatern(mesh_obj,prior.range=c(rr$value,rr$prob),prior.sigma=c(p$sigma,p$sigma_prob%||%0.05))
 }
 .gs_inla_fixed_matrix <- function(data,covariates,template=NULL){
   form<-if(length(covariates))stats::reformulate(covariates) else ~1
@@ -79,7 +79,7 @@
   cfix<-if(length(prior_resolved$fixed))list(mean=0,prec=1/(prior_resolved$fixed^2)) else NULL
   args<-list(formula=form,data=INLA::inla.stack.data(stk),family=fam,
              control.predictor=list(A=INLA::inla.stack.A(stk),compute=TRUE),
-             control.compute=list(dic=TRUE,waic=TRUE,cpo=TRUE,config=TRUE),verbose=FALSE)
+             control.compute=list(dic=TRUE,waic=TRUE,cpo=TRUE,config=TRUE,return.marginals.predictor=TRUE),verbose=FALSE)
   if(!is.null(cf))args$control.family<-cf
   if(!is.null(cfix))args$control.fixed<-cfix
   if(fam=="binomial")args$Ntrials<-rep(1L,nrow(data)+if(is.null(newdata))0L else nrow(newdata))

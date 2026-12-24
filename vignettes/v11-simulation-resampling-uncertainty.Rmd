@@ -13,8 +13,43 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
+# The workflow chunks above fit models and run stochastic engines,
+# so they remain eval = FALSE at build time. The final section is
+# executed for real on small synthetic stored objects to verify
+# that uncertainty products are drawn and interpreted with their
+# source, level, MCSE and missing counts attached.
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
+
+## Executed synthetic workflow (Phase 4 documentation)
+
+The chunk below is **executed at vignette build** on small synthetic data
+(known pattern, not field evidence). Across the 17 vignettes, 24 of 640
+chunks execute at build (this synthetic workflow in each vignette, plus 7
+pre-existing chunks); the remaining reference chunks are declared skips
+(see below), not computed results. In the Bayesian/ML/automation
+vignettes the executed chunk is declarations only (prior/mesh, learner,
+registry), not an engine fit.
+
+```{r fase4-executed, eval=TRUE}
+library(agriGeoStatFlow)
+set.seed(1)
+d <- expand.grid(x = seq(0, 400, length.out = 8),
+                 y = seq(0, 300, length.out = 6))
+d$pH <- 5.4 + 0.0012 * d$x - 0.0008 * d$y + sin(d$x / 130) / 8 + cos(d$y / 100) / 10
+d <- gs_data(d, "pH", coords = c("x", "y"), crs = 31985)
+fit <- gs_fit(gs_spec(d, "pH", variogram = vgm_spec("Sph"), method = "ok"))
+grid <- gs_prediction_grid(d, nx = 10, ny = 8)
+gs_bootstrap(fit, grid, n = 20, seed = 1)
+gs_uncertainty(gs_bootstrap(fit, grid, n = 20, seed = 1), type = "interval", level = 0.95)
+```
+
+> **Declared skip:** the reference chunks below form a long teaching workflow (some need optional Suggests engines, file outputs, or minutes-scale fits) and are not all refitted at vignette build; the synthetic workflow above is executed, and reference chunks can be run interactively in order. This is a declared
+> guard, not a silent one: no result below is presented as computed at build
+> time unless its chunk is marked `eval=TRUE`.
+
+
+
 
 # 1. Why version 0.6.0 adds a separate uncertainty layer
 
@@ -597,3 +632,32 @@ Version 1.0.0 does not change the numerical meaning of the functions developed i
 For an auditable archive, `gs_reproducibility_bundle()` can save provenance, selected derived predictions, session information and SHA-256 checksums. Raw or normalized field observations are excluded by default and are included only when `include_data = TRUE` is stated explicitly. This is useful when the analysis contains confidential farm coordinates or other data that cannot accompany a public manuscript. `gs_tour()` also links this topic to the package teaching grammar without running computationally heavy optional backends by default.
 
 The 1.0.0 release rule is consequently simple: **the fitted object is authoritative; tables, figures, reports and bundles describe or preserve that object rather than silently creating a different analysis.**
+
+# Executed uncertainty communication (synthetic, verified at build time)
+
+```{r fase2-unc-setup, eval=TRUE}
+library(agriGeoStatFlow)
+set.seed(42)
+reps <- matrix(rnorm(3 * 400, mean = rep(c(5, 6, 7), 400), sd = 0.5),
+               nrow = 3)
+sim <- GeoStatSimulation(data = reps, nsim = 400L, conditional = TRUE,
+                         engine = "gstat", seed = 42,
+                         support = "points", provenance = list())
+```
+
+```{r fase2-unc-plot, eval=TRUE, fig.width=6, fig.height=4}
+gs_plot(sim, "interval", level = 0.95)
+gs_plot(sim, "probability", threshold = 5.5)
+```
+
+The interpretation table states its rule, carries the Monte Carlo
+standard error of the interval endpoints, and reads each location
+against the declared threshold only -- descriptively, never
+causally.
+
+```{r fase2-unc-table, eval=TRUE}
+tab <- gs_table(sim, "interpretation", threshold = 5.5, delta = 0.2)
+tab[, c("item", "estimate", "lower", "upper", "probability",
+        "mcse", "n", "status")]
+cat(attr(tab, "rule"), "\n")
+```

@@ -10,8 +10,44 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
+# Most chunks in this vignette are a guided tour over objects built
+# in earlier vignettes (fits, bundles, optional engines), so they
+# remain eval = FALSE rather than refitting heavy workflows at
+# build time. The final section is the exception: it is executed
+# for real on small synthetic objects, so the communication
+# contract below is verified every time the vignette builds.
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
+
+## Executed synthetic workflow (Phase 4 documentation)
+
+The chunk below is **executed at vignette build** on small synthetic data
+(known pattern, not field evidence). Across the 17 vignettes, 24 of 640
+chunks execute at build (this synthetic workflow in each vignette, plus 7
+pre-existing chunks); the remaining reference chunks are declared skips
+(see below), not computed results. In the Bayesian/ML/automation
+vignettes the executed chunk is declarations only (prior/mesh, learner,
+registry), not an engine fit.
+
+```{r fase4-executed, eval=TRUE}
+library(agriGeoStatFlow)
+set.seed(1)
+d <- expand.grid(x = seq(0, 400, length.out = 8),
+                 y = seq(0, 300, length.out = 6))
+d$pH <- 5.4 + 0.0012 * d$x - 0.0008 * d$y + sin(d$x / 130) / 8 + cos(d$y / 100) / 10
+d <- gs_data(d, "pH", coords = c("x", "y"), crs = 31985)
+fit <- gs_fit(gs_spec(d, "pH", variogram = vgm_spec("Sph"), method = "ok"))
+grid <- gs_prediction_grid(d, nx = 10, ny = 8)
+gs_table(fit, "interpretation")
+gs_provenance(fit, "text")
+```
+
+> **Declared skip:** the reference chunks below form a long teaching workflow (some need optional Suggests engines, file outputs, or minutes-scale fits) and are not all refitted at vignette build; the synthetic workflow above is executed, and reference chunks can be run interactively in order. This is a declared
+> guard, not a silent one: no result below is presented as computed at build
+> time unless its chunk is marked `eval=TRUE`.
+
+
+
 
 # 1. Why communication enters at 1.0.0
 
@@ -753,3 +789,57 @@ A figure caption should therefore identify the source. A generic phrase such as 
 The 1.0.0 API freeze also has pedagogical value. Students can learn a stable vocabulary across the semester: `gs_data()` for support, `gs_variogram()` for structure, `gs_fit()` for a model, `gs_cv()` for validation, `gs_predict()` for prediction, and the specialized branches only when the scientific problem requires them. The final communication verbs then mirror ordinary scientific practice: inspect a table, inspect a figure, write a report, archive the computation, and revisit the workflow through a guided tour.
 
 This means the package can be taught as one analysis language rather than as a sequence of unrelated wrappers around external engines. The engines remain visible and citable, but the scientific questions determine the progression.
+
+# 61. Executed communication contract (synthetic, verified at build time)
+
+The chunks in this section run when the vignette is built. They use
+small synthetic stored objects -- no fitting -- to prove the
+communication contract: the plotted variable is explicit (never
+chosen by column order), uncertainty is drawn with its source and
+level, missing values are counted, and interpretation follows a
+declared threshold/delta rule with non-causal readings.
+
+```{r fase2-setup, eval=TRUE}
+library(agriGeoStatFlow)
+grid <- expand.grid(x = seq(0, 100, by = 25), y = seq(0, 100, by = 25))
+grid$se <- 0.2 + grid$x / 500            # SE first on purpose
+grid$prediction <- 5 + grid$x / 100 - grid$y / 200
+grid$prob_le_5.5 <- plogis((5.5 - grid$prediction) / grid$se)
+grid$prediction[3] <- NA_real_           # counted, never dropped
+surface <- GeoStatSurface(
+  data = grid, type = "prediction",
+  provenance = list(engine = "gstat", method = "ok", units = "pH"))
+```
+
+```{r fase2-maps, eval=TRUE, fig.width=6, fig.height=4}
+gs_plot(surface, "prediction")
+gs_plot(surface, "se")
+gs_plot(surface, "probability", threshold = 5.5)
+```
+
+```{r fase2-interpretation, eval=TRUE}
+unc <- GeoStatUncertainty(
+  data = tibble::tibble(
+    mean = c(5, 6, 7), sd = c(.3, .4, .5),
+    lower = c(4.4, 5.2, 6.0), median = c(5, 6, 7),
+    upper = c(5.6, 6.8, 8.0), mcse_mean = .01,
+    mcse_lower = .02, mcse_upper = .02,
+    n_rep = 200L, n_missing_rep = 0L),
+  source = "conditional_simulation", type = "interval",
+  level = 0.95, metadata = list())
+gs_plot(unc)
+tab <- gs_table(unc, "interpretation", threshold = 5.5, delta = 0.2)
+tab[, c("item", "estimate", "lower", "upper", "mcse", "status")]
+tab$reading
+```
+
+Tables never truncate silently: a declared `max_rows` states how
+many rows were shown and omitted, in every format.
+
+```{r fase2-truncation, eval=TRUE}
+cat(gs_table(unc, "interpretation", format = "markdown",
+             threshold = 5.5, max_rows = 2))
+report_file <- tempfile(fileext = ".md")
+gs_report(unc, report_file, max_rows = 2, threshold = 5.5)
+grep("showing|Source:|Level:", readLines(report_file), value = TRUE)
+```

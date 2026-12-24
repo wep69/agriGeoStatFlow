@@ -13,6 +13,8 @@ st_cov <- function(model = c("separable","product_sum","metric","sum_metric","si
 .gs_st_vgm_component <- function(x, psill=1, range=1) {
   if(is.null(x)) return(NULL); if(inherits(x,"variogramModel")) return(x)
   if(!.gs_is_s7(x,VariogramSpec)) .gs_abort("Invalid ST variogram component.","agrigeostat_error_st")
+  if(length(x@models)>1L) .gs_abort("Nested (multi-structure) variogram specs are not implemented for spatiotemporal covariance components; supply a single structure family. Refusing to silently use only the first component.","agrigeostat_error_st")
+  if(!is.null(x@anisotropy)) .gs_abort("Anisotropy declared in an ST variogram component is not honoured by the ST backend; refusing to silently ignore it.","agrigeostat_error_st")
   nug<-if(length(x@nugget))x@nugget[1] else 0; p<-if(length(x@psill))x@psill[1] else psill; r<-if(length(x@range))x@range[1] else range
   gstat::vgm(psill=p,model=x@models[1],range=r,nugget=nug,kappa=if(length(x@kappa))x@kappa[1] else .5)
 }
