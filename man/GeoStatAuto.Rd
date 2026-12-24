@@ -1,0 +1,48 @@
+\name{GeoStatAuto}
+\alias{GeoStatAuto}
+\title{S7 class storing an automated-search ledger and results}
+\usage{
+GeoStatAuto(candidates = NULL,
+    fits = NULL,
+    failures = NULL,
+    comparison = NULL,
+    search = NULL,
+    criterion = character(0),
+    metadata = NULL)
+}
+\arguments{
+\item{candidates}{Candidate-model ledger stored by the automated search (failures retained).}
+\item{fits}{Fitted trend/model objects stored in the object.}
+\item{failures}{Failure records retained in the ledger (never silently dropped).}
+\item{comparison}{Stored candidate comparison table.}
+\item{search}{Automated-search specification (see auto_search()).}
+\item{criterion}{Stored search criterion name.}
+\item{metadata}{Provenance/metadata list stored with the object.}
+}
+\value{
+A GeoStatAuto object.
+}
+\description{
+S7 class storing an automated-search ledger and results.
+}
+\details{
+Module: Automation, Python and provenance. Part of the frozen 1.x public API (100 functions + 39 S7 classes = 139 exports). Unsupported combinations are explicit errors, never silent no-ops; provenance and estimand labels are stored on returned objects.
+}
+\seealso{
+\code{\link{auto_search}}, \code{\link{gs_auto}}, \code{\link{gs_rank_models}}, \code{\link{gs_py_status}}, \code{\link{gs_py_install}}, \code{\link{gs_provenance}}, \code{\link{AutoSearchSpec}}
+}
+\references{
+Full verified bibliography: inst/references/agriGeoStatFlow_verified.bib in the installed package.
+}
+\examples{
+set.seed(1)
+d <- expand.grid(x = seq(0, 400, length.out = 8),
+                 y = seq(0, 300, length.out = 6))
+d$pH <- 5.4 + 0.5 * exp(-((d$x - 120)^2 + (d$y - 80)^2) / (2 * 100^2)) +
+  0.4 * exp(-((d$x - 300)^2 + (d$y - 220)^2) / (2 * 90^2)) +
+  rnorm(nrow(d), 0, 0.04)
+d <- gs_data(d, "pH", coords = c("x", "y"), crs = 31985)
+gs_auto(d, pH, resampling = spcv_blocks(k = 4, seed = 1), seed = 1,
+  search = auto_search(transforms = "none", models = "Sph",
+                       anisotropy = FALSE, max_candidates = 5))
+}

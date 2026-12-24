@@ -20,3 +20,205 @@ home:
 
 development:
   mode: auto
+
+reference:
+  - title: "Registry and capabilities"
+    desc: "Registry and capabilities (3 exports)."
+    contents:
+      - gs_capabilities
+      - gs_blocks
+      - geostat_engines
+  - title: "Data, CRS and geometry"
+    desc: "Data, CRS and geometry (5 exports)."
+    contents:
+      - gs_data
+      - gs_validate_data
+      - gs_crs_check
+      - geom_2d
+      - GeometrySpec
+  - title: "Specification grammar"
+    desc: "Specification grammar (8 exports)."
+    contents:
+      - gs_spec
+      - vgm_spec
+      - nb
+      - aniso
+      - GeoStatSpec
+      - VariogramSpec
+      - NeighborhoodSpec
+      - AnisotropySpec
+  - title: "Exploratory spatial data analysis"
+    desc: "Exploratory spatial data analysis (8 exports)."
+    contents:
+      - gs_esda
+      - gs_hist
+      - gs_qq
+      - gs_voronoi
+      - gs_trend
+      - gs_vario_cloud
+      - GeoStatESDA
+      - GeoStatTrend
+  - title: "Variography, fitting and prediction"
+    desc: "Variography, fitting and prediction (10 exports)."
+    contents:
+      - gs_variogram
+      - gs_fit_variogram
+      - gs_fit
+      - gs_predict
+      - gs_interpolate
+      - gs_prediction_grid
+      - GeoStatVariogram
+      - GeoStatVariogramFit
+      - GeoStatFit
+      - GeoStatSurface
+  - title: "Validation, comparison and diagnostics"
+    desc: "Validation, comparison and diagnostics (7 exports)."
+    contents:
+      - gs_cv
+      - gs_compare
+      - gs_diagnostics
+      - gs_validate
+      - GeoStatCV
+      - GeoStatCompare
+      - GeoStatDiagnostics
+  - title: "Preprocessing: transform, decluster, detrend"
+    desc: "Preprocessing: transform, decluster, detrend (12 exports)."
+    contents:
+      - transform_spec
+      - nst_options
+      - gs_transform
+      - decluster
+      - gs_decluster
+      - gs_detrend
+      - meas_error
+      - TransformSpec
+      - DeclusterSpec
+      - MeasurementErrorSpec
+      - GeoStatDecluster
+      - GeoStatDetrend
+  - title: "Deterministic interpolation and subsets"
+    desc: "Deterministic interpolation and subsets (5 exports)."
+    contents:
+      - gs_idw
+      - gs_polynomial
+      - gs_rbf
+      - gs_subset
+      - gs_engine_fit
+  - title: "Spatial sampling design"
+    desc: "Spatial sampling design (9 exports)."
+    contents:
+      - sampling_spec
+      - gs_inclusion_probs
+      - gs_sample
+      - gs_balance
+      - gs_partition
+      - gs_next_campaign
+      - SamplingSpec
+      - GeoStatDesign
+      - GeoStatPartition
+  - title: "Multivariate and advanced kriging"
+    desc: "Multivariate and advanced kriging (8 exports)."
+    contents:
+      - gs_cross_variogram
+      - gs_lmc
+      - gs_interpolate_multi
+      - gs_indicator
+      - gs_probability
+      - gs_disjunctive
+      - gs_check_bivariate
+      - GeoStatLMC
+  - title: "Three-dimensional soil geostatistics"
+    desc: "Three-dimensional soil geostatistics (13 exports)."
+    contents:
+      - geom_3d
+      - dirs_3d
+      - aniso_3d
+      - depth_function
+      - gs_depth_standardise
+      - gs_validate_3d
+      - gs_voxel_grid
+      - gs_slice
+      - gs_section
+      - gs_write_ncdf
+      - Direction3DSpec
+      - Anisotropy3DSpec
+      - GeoStatVoxel
+  - title: "Spatiotemporal geostatistics"
+    desc: "Spatiotemporal geostatistics (9 exports)."
+    contents:
+      - st_spec
+      - st_cov
+      - gs_variogram_st
+      - gs_fit_st
+      - gs_predict_st
+      - gs_temporal_grid
+      - STSpec
+      - STCovSpec
+      - GeoStatVariogramST
+  - title: "Resampling, simulation and uncertainty"
+    desc: "Resampling, simulation and uncertainty (11 exports)."
+    contents:
+      - spcv_blocks
+      - spcv_kmeans
+      - spcv_buffer
+      - spcv_ltlo
+      - gs_simulate
+      - gs_bootstrap
+      - gs_uncertainty
+      - SpatialCVSpec
+      - GeoStatSimulation
+      - GeoStatBootstrap
+      - GeoStatUncertainty
+  - title: "Bayesian model-based geostatistics"
+    desc: "Bayesian model-based geostatistics (10 exports)."
+    contents:
+      - prior_spec
+      - mesh_auto
+      - gs_bayes
+      - gs_prior_predictive
+      - gs_posterior_predict
+      - gs_pp_check
+      - gs_loo
+      - gs_bayes_diagnostics
+      - PriorSpec
+      - MeshSpec
+  - title: "Geo machine learning"
+    desc: "Geo machine learning (8 exports)."
+    contents:
+      - ml_ranger
+      - gs_ml
+      - gs_ml_tune
+      - gs_residual_kriging
+      - gs_aoa
+      - gs_explain
+      - MLSpec
+      - GeoStatExplain
+  - title: "Automation, Python and provenance"
+    desc: "Automation, Python and provenance (8 exports)."
+    contents:
+      - auto_search
+      - gs_auto
+      - gs_rank_models
+      - gs_py_status
+      - gs_py_install
+      - gs_provenance
+      - AutoSearchSpec
+      - GeoStatAuto
+  - title: "Tables, figures, reports and teaching"
+    desc: "Tables, figures, reports and teaching (5 exports)."
+    contents:
+      - gs_table
+      - gs_plot
+      - gs_report
+      - gs_reproducibility_bundle
+      - gs_tour
+  - title: "Topic guides"
+    desc: "Package and topic pages (7)."
+    contents:
+      - agriGeoStatFlow-api
+      - agriGeoStatFlow-classes
+      - agriGeoStatFlow-package
+      - automation-python
+      - bayesian-geostatistics
+      - geo-ml
+      - spatial-resampling-simulation

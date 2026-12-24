@@ -16,6 +16,34 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
+## Executed synthetic workflow (Phase 4 documentation)
+
+The chunk below is **executed at vignette build** on small synthetic data
+(known pattern, not field evidence). Across the 17 vignettes, 24 of 640
+chunks execute at build (this synthetic workflow in each vignette, plus 7
+pre-existing chunks); the remaining reference chunks are declared skips
+(see below), not computed results. In the Bayesian/ML/automation
+vignettes the executed chunk is declarations only (prior/mesh, learner,
+registry), not an engine fit.
+
+```{r fase4-executed, eval=TRUE}
+library(agriGeoStatFlow)
+set.seed(1)
+d <- expand.grid(x = seq(0, 400, length.out = 8),
+                 y = seq(0, 300, length.out = 6))
+d$pH <- 5.4 + 0.0012 * d$x - 0.0008 * d$y + sin(d$x / 130) / 8 + cos(d$y / 100) / 10
+d <- gs_data(d, "pH", coords = c("x", "y"), crs = 31985)
+gs_trend(d, "pH", order = 1)
+head(gs_vario_cloud(d, "pH"))
+```
+
+> **Declared skip:** the reference chunks below form a long teaching workflow (some need optional Suggests engines, file outputs, or minutes-scale fits) and are not all refitted at vignette build; the synthetic workflow above is executed, and reference chunks can be run interactively in order. This is a declared
+> guard, not a silent one: no result below is presented as computed at build
+> time unless its chunk is marked `eval=TRUE`.
+
+
+
+
 ## Scope of this focused vignette
 
 This focused vignette develops exploratory spatial data analysis as an evidence-building stage. Histograms, QQ plots, local spatial summaries, broad trends and semivariance clouds are interpreted together so that modeling choices are consequences of observed structure rather than automatic defaults.

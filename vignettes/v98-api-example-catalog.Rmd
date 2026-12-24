@@ -12,6 +12,29 @@ bibliography: ../inst/references/references_1.0.0.bib
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
+## Executed synthetic workflow (Phase 4 documentation)
+
+The chunk below is **executed at vignette build** on small synthetic data
+(known pattern, not field evidence). Across the 17 vignettes, 24 of 640
+chunks execute at build (this synthetic workflow in each vignette, plus 7
+pre-existing chunks); the remaining reference chunks are declared skips
+(see below), not computed results. In the Bayesian/ML/automation
+vignettes the executed chunk is declarations only (prior/mesh, learner,
+registry), not an engine fit.
+
+```{r fase4-executed, eval=TRUE}
+library(agriGeoStatFlow)
+head(gs_capabilities(installed_only = TRUE))
+head(gs_blocks())
+```
+
+> **Declared skip:** This catalog lists three uses per function as reference code; executing all of them would refit hundreds of models at build. The registry chunk above is executed; run catalog chunks interactively. This is a declared
+> guard, not a silent one: no result below is presented as computed at build
+> time unless its chunk is marked `eval=TRUE`.
+
+
+
+
 # Purpose
 
 This catalog is a release-completeness artifact. It gives **three agronomic uses for every public function available through version 0.6.0**. Examples are intentionally compact and use frozen synthetic teaching data or short constructed objects. The catalog is exempt from the 50–60% focused-vignette length rule because its size is determined by API coverage.

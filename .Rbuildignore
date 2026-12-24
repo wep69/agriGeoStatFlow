@@ -17,3 +17,20 @@
 ^COMMIT_MESSAGE.*\.md$
 ^tutorial_agriGeoStatFlow$
 
+^inst/spec$
+^\.github$
+^_pkgdown\.yml$
+^API_FREEZE.*\.md$
+^ARCHITECTURE\.md$
+^BENCHMARK_PROTOCOL\.md$
+^CODE_OF_CONDUCT\.md$
+^CONTRIBUTING\.md$
+^ENGINE_CONTRACT\.md$
+^INTEROPERABILITY\.md$
+^PYTHON_ENGINE_POLICY\.md$
+^REPRODUCIBILITY\.md$
+^ROADMAP\.md$
+^SAMPLING_INFERENCE\.md$
+^THREE_D_CONVENTIONS\.md$
+^VALIDATION_WINDOWS\.md$
+^CITATION\.cff$

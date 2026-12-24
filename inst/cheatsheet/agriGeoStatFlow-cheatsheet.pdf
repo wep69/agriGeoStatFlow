@@ -1,0 +1,762 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 4854 >>
+stream
+BT /F2 20 Tf 0 0 0 rg 42 799.9 Td (agriGeoStatFlow cheatsheet) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 773.9 Td (Version 1.3.0 \(2026-12-24\) - 139 exports = 100 functions + 39 S7 classes - MIT) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 753.9 Td (Installation) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 733.9 Td (remotes::install_github\("wep69/agriGeoStatFlow"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 719.4 Td (pak::pak\("wep69/agriGeoStatFlow"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 704.9 Td (# with optional Suggests engines:) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 690.4 Td (remotes::install_github\("wep69/agriGeoStatFlow", dependencies = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 675.9 Td (pak::pak\("wep69/agriGeoStatFlow", dependencies = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 661.4 Td (Core Imports: S7, sf, stars, units, gstat, rlang, vctrs, tibble, ggplot2,) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 646.9 Td (Matrix, jsonlite, digest. Optional engines are in Suggests.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 626.9 Td (Traps and calibration \(read first\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 606.9 Td (- Bootstrap intervals covered at about 0.90 for nominal 0.95 in known-truth simulation -) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 592.4 Td (  labelled approximate, not exact.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 574.9 Td (- Conformal coverage is marginal under the named exchangeability/estimand only; never) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 560.4 Td (  conditional on location; can collapse under regime shift.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 542.9 Td (- Prior meaning is engine-specific \(PC range vs lognormal length scale vs inverse-gamma) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 528.4 Td (  variances\); read provenance$prior_translation. Unhonourable declared priors error.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 510.9 Td (- INLA posterior surfaces exclude observation noise \(latent/response-mean\). FAILED) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 496.4 Td (  Bayesian diagnostics warn downstream.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 478.9 Td (- reference=TRUE is a data-scaled empirical prior preset and warns on every fit.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 461.4 Td (- Spatial CV schemes estimate transfer error; do not compare numbers across schemes.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 446.9 Td (  Random CV is never substituted silently.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 429.4 Td (- Universal kriging estimates the variogram from trend residuals; anisotropy rotation is) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 414.9 Td (  azimuth of the major axis, clockwise from north.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 397.4 Td (- Optional engines \(INLA, brms, spBayes, ranger, fields, ncdf4, Python\) are) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 382.9 Td (  Suggests/opt-in, never mandatory. gs_disjunctive\(\) is experimental behind explicit) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 368.4 Td (  opt-in.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 350.9 Td (- Decision labels: posterior_probability is not ensemble_frequency; ROPE is never centred) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 336.4 Td (  by default; gs_table\(\) never recomputes numbers.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 310.9 Td (Registry and capabilities \(3\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 290.9 Td (gs_capabilities\(module = NULL, engine = NULL, installed_only = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 276.4 Td (  Report which optional engines and modules are installed and usable.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 261.9 Td (  Returns: A tibble of capability rows \(module, engine, installed, usable\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 243.4 Td (gs_blocks\(pattern = NULL, version = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 228.9 Td (  List the conceptual workflow blocks of the package, optionally filtered.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 214.4 Td (  Returns: A tibble of workflow blocks.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 195.9 Td (geostat_engines\(capability = NULL, python = NULL, available = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 181.4 Td (  Inspect the engine registry \(R and optional Python engines\) by capability.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 166.9 Td (  Returns: A tibble of registered engines and their capabilities.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 140.4 Td (Data, CRS and geometry \(5\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 120.4 Td (gs_data\(data, response = NULL, coords = c\("x", "y"\), crs = NULL, remove = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 105.9 Td (  Load packaged teaching data or normalise a data frame/sf object to spatial points.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 91.4 Td (  Returns: An sf point object with the declared CRS \(coordinate columns dropped only when) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 76.9 Td (  remove = TRUE\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 58.4 Td (gs_validate_data\(data, response = NULL, allow_missing = FALSE, allow_duplicates =) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 1/13) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Length 5078 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Validate geometry, CRS, coordinates and response before modelling.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: The validated sf data, returned visibly; invalid data are an error naming the) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  failed check. No validation report is returned.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 737.9 Td (gs_crs_check\(data, require_projected = TRUE, action = c\("error", "warn", "return"\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Check that coordinates use a projected CRS suitable for distances.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 708.9 Td (  Returns: An agrigeostat_crs_check list \(valid, projected, crs, message\); `action`) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  controls whether an unsuitable CRS errors, warns or is only returned.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 675.9 Td (geom_2d\(x = NULL, y = NULL, units = "m"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 661.4 Td (  Declare two-dimensional geometry \(coordinate columns and units\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 646.9 Td (  Returns: A GeometrySpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 628.4 Td (GeometrySpec\(dimension = integer\(0\), x = character\(0\), y = character\(0\), units =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 613.9 Td (character\(0\), z = character\(0\), z_sign = character\(0\), z_units = character\(0\), z_scale) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 599.4 Td (= integer\(0\), mode = character\(0\), depths = integer\(0\), method = character\(0\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 584.9 Td (extrapolate = logical\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 570.4 Td (  S7 class storing declared geometry \(dimension, axes, units, depth conventions\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 555.9 Td (  Returns: A GeometrySpec object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 529.4 Td (Specification grammar \(8\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 509.4 Td (gs_spec\(data, response, covariates = NULL, geometry = geom_2d\(\), variogram = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 494.9 Td (neighborhood = NULL, transform = NULL, engine = "gstat", ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 480.4 Td (  Assemble a full geostatistical specification \(data, response, variogram, neighbourhood,) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 465.9 Td (  transform\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 451.4 Td (  Returns: A GeoStatSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 432.9 Td (vgm_spec\(models = "Sph", nugget = NULL, psill = NULL, range = NULL, kappa = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 418.4 Td (anisotropy = NULL, fit = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 403.9 Td (  Declare a variogram model specification \(structures, nugget, sill, range, anisotropy\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 389.4 Td (  Returns: A VariogramSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 370.9 Td (nb\(shape = c\("circle", "ellipse"\), radius = Inf, min_n = 1L, max_n = Inf, sectors =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 356.4 Td (1L, major = NULL, minor = NULL, angle = 0\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 341.9 Td (  Declare a prediction neighbourhood \(shape, radius, min/max neighbours, sectors\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 327.4 Td (  Returns: A NeighborhoodSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 308.9 Td (aniso\(range_ratio = 1, rotation = 0\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 294.4 Td (  Declare geometric anisotropy \(azimuth of the major axis, range ratio\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 279.9 Td (  Returns: An AnisotropySpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 261.4 Td (GeoStatSpec\(data = NULL, response = character\(0\), covariates = character\(0\), geometry) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 246.9 Td (= NULL, variogram = NULL, neighborhood = NULL, transform = NULL, engine =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 232.4 Td (character\(0\), options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 217.9 Td (  S7 class storing a complete model specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 203.4 Td (  Returns: A GeoStatSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 184.9 Td (VariogramSpec\(models = character\(0\), nugget = integer\(0\), psill = integer\(0\), range =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 170.4 Td (integer\(0\), kappa = integer\(0\), anisotropy = NULL, fit = logical\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 155.9 Td (  S7 class storing a variogram model specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Returns: A VariogramSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 122.9 Td (NeighborhoodSpec\(shape = character\(0\), radius = integer\(0\), min_n = integer\(0\), max_n) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 108.4 Td (= integer\(0\), sectors = integer\(0\), major = integer\(0\), minor = integer\(0\), angle =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 93.9 Td (integer\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 79.4 Td (  S7 class storing a neighbourhood specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 64.9 Td (  Returns: A NeighborhoodSpec object.) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 2/13) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Length 4841 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (AnisotropySpec\(rotation = integer\(0\), range_ratio = integer\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  S7 class storing an anisotropy specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: An AnisotropySpec object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 744.4 Td (Exploratory spatial data analysis \(8\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 724.4 Td (gs_esda\(data, response, views = c\("hist", "qq", "voronoi", "trend", "cloud"\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 709.9 Td (  Run the exploratory spatial data analysis bundle for a response.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 695.4 Td (  Returns: A GeoStatESDA object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td (gs_hist\(data, response, bins = 12, transform = "none"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 662.4 Td (  Histogram and summary statistics for a spatial response.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Returns: A list\(summary, plot\): a one-row summary tibble and a ggplot histogram. Always) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 633.4 Td (  both; there is no output selector.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td (gs_qq\(data, response, against = "normal"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 600.4 Td (  Normal QQ diagnostic for a spatial response.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Returns: A ggplot QQ plot \(against the normal distribution, a column, or a numeric) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 571.4 Td (  vector\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 552.9 Td (gs_voronoi\(data, response, stat = c\("mean", "median", "mode", "cluster", "entropy",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 538.4 Td ("sd", "iqr"\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 523.9 Td (  Local neighbourhood statistic around each sampling point \(Voronoi-style ESDA\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 509.4 Td (  Returns: The input sf points with an added local_stat column \(statistic over the nearest) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 494.9 Td (  neighbours\); no polygons are returned.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 476.4 Td (gs_trend\(data, response, order = 2L\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Fit and summarise polynomial spatial trend surfaces.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 447.4 Td (  Returns: A GeoStatTrend object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 428.9 Td (gs_vario_cloud\(data, response, direction = NULL, tolerance = 22.5\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 414.4 Td (  Variogram cloud \(pairwise semivariances against distance\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 399.9 Td (  Returns: A tibble of pairwise semivariances \(gstat cloud variogram\); no plot is) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 385.4 Td (  returned.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 366.9 Td (GeoStatESDA\(components = NULL, response = character\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 352.4 Td (  S7 class storing ESDA components and metadata.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 337.9 Td (  Returns: A GeoStatESDA object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 319.4 Td (GeoStatTrend\(fits = NULL, data = NULL, response = character\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 304.9 Td (  S7 class storing fitted trend surfaces.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 290.4 Td (  Returns: A GeoStatTrend object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 263.9 Td (Variography, fitting and prediction \(10\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 243.9 Td (gs_variogram\(data, response, lag = NULL, n_lags = 12L, direction = NULL, tolerance =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 229.4 Td (22.5, estimator = c\("matheron", "cressie", "cressie_hawkins", "median"\), cutoff =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 214.9 Td (NULL, geometry = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 200.4 Td (  Compute the empirical \(semi\)variogram, honouring declustering weights when declared.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 185.9 Td (  Returns: A GeoStatVariogram object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 167.4 Td (gs_fit_variogram\(spec, empirical, weights = c\("cressie", "equal"\), ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 152.9 Td (  Fit a variogram model to the empirical variogram \(with computed envelope when declared\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 138.4 Td (  Returns: A GeoStatVariogramFit object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 119.9 Td (gs_fit\(spec, data = NULL, engine = NULL, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 105.4 Td (  Fit a kriging model from a specification \(universal kriging uses trend residuals\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 90.9 Td (  Returns: A GeoStatFit object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 72.4 Td (gs_predict\(object, newdata, type = c\("prediction", "se", "probability",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 57.9 Td ("se_indicator", "quantile"\), ..., chunk_size = NULL, quantiles = NULL\)) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 3/13) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 4936 >>
+stream
+BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  Predict from a fitted model at new locations \(one declared product type per call\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Returns: A GeoStatSurface object for grid prediction \(sf points for point prediction\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Prediction SE is a separate call with type = "se"; the default surface carries only the) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  prediction attribute.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 737.9 Td (gs_interpolate\(data, response, method = c\("ok", "sk", "uk", "block", "idw"\), variogram) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 723.4 Td (= "auto", engine = "gstat", geometry = NULL, neighborhood = NULL, covariates = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 708.9 Td (...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  One-step interpolation: specify, fit and predict on a grid.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 679.9 Td (  Returns: A GeoStatSurface object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 661.4 Td (gs_prediction_grid\(data, resolution = NULL, nx = NULL, ny = NULL, mask = NULL, crs =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 646.9 Td (NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 632.4 Td (  Build a regular prediction grid over the data extent.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 617.9 Td (  Returns: An sf/stars prediction grid.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 599.4 Td (GeoStatVariogram\(data = NULL, backend_data = NULL, response = character\(0\), settings =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 584.9 Td (NULL, engine = character\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 570.4 Td (  S7 class storing an empirical variogram and its settings.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 555.9 Td (  Returns: A GeoStatVariogram object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 537.4 Td (GeoStatVariogramFit\(model = NULL, backend_fit = NULL, spec = NULL, empirical = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 522.9 Td (engine = character\(0\), diagnostics = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 508.4 Td (  S7 class storing a fitted variogram model and diagnostics.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 493.9 Td (  Returns: A GeoStatVariogramFit object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 475.4 Td (GeoStatFit\(spec = NULL, engine_fit = NULL, engine = character\(0\), method =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 460.9 Td (character\(0\), data = NULL, response = character\(0\), variogram_fit = NULL, provenance =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 446.4 Td (NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 431.9 Td (  S7 class storing a fitted model, engine object and provenance.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 417.4 Td (  Returns: A GeoStatFit object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 398.9 Td (GeoStatSurface\(data = NULL, type = character\(0\), provenance = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 384.4 Td (  S7 class storing a prediction surface and its provenance.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 369.9 Td (  Returns: A GeoStatSurface object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 343.4 Td (Validation, comparison and diagnostics \(7\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 323.4 Td (gs_cv\(object, scheme = "loo", metrics = c\("me", "rmse", "mean_se", "rms_std"\), seed =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 308.9 Td (NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 294.4 Td (  Cross-validate a specification, faithful to the declared model and resampling scheme.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 279.9 Td (  Returns: A GeoStatCV object with predictions, metrics and calibration components.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 261.4 Td (gs_compare\(..., criterion = NULL, rank = FALSE, level = 0.95, n_boot = 999L, seed =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 246.9 Td (20261224L\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 232.4 Td (  Compare candidate models on a declared criterion with uncertainty.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 217.9 Td (  Returns: A GeoStatCompare object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 199.4 Td (gs_diagnostics\(object\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 184.9 Td (  Run model diagnostics \(residuals, standardisation, calibration checks\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 170.4 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 151.9 Td (gs_validate\(object, test, metrics = c\("me", "rmse", "mae"\), ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 137.4 Td (  Validate a fitted model on withheld/external data.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 122.9 Td (  Returns: A GeoStatCV object with predictions, metrics and calibration components.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 104.4 Td (GeoStatCV\(predictions = NULL, metrics = NULL, engine = character\(0\), method =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 89.9 Td (character\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 75.4 Td (  S7 class storing cross-validation predictions, metrics and metadata.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 60.9 Td (  Returns: A GeoStatCV object.) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 4/13) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Length 4896 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (GeoStatCompare\(table = NULL, criterion = character\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  S7 class storing a model-comparison table and criterion.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: A GeoStatCompare object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 752.4 Td (GeoStatDiagnostics\(checks = NULL, details = NULL, context = character\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 737.9 Td (  S7 class storing diagnostic checks and details.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 696.9 Td (Preprocessing: transform, decluster, detrend \(12\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td (transform_spec\(method = c\("none", "log", "boxcox", "arcsine", "nst"\), lambda = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 662.4 Td (backtransform = c\("naive", "bias_corrected"\), options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Declare a response transformation \(log, Box-Cox, normal-score, etc.\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 633.4 Td (  Returns: A TransformSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td (nst_options\(approx = c\("direct", "linear", "gaussian"\), tails = c\("linear", "none"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 600.4 Td (decluster_weights = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Declare normal-score transform options \(approximation and tail behaviour\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 571.4 Td (  Returns: A list of NST options for transform_spec\("nst"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 552.9 Td (gs_transform\(data, response, spec, inverse = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 538.4 Td (  Apply or invert a declared response transformation \(domain-checked back-transform\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 523.9 Td (  Returns: The input data with the response column transformed and the transform state) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 509.4 Td (  attached as an attribute.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 490.9 Td (decluster\(cell = NULL, aspect = 1, angle = 0, origin = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 476.4 Td (  Declare declustering cells for preferential-sampling weights.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Returns: A DeclusterSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 443.4 Td (gs_decluster\(data, response, spec, diagnostic = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 428.9 Td (  Compute declustering weights and diagnostics.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 414.4 Td (  Returns: A GeoStatDecluster object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 395.9 Td (gs_detrend\(data, response, formula = NULL, order = 1L, keep_trend = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 381.4 Td (  Remove a fitted spatial trend, returning residuals for variography.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 366.9 Td (  Returns: A GeoStatDetrend object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 348.4 Td (meas_error\(variance = NULL, fraction = NULL, known = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 333.9 Td (  Declare measurement-error variance for filtered \(latent-signal\) prediction.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 319.4 Td (  Returns: A MeasurementErrorSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 300.9 Td (TransformSpec\(method = character\(0\), lambda = integer\(0\), backtransform =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 286.4 Td (character\(0\), options = NULL, state = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 271.9 Td (  S7 class storing a transformation specification and state.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 257.4 Td (  Returns: A TransformSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 238.9 Td (DeclusterSpec\(cell = integer\(0\), aspect = integer\(0\), angle = integer\(0\), origin =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 224.4 Td (integer\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 209.9 Td (  S7 class storing a declustering specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 195.4 Td (  Returns: A DeclusterSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 176.9 Td (MeasurementErrorSpec\(variance = integer\(0\), fraction = integer\(0\), known = logical\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 162.4 Td (  S7 class storing a measurement-error specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 147.9 Td (  Returns: A MeasurementErrorSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 129.4 Td (GeoStatDecluster\(data = NULL, weights = integer\(0\), diagnostics = NULL, spec = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 114.9 Td (response = character\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 100.4 Td (  S7 class storing declustering weights and diagnostics.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 85.9 Td (  Returns: A GeoStatDecluster object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 67.4 Td (GeoStatDetrend\(data = NULL, model = NULL, trend = integer\(0\), residuals = integer\(0\),) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 5/13) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 5001 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (response = character\(0\), formula = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  S7 class storing detrended data, trend and residuals.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: A GeoStatDetrend object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 744.4 Td (Deterministic interpolation and subsets \(5\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 724.4 Td (gs_idw\(data, response, newdata, power = 2, neighborhood = nb\(\), engine = "gstat"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 709.9 Td (  Inverse-distance-weighted interpolation \(deterministic baseline\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 695.4 Td (  Returns: A GeoStatSurface object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td (gs_polynomial\(data, response, newdata, order = 1L, local = FALSE, span = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 662.4 Td (  Polynomial trend-surface interpolation \(deterministic baseline\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Returns: A GeoStatSurface object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 629.4 Td (gs_rbf\(data, response, newdata, kernel = c\("tps", "crs", "tension", "multiquadric",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td ("inverse_multiquadric"\), smooth = 0, engine = "fields"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 600.4 Td (  Radial-basis-function interpolation \(deterministic baseline\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Returns: A GeoStatSurface object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 567.4 Td (gs_subset\(data, p = 0.7, scheme = c\("random", "spatial"\), groups = NULL, seed = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 552.9 Td (  Split spatial data into train/test partitions by a declared scheme.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 538.4 Td (  Returns: A GeoStatPartition object \(train, test, assignment, scheme\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 519.9 Td (gs_engine_fit\(object\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 505.4 Td (  Extract the stored backend \(engine\) object from a fit.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 490.9 Td (  Returns: The stored engine fit object \(e.g. the gstat object\) of a) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 476.4 Td (  GeoStatFit/GeoStatVariogramFit.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 449.9 Td (Spatial sampling design \(9\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 429.9 Td (sampling_spec\(method, n = NULL, probs = NULL, covariates = NULL, legacy = NULL, cost =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 415.4 Td (NULL, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 400.9 Td (  Declare a spatial sampling design \(method, size, probabilities, inference\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 386.4 Td (  Returns: A SamplingSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 367.9 Td (gs_inclusion_probs\(x, formula = NULL, weights = NULL, n = NULL, normalize = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 353.4 Td (  Compute first-order inclusion probabilities from auxiliary covariates.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 338.9 Td (  Returns: A numeric vector of inclusion probabilities over the candidate population.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 320.4 Td (gs_sample\(x, n = NULL, method = c\("random", "regular", "hexagonal", "balanced",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 305.9 Td ("clhs", "annealing"\), probs = NULL, covariates = NULL, legacy = NULL, cost = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 291.4 Td (seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 276.9 Td (  Draw a spatial sample under a declared design.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 262.4 Td (  Returns: A GeoStatDesign object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 243.9 Td (gs_balance\(design, reference = c\("srs", "random"\), metrics = c\("spread", "balance"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 229.4 Td (nsim = 199, seed = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 214.9 Td (  Assess spatial balance of a realised sample against reference designs.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 200.4 Td (  Returns: A GeoStatDiagnostics object with balance metrics.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 181.9 Td (gs_partition\(data, n_groups, min_n = 1L, compact = TRUE, seed = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 167.4 Td (  Partition data into train/test under a spatial scheme \(anti-leakage aware\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 152.9 Td (  Returns: A GeoStatPartition object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 134.4 Td (gs_next_campaign\(fit, n, method = "balanced", target = c\("variance", "se", "entropy"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 119.9 Td (legacy = NULL, protection_radius = 0, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 105.4 Td (  Propose the next sampling campaign from current prediction uncertainty \(candidate grid) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 90.9 Td (  supplied via grid= in ...\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 76.4 Td (  Returns: A GeoStatDesign object for the proposed campaign.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 57.9 Td (SamplingSpec\(method = character\(0\), n = integer\(0\), probs = NULL, covariates =) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 6/13) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Length 5000 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (character\(0\), legacy = NULL, cost = NULL, seed = integer\(0\), inference = character\(0\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 785.4 Td (options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  S7 class storing a sampling-design specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  Returns: A SamplingSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 737.9 Td (GeoStatDesign\(sites = NULL, method = character\(0\), inference = character\(0\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 723.4 Td (inclusion_probs = integer\(0\), seed = integer\(0\), engine_object = NULL, diagnostics =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 708.9 Td (NULL, provenance = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  S7 class storing a realised/proposed design and diagnostics.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 679.9 Td (  Returns: A GeoStatDesign object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 661.4 Td (GeoStatPartition\(train = NULL, test = NULL, assignment = integer\(0\), scheme =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 646.9 Td (character\(0\), seed = integer\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 632.4 Td (  S7 class storing a train/test partition and scheme.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 617.9 Td (  Returns: A GeoStatPartition object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 591.4 Td (Multivariate and advanced kriging \(8\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 571.4 Td (gs_cross_variogram\(data, primary, secondary, lag = NULL, n_lags = 15L, direction =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 556.9 Td (NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 542.4 Td (  Empirical direct and cross-variograms for multivariate data.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 527.9 Td (  Returns: A GeoStatVariogram object flagged as cross-variogram \(input to gs_lmc\(\)\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 509.4 Td (gs_lmc\(empirical, models = c\("Sph"\), fit_method = "gstat", constraints =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 494.9 Td ("positive_semidefinite", ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 480.4 Td (  Fit a linear model of coregionalization \(common range estimated\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 465.9 Td (  Returns: A GeoStatLMC object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 447.4 Td (gs_interpolate_multi\(data, primary, secondary, method = "cok", variogram = "auto.lmc",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 432.9 Td (engine = "gstat", ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 418.4 Td (  Fit multivariate cokriging under an LMC \(predict with gs_predict\(\)\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 403.9 Td (  Returns: A GeoStatFit object \(method "cok"\); no surface is returned directly.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 385.4 Td (gs_indicator\(data, response, thresholds, ordered = TRUE, engine = "gstat", ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 370.9 Td (  Fit indicator kriging for threshold exceedance probabilities \(predict with) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 356.4 Td (  gs_predict\(\)\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 341.9 Td (  Returns: A GeoStatFit object \(method "ik"\); probabilities come from gs_predict\(type =) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 327.4 Td (  "probability"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 308.9 Td (gs_probability\(data, response, threshold, engine = "gstat", ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 294.4 Td (  Fit probability kriging using indicator plus continuous information \(predict with) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 279.9 Td (  gs_predict\(\)\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 265.4 Td (  Returns: A GeoStatFit object \(method "pk"\); probabilities come from gs_predict\(type =) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 250.9 Td (  "probability"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 232.4 Td (gs_disjunctive\(data, response, thresholds, n_hermite = 20L, check_bivariate = TRUE,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 217.9 Td (...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 203.4 Td (  Fit experimental bi-Gaussian disjunctive kriging \(allow_experimental = TRUE required\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 188.9 Td (  Returns: A GeoStatFit object \(method "dk", status experimental\); predict with) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 174.4 Td (  gs_predict\(\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 155.9 Td (gs_check_bivariate\(object, pairs = NULL, simulations = 999L, seed = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Check the bivariate-Gaussian assumption for disjunctive kriging \(Mardia statistics on) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 126.9 Td (  normal scores\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 112.4 Td (  Returns: A GeoStatDiagnostics object with simulation-reference p-values.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 93.9 Td (GeoStatLMC\(empirical = NULL, gstat_object = NULL, variables = character\(0\), models =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 79.4 Td (character\(0\), eigenvalues = NULL, diagnostics = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 64.9 Td (  S7 class storing an LMC fit, eigenvalues and diagnostics.) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 7/13) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Length 4842 >>
+stream
+BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  Returns: A GeoStatLMC object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 773.4 Td (Three-dimensional soil geostatistics \(13\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 753.4 Td (geom_3d\(z, z_sign = c\("down", "up"\), z_units = NULL, z_scale = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 738.9 Td (  Declare three-dimensional geometry \(axes, depth sign/units/scale\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 724.4 Td (  Returns: A GeometrySpec object \(3D\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 705.9 Td (dirs_3d\(azimuth, dip, tol_hor = NULL, tol_ver = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 691.4 Td (  Declare 3D variogram directions.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 676.9 Td (  Returns: A Direction3DSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 658.4 Td (aniso_3d\(azimuth = 0, dip = 0, roll = 0, ratio_h = 1, ratio_v = 1, allow_roll = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 643.9 Td (  Declare 3D anisotropy.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 629.4 Td (  Returns: An Anisotropy3DSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 610.9 Td (depth_function\(depths, method = c\("equal_area_spline", "layerwise"\), extrapolate =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 596.4 Td (FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 581.9 Td (  Declare a depth-function geometry route for profile standardisation.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 567.4 Td (  Returns: A GeometrySpec object \(3D, mode "depth_function"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 548.9 Td (gs_depth_standardise\(data, top, bottom, response, depths, id, method =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 534.4 Td ("equal_area_spline", ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 519.9 Td (  Standardise soil-profile values to declared standard depths.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 505.4 Td (  Returns: A data frame \(sf if the input was sf\) with standard_depth and standard_value) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 490.9 Td (  columns; method = "layerwise" needs no optional engine, "equal_area_spline" needs) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 476.4 Td (  mpspline2.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 457.9 Td (gs_validate_3d\(data, geometry, check_duplicates = TRUE, check_units = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 443.4 Td (  Validate 3D soil-profile data against the declared geometry contract.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 428.9 Td (  Returns: A GeoStatDiagnostics object with PASS/FAIL checks; contract violations are) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 414.4 Td (  errors.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 395.9 Td (gs_voxel_grid\(data, nx = 100L, ny = 100L, z, geometry = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 381.4 Td (  Build a 3D voxel prediction grid \(predict onto it with a 3D fit\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 366.9 Td (  Returns: A stars x-y-z grid carrying the 3D geometry; the GeoStatVoxel product comes) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 352.4 Td (  from gs_predict\(\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 333.9 Td (gs_slice\(object, depth, tolerance = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 319.4 Td (  Extract a horizontal slice from a voxel product.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 304.9 Td (  Returns: A stars slice at the requested depth.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 286.4 Td (gs_section\(object, orientation = c\("NS", "EW"\), at = NULL, tolerance = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 271.9 Td (  Extract a vertical section from a voxel product.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 257.4 Td (  Returns: A stars section along the requested orientation/coordinate.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 238.9 Td (gs_write_ncdf\(object, path, variable = NULL, overwrite = FALSE, compression = 4L\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 224.4 Td (  Write a voxel/surface product to NetCDF \(requires the optional ncdf4 package\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 209.9 Td (  Returns: The output path, invisibly.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 191.4 Td (Direction3DSpec\(azimuth = integer\(0\), dip = integer\(0\), tol_hor = integer\(0\), tol_ver) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 176.9 Td (= integer\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 162.4 Td (  S7 class storing 3D direction declarations.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 147.9 Td (  Returns: A Direction3DSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 129.4 Td (Anisotropy3DSpec\(azimuth = integer\(0\), dip = integer\(0\), roll = integer\(0\), ratio_h =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 114.9 Td (integer\(0\), ratio_v = integer\(0\), allow_roll = logical\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 100.4 Td (  S7 class storing 3D anisotropy declarations.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 85.9 Td (  Returns: An Anisotropy3DSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 67.4 Td (GeoStatVoxel\(data = NULL, type = character\(0\), geometry = NULL, provenance = NULL\)) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 8/13) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Length 4592 >>
+stream
+BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  S7 class storing a voxel product and provenance.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Returns: A GeoStatVoxel object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 758.9 Td (Spatiotemporal geostatistics \(9\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 738.9 Td (st_spec\(time, units = NULL, regular = NULL, geometry = geom_2d\(\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 724.4 Td (  Declare a spatiotemporal model specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 709.9 Td (  Returns: An STSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 691.4 Td (st_cov\(model = c\("separable", "product_sum", "metric", "sum_metric",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td ("simple_sum_metric"\), space = NULL, time = NULL, joint = NULL, sill = NULL, nugget =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 662.4 Td (NULL, st_ani = NULL, k = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Declare a spatiotemporal covariance structure.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 633.4 Td (  Returns: An STCovSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td (gs_variogram_st\(data, response, st, spatial_lags = NULL, temporal_lags = NULL, cutoff) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 600.4 Td (= NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Empirical spatiotemporal variogram.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 571.4 Td (  Returns: A GeoStatVariogramST object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 552.9 Td (gs_fit_st\(spec, empirical = NULL, engine = "gstat-st", fit_method = 6L, bounds = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 538.4 Td (...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 523.9 Td (  Fit a spatiotemporal covariance model \(gstat-ST\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 509.4 Td (  Returns: A GeoStatFit object \(method "st"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 490.9 Td (gs_predict_st\(object, newdata, type = c\("prediction", "se"\), neighborhood = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 476.4 Td (chunk_size = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Predict from a spatiotemporal fit over space-time locations.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 447.4 Td (  Returns: A GeoStatSurface object for stars temporal grids; sf points with prediction/se) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 432.9 Td (  columns for point newdata.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 414.4 Td (gs_temporal_grid\(data, times, spatial_grid = NULL, geometry = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 399.9 Td (  Build a space-time prediction grid.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 385.4 Td (  Returns: A stars x-y-time grid for gs_predict_st\(\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 366.9 Td (STSpec\(time = character\(0\), units = character\(0\), regular = logical\(0\), geometry =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 352.4 Td (NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 337.9 Td (  S7 class storing a spatiotemporal specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 323.4 Td (  Returns: An STSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 304.9 Td (STCovSpec\(model = character\(0\), space = NULL, time = NULL, joint = NULL, sill =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 290.4 Td (integer\(0\), nugget = integer\(0\), st_ani = integer\(0\), k = integer\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 275.9 Td (  S7 class storing a spatiotemporal covariance specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 261.4 Td (  Returns: An STCovSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 242.9 Td (GeoStatVariogramST\(data = NULL, backend_data = NULL, response = character\(0\), st =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 228.4 Td (NULL, settings = NULL, engine = character\(0\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 213.9 Td (  S7 class storing a spatiotemporal variogram.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 199.4 Td (  Returns: A GeoStatVariogramST object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 172.9 Td (Resampling, simulation and uncertainty \(11\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 152.9 Td (spcv_blocks\(size = NULL, k = NULL, reps = 1L, buffer = 0, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 138.4 Td (  Declare spatial block cross-validation folds.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 123.9 Td (  Returns: A SpatialCVSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 105.4 Td (spcv_kmeans\(k = 5L, reps = 1L, scale = TRUE, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 90.9 Td (  Declare coordinate k-means cross-validation folds.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 76.4 Td (  Returns: A SpatialCVSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 57.9 Td (spcv_buffer\(radius, reps = NULL, leave_one = TRUE, ...\)) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 9/13) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Length 4915 >>
+stream
+BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  Declare buffered \(leave-out with exclusion radius\) cross-validation.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Returns: A SpatialCVSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 766.9 Td (spcv_ltlo\(space_group = NULL, time_group = NULL, buffer_space = 0, buffer_time = 0,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 752.4 Td (...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 737.9 Td (  Declare leave-time/location-out cross-validation.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Returns: A SpatialCVSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 704.9 Td (gs_simulate\(object, newdata, nsim = 100L, conditional = TRUE, engine = NULL, seed =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 690.4 Td (NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 675.9 Td (  Conditional/unconditional simulation from a fitted model.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 661.4 Td (  Returns: A GeoStatSimulation object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 642.9 Td (gs_bootstrap\(object, newdata = NULL, n = 999L, scheme = c\("variogram", "parametric",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 628.4 Td ("spatial_blocks"\), level = 0.95, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 613.9 Td (  Bootstrap uncertainty \(predictive bootstrap; coverage labelled, approx. 0.90 in) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 599.4 Td (  known-truth checks\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 584.9 Td (  Returns: A GeoStatBootstrap object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 566.4 Td (gs_uncertainty\(object, type = c\("se", "interval", "simulation", "coverage",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 551.9 Td ("calibration", "exceedance", "ccdf", "expected_loss", "management_zones",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 537.4 Td ("posterior_hdi", "conformal"\), level = 0.95, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 522.9 Td (  Uncertainty and decision products \(intervals, exceedance, conformal, zones\) with) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 508.4 Td (  labelled estimands.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 493.9 Td (  Returns: A GeoStatUncertainty object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 475.4 Td (SpatialCVSpec\(method = character\(0\), size = integer\(0\), k = integer\(0\), reps =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 460.9 Td (integer\(0\), buffer = integer\(0\), scale = logical\(0\), leave_one = logical\(0\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 446.4 Td (space_group = character\(0\), time_group = character\(0\), buffer_space = integer\(0\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 431.9 Td (buffer_time = integer\(0\), seed = integer\(0\), options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 417.4 Td (  S7 class storing a spatial resampling specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 402.9 Td (  Returns: A SpatialCVSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 384.4 Td (GeoStatSimulation\(data = NULL, nsim = integer\(0\), conditional = logical\(0\), engine =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 369.9 Td (character\(0\), seed = integer\(0\), support = character\(0\), provenance = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 355.4 Td (  S7 class storing simulations and metadata.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 340.9 Td (  Returns: A GeoStatSimulation object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 322.4 Td (GeoStatBootstrap\(predictions = NULL, scheme = character\(0\), n = integer\(0\), level =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 307.9 Td (integer\(0\), seed = integer\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 293.4 Td (  S7 class storing bootstrap replicates and summaries.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 278.9 Td (  Returns: A GeoStatBootstrap object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 260.4 Td (GeoStatUncertainty\(data = NULL, source = character\(0\), type = character\(0\), level =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 245.9 Td (integer\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 231.4 Td (  S7 class storing uncertainty/decision products and provenance.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 216.9 Td (  Returns: A GeoStatUncertainty object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 190.4 Td (Bayesian model-based geostatistics \(10\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 170.4 Td (prior_spec\(range = NULL, sigma = NULL, nugget = NULL, fixed = NULL, reference = FALSE,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 155.9 Td (options = list\(\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Declare engine-neutral prior intent \(translated per engine; unhonourable priors error\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 126.9 Td (  Returns: A PriorSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 108.4 Td (mesh_auto\(data, strategy = c\("conservative", "balanced", "fast"\), max_edge = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 93.9 Td (cutoff = NULL, offset = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 79.4 Td (  Propose an SPDE mesh for Bayesian engines.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 64.9 Td (  Returns: A MeshSpec object.) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 10/13) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Length 5067 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (gs_bayes\(data, response, covariates = NULL, engine = c\("inla-spde", "brms", "spbayes",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 785.4 Td ("sptimer", "sdmTMB"\), family = stats::gaussian\(\), priors = prior_spec\(reference =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 770.9 Td (TRUE\), mesh = NULL, time = NULL, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  Fit a Bayesian model-based geostatistical model via a declared engine) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 741.9 Td (  \(INLA/brms/spBayes/...\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 727.4 Td (  Returns: A Bayesian GeoStatFit object with prior-translation table.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 708.9 Td (gs_prior_predictive\(object, draws = 500L, seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  Prior predictive simulation for a Bayesian fit \(brms adapter only; other engines are a) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 679.9 Td (  declared gate\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 665.4 Td (  Returns: A matrix of prior predictive draws.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 646.9 Td (gs_posterior_predict\(object, newdata, draws = 1000L, probs = c\(0.025, 0.5, 0.975\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 632.4 Td (seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 617.9 Td (  Posterior prediction with HDI/ETI, exceedance, pd and ROPE \(MCSE/ESS where draws exist\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 603.4 Td (  Returns: A GeoStatSurface object with posterior summaries.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 584.9 Td (gs_pp_check\(object, type = c\("distribution", "residual", "spatial", "coverage"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 570.4 Td (ndraws = 200L, level = 0.95, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 555.9 Td (  Posterior predictive checks \(engine-gated check types are declared errors\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 541.4 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 522.9 Td (gs_loo\(..., moment_match = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 508.4 Td (  PSIS-LOO comparison of brms fits with pointwise log likelihood \(other engines are a) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 493.9 Td (  declared gate\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 479.4 Td (  Returns: A GeoStatCompare object \(criterion elpd_loo\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 460.9 Td (gs_bayes_diagnostics\(object, rhat = 1.01, ess_bulk = 400, ess_tail = 400, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 446.4 Td (  Bayesian sampling diagnostics \(R-hat, ESS, divergences; FAILED warns downstream\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 431.9 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 413.4 Td (PriorSpec\(range = NULL, sigma = integer\(0\), nugget = integer\(0\), fixed = integer\(0\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 398.9 Td (reference = logical\(0\), options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 384.4 Td (  S7 class storing prior declarations and options.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 369.9 Td (  Returns: A PriorSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 351.4 Td (MeshSpec\(strategy = character\(0\), max_edge = integer\(0\), cutoff = integer\(0\), offset =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 336.9 Td (integer\(0\), crs = NULL, engine_object = NULL, provenance = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 322.4 Td (  S7 class storing a mesh proposal and provenance.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 307.9 Td (  Returns: A MeshSpec object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 281.4 Td (Geo machine learning \(8\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 261.4 Td (ml_ranger\(mtry = NULL, min_node_size = NULL, num_trees = 1000L, quantiles = c\(0.05,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 246.9 Td (0.5, 0.95\), importance = "permutation", num_threads = 1L, replace = TRUE,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 232.4 Td (sample_fraction = 1, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 217.9 Td (  Declare a ranger \(quantile\) random-forest learner specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 203.4 Td (  Returns: An MLSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 184.9 Td (gs_ml\(data, response, predictors, learner = ml_ranger\(\), resampling = spcv_blocks\(k =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 170.4 Td (5\), seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 155.9 Td (  Fit a spatial machine-learning model under spatial resampling \(leakage-checked\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Returns: A GeoStatFit object \(method "ml"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 122.9 Td (gs_ml_tune\(object_or_spec, grid = NULL, metric = "rmse", resampling = NULL, seed =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 108.4 Td (NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 93.9 Td (  Tune ML hyperparameters under a spatial resampling plan \(selection-bias labelled\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 79.4 Td (  Returns: A GeoStatCompare object with the tuning ledger.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 60.9 Td (gs_residual_kriging\(ml_fit, variogram = "auto", engine = "gstat", crossfit = TRUE,) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 11/13) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Length 5045 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Hybrid ML + residual kriging using out-of-fold residuals by default.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: A GeoStatFit object \(method "rk"\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 752.4 Td (gs_aoa\(object, newdata, threshold = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 737.9 Td (  Area of applicability \(AOA\) / dissimilarity index for ML predictions \(requires CAST\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Returns: A GeoStatSurface object \(type "aoa"\) with DI/AOA values.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 704.9 Td (gs_explain\(object, method = c\("permutation", "pdp", "ale"\), variables = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 690.4 Td (  Model explanation \(importance/partial dependence via optional backends\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 675.9 Td (  Returns: A GeoStatExplain object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 657.4 Td (MLSpec\(mtry = NULL, min_node_size = NULL, num_trees = integer\(0\), quantiles =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 642.9 Td (integer\(0\), importance = character\(0\), engine = character\(0\), num_threads =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 628.4 Td (integer\(0\), replace = logical\(0\), sample_fraction = integer\(0\), options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 613.9 Td (  S7 class storing an ML learner specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 599.4 Td (  Returns: An MLSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 580.9 Td (GeoStatExplain\(table = NULL, method = character\(0\), variables = character\(0\), metadata) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 566.4 Td (= NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 551.9 Td (  S7 class storing explanation products.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 537.4 Td (  Returns: A GeoStatExplain object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 510.9 Td (Automation, Python and provenance \(8\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 490.9 Td (auto_search\(transforms = c\("none", "log", "nst"\), models = c\("Sph", "Exp", "Mat"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 476.4 Td (anisotropy = c\(FALSE, TRUE\), methods = "ok", engines = "gstat", max_candidates = 100L\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Declare an auditable automated model-search space.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 447.4 Td (  Returns: An AutoSearchSpec object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 428.9 Td (gs_auto\(data, response, search = auto_search\(\), criterion = "rmse", resampling =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 414.4 Td ("loo", geometry = geom_2d\(\), seed = NULL, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 399.9 Td (  Run auditable automated model search \(candidate ledger, failures retained\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 385.4 Td (  Returns: A GeoStatAuto object.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 366.9 Td (gs_rank_models\(compare, criteria = c\("rmse", "abs_me", "rms_std"\), weights = NULL,) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 352.4 Td (pareto = TRUE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 337.9 Td (  Rank candidate models on declared criteria, with Pareto-frontier flags \(recomputable) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 323.4 Td (  from the ledger\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 308.9 Td (  Returns: A GeoStatCompare object with scores, ranks and Pareto flags in its table.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 290.4 Td (gs_py_status\(envname = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 275.9 Td (  Report optional Python interoperability status \(never imported on load\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 261.4 Td (  Returns: A tibble of Python engine packages and availability.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 242.9 Td (gs_py_install\(envname = "r-agrigeostatflow", method = c\("virtualenv", "conda"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 228.4 Td (packages = NULL, recreate = FALSE\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 213.9 Td (  Explicit opt-in installation of optional Python engines \(side effect: creates/installs a) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 199.4 Td (  Python environment\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 184.9 Td (  Returns: Invisibly, a list\(environment, method, packages, status\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 166.4 Td (gs_provenance\(object, format = c\("list", "json", "text"\)\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 151.9 Td (  Extract provenance from a package object.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 137.4 Td (  Returns: Provenance as a list, JSON character, or text, as declared in `format`.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 118.9 Td (AutoSearchSpec\(transforms = character\(0\), models = character\(0\), anisotropy =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 104.4 Td (logical\(0\), methods = character\(0\), engines = character\(0\), max_candidates =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 89.9 Td (integer\(0\), options = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 75.4 Td (  S7 class storing an automated-search specification.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 60.9 Td (  Returns: An AutoSearchSpec object.) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 12/13) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Length 2864 >>
+stream
+BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (GeoStatAuto\(candidates = NULL, fits = NULL, failures = NULL, comparison = NULL, search) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 785.4 Td (= NULL, criterion = character\(0\), metadata = NULL\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  S7 class storing an automated-search ledger and results.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  Returns: A GeoStatAuto object.) Tj ET
+BT /F2 15 Tf 0 0 0 rg 42 729.9 Td (Tables, figures, reports and teaching \(5\)) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 709.9 Td (gs_table\(object, component = NULL, format = c\("data.frame", "markdown", "html", "csv",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 695.4 Td ("flextable"\), digits = 3, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 680.9 Td (  Publication-ready table from a package object without numerical recomputation.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 666.4 Td (  Returns: A data.frame by default; character \(markdown/html/csv\) or flextable when) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 651.9 Td (  declared in `format`.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 633.4 Td (gs_plot\(object, type = NULL, file = NULL, width = 7, height = 5, dpi = 600, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 618.9 Td (  Plot a package object \(uncertainty labelled in the figure\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 604.4 Td (  Returns: A ggplot object \(written to `file` instead when a file is declared\).) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 585.9 Td (gs_report\(object, file, title = "agriGeoStatFlow analysis", format = c\("md", "qmd"\),) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 571.4 Td (include_provenance = TRUE, ...\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 556.9 Td (  Assemble a Markdown/Quarto report file from a package object \(stored numbers only\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 542.4 Td (  Returns: The normalised output file path, invisibly.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 523.9 Td (gs_reproducibility_bundle\(object, path, include_data = FALSE, include_predictions =) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 509.4 Td (TRUE, include_session = TRUE, checksum = "sha256"\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 494.9 Td (  Create a checksummed reproducibility bundle \(raw data excluded unless requested\).) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 480.4 Td (  Returns: The normalised bundle path, invisibly.) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 461.9 Td (gs_tour\(topic = c\("soil_mapping", "sampling", "3d_soil", "spatiotemporal", "bayesian",) Tj ET
+BT /F2 11.5 Tf 0 0 0 rg 42 447.4 Td ("geo_ml"\), run = FALSE, seed = 260901\)) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 432.9 Td (  Guided teaching tour of the workflow blocks.) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 418.4 Td (  Returns: A list\(topic, dataset, steps, seed, artifact, package_version\), returned) Tj ET
+BT /F1 11.5 Tf 0 0 0 rg 42 403.9 Td (  visibly.) Tj ET
+BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 13/13) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+17 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+18 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+19 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+20 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+21 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+endobj
+22 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+23 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
+endobj
+24 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+25 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 12 0 R >>
+endobj
+26 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+27 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 14 0 R >>
+endobj
+28 0 obj
+<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+29 0 obj
+<< /Type /Pages /Kids [16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R] /Count 13 >>
+endobj
+30 0 obj
+<< /Type /Catalog /Pages 29 0 R >>
+endobj
+xref
+0 31
+0000000000 65535 f 
+0000000009 00000 n 
+0000000106 00000 n 
+0000000208 00000 n 
+0000005114 00000 n 
+0000010244 00000 n 
+0000015137 00000 n 
+0000020125 00000 n 
+0000025073 00000 n 
+0000030126 00000 n 
+0000035178 00000 n 
+0000040073 00000 n 
+0000044718 00000 n 
+0000049686 00000 n 
+0000054806 00000 n 
+0000059904 00000 n 
+0000062821 00000 n 
+0000062961 00000 n 
+0000063101 00000 n 
+0000063241 00000 n 
+0000063381 00000 n 
+0000063521 00000 n 
+0000063661 00000 n 
+0000063801 00000 n 
+0000063942 00000 n 
+0000064083 00000 n 
+0000064224 00000 n 
+0000064365 00000 n 
+0000064506 00000 n 
+0000064647 00000 n 
+0000064791 00000 n 
+trailer
+<< /Size 31 /Root 30 0 R >>
+startxref
+64842
+%%EOF

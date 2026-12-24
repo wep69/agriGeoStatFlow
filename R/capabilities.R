@@ -15,11 +15,13 @@ gs_capabilities <- function(module=NULL,engine=NULL,installed_only=FALSE){
 .gs_capability_registry <- function(){
   x <- .gs_capability_registry_legacy()
   add <- tibble::tibble(
-    module=c("automation","engine_registry","python_bridge","provenance"),
-    engine=c("native+gstat","native","reticulate","native"),
-    package=c(NA,NA,"reticulate","digest"),
-    introduced=rep("0.9.0",4),
-    required=c(TRUE,TRUE,FALSE,TRUE)
+    module=c("automation","engine_registry","python_bridge","provenance",
+             "decision_products","conformal_labelled","posterior_hdi"),
+    engine=c("native+gstat","native","reticulate","native",
+             "native","native","native; optional INLA/brms/spBayes"),
+    package=c(NA,NA,"reticulate","digest",NA,NA,NA),
+    introduced=c(rep("0.9.0",4),rep("1.3.0",3)),
+    required=c(TRUE,TRUE,FALSE,TRUE,TRUE,TRUE,TRUE)
   )
   # base-compatible row bind; no dplyr dependency
   tibble::as_tibble(rbind(as.data.frame(x),as.data.frame(add)))

@@ -1,16 +1,49 @@
 \name{bayesian-geostatistics}
 \alias{bayesian-geostatistics}
 \title{Bayesian model-based geostatistics}
-\description{Version 0.7.0 helpers for engine-neutral prior intent, mesh proposals, Bayesian spatial fitting, posterior prediction, predictive checks, diagnostics, and compatible PSIS-LOO comparison.}
-\usage{
-prior_spec(range = NULL, sigma = NULL, nugget = NULL, fixed = NULL, reference = FALSE, options = list())
-mesh_auto(data, strategy = c("conservative", "balanced", "fast"), max_edge = NULL, cutoff = NULL, offset = NULL)
-gs_bayes(data, response, covariates = NULL, engine = c("inla-spde", "brms", "spbayes", "sptimer", "sdmTMB"), family = stats::gaussian(), priors = prior_spec(reference = TRUE), mesh = NULL, time = NULL, seed = NULL, ...)
-gs_prior_predictive(object, draws = 500L, seed = NULL, ...)
-gs_posterior_predict(object, newdata, draws = 1000L, probs = c(0.025, 0.5, 0.975), seed = NULL, ...)
-gs_pp_check(object, type = c("distribution", "residual", "spatial", "coverage"), ndraws = 200L, level = 0.95, ...)
-gs_loo(..., moment_match = FALSE)
-gs_bayes_diagnostics(object, rhat = 1.01, ess_bulk = 400, ess_tail = 400, ...)
+\description{Engine-neutral prior intent with per-engine translation, mesh proposals,
+Bayesian spatial fitting, posterior prediction (HDI/pd/ROPE), predictive checks,
+mandatory sampling diagnostics, and compatible PSIS-LOO comparison.}
+\details{
+Prior intent is translated per engine and the translation table
+(component, origin, status, exact meaning) is stored in
+\code{provenance$prior_translation} and available as
+\code{gs_table(fit, "prior_translation")}. Statuses are
+\code{translated}, \code{approximate_translation} (declared scale
+reused in a different parametrisation, e.g. brms lognormal on the
+GP length scale, which is not the practical range),
+\code{engine_default}, and \code{ignored}. An explicitly declared
+component the engine cannot honour (any prior for spTimer, range
+for spBayes, nugget for sdmTMB, a lone range/sigma for the joint
+sdmTMB PC prior) is an error unless
+\code{prior_spec(..., options = list(allow_ignored_priors = TRUE))}
+is declared. \code{reference = TRUE} is a data-scaled empirical
+preset and warns on every fit. \code{options$sigma_prob} declares
+P(sigma > sigma) for PC-prior engines (INLA/sdmTMB). Optional
+engines stay in Suggests; a missing engine is an instructive error
+(INLA is installed from the R-INLA repository, not CRAN).
+
+\code{gs_posterior_predict(..., level, threshold, delta, rope)}
+returns posterior mean/SD/median, HDI and equal-tailed intervals,
+quantiles at any declared \code{probs}, and P(value > threshold),
+probability of direction and ROPE mass against the declared
+threshold/delta, with MCSE/ESS where draws exist
+(\code{interval_type = "posterior_hdi"}). INLA quantiles are
+computed by integrating the stored marginals, never silent NA;
+the INLA surface is the latent/response-mean posterior
+(\code{includes_observation_noise = FALSE}), unlike draws-based
+posterior predictive surfaces. Prediction far outside the fitted
+domain warns. sdmTMB/spTimer posterior prediction and non-brms
+prior predictive are declared gates.
+
+Diagnostics are mandatory where the engine samples and computed
+at fit time: Stan engines report R-hat, ESS bulk/tail, divergences,
+treedepth and BFMI (NA R-hat/ESS is not converged); single-chain
+engines report post-burn-in ESS with no R-hat; INLA reports
+DIC/WAIC/CPO failures and is never relabelled as MCMC.
+\code{gs_pp_check()} coverage is in-sample posterior predictive
+coverage, not validation. \code{gs_loo()} is pointwise PSIS-LOO
+(not spatial/block), refuses fits on different data, and reports
+Pareto-k counts and elpd differences with SEs.
 }
-\details{The common interface preserves engine-specific semantics. INLA diagnostics are not relabelled as MCMC diagnostics. PSIS-LOO is restricted to compatible brms fits in this release. Posterior prediction is gated where an installed backend does not expose a validated draw-to-prediction adapter.}
 \keyword{spatial}

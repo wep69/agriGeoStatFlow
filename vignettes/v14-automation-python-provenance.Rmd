@@ -13,6 +13,30 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = FALSE)
 ```
 
+## Executed synthetic workflow (Phase 4 documentation)
+
+The chunk below is **executed at vignette build** on small synthetic data
+(known pattern, not field evidence). Across the 17 vignettes, 24 of 640
+chunks execute at build (this synthetic workflow in each vignette, plus 7
+pre-existing chunks); the remaining reference chunks are declared skips
+(see below), not computed results. In the Bayesian/ML/automation
+vignettes the executed chunk is declarations only (prior/mesh, learner,
+registry), not an engine fit.
+
+```{r fase4-executed, eval=TRUE}
+library(agriGeoStatFlow)
+auto_search(max_candidates = 20)
+head(geostat_engines(capability = "kriging"))
+gs_py_status()
+```
+
+> **Declared skip:** Python installation and long automated searches are explicit opt-ins, never run at build; registry/status above are executed. This is a declared
+> guard, not a silent one: no result below is presented as computed at build
+> time unless its chunk is marked `eval=TRUE`.
+
+
+
+
 # 1. Why automation is introduced late
 
 Version 0.9.0 adds automation only after the package has already introduced spatial support, exploratory analysis, variography, classical kriging, sampling design, 3D soil models, space-time covariance, simulation, Bayesian models, and Geo-Machine Learning. This order is intentional. Automated search is useful only when the candidate set has scientific meaning and the validation design can distinguish useful generalization from local interpolation.
