@@ -1,762 +1,468 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R /F4 5 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Length 4854 >>
-stream
-BT /F2 20 Tf 0 0 0 rg 42 799.9 Td (agriGeoStatFlow cheatsheet) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 773.9 Td (Version 1.3.0 \(2026-12-24\) - 139 exports = 100 functions + 39 S7 classes - MIT) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 753.9 Td (Installation) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 733.9 Td (remotes::install_github\("wep69/agriGeoStatFlow"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 719.4 Td (pak::pak\("wep69/agriGeoStatFlow"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 704.9 Td (# with optional Suggests engines:) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 690.4 Td (remotes::install_github\("wep69/agriGeoStatFlow", dependencies = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 675.9 Td (pak::pak\("wep69/agriGeoStatFlow", dependencies = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 661.4 Td (Core Imports: S7, sf, stars, units, gstat, rlang, vctrs, tibble, ggplot2,) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 646.9 Td (Matrix, jsonlite, digest. Optional engines are in Suggests.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 626.9 Td (Traps and calibration \(read first\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 606.9 Td (- Bootstrap intervals covered at about 0.90 for nominal 0.95 in known-truth simulation -) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 592.4 Td (  labelled approximate, not exact.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 574.9 Td (- Conformal coverage is marginal under the named exchangeability/estimand only; never) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 560.4 Td (  conditional on location; can collapse under regime shift.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 542.9 Td (- Prior meaning is engine-specific \(PC range vs lognormal length scale vs inverse-gamma) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 528.4 Td (  variances\); read provenance$prior_translation. Unhonourable declared priors error.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 510.9 Td (- INLA posterior surfaces exclude observation noise \(latent/response-mean\). FAILED) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 496.4 Td (  Bayesian diagnostics warn downstream.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 478.9 Td (- reference=TRUE is a data-scaled empirical prior preset and warns on every fit.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 461.4 Td (- Spatial CV schemes estimate transfer error; do not compare numbers across schemes.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 446.9 Td (  Random CV is never substituted silently.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 429.4 Td (- Universal kriging estimates the variogram from trend residuals; anisotropy rotation is) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 414.9 Td (  azimuth of the major axis, clockwise from north.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 397.4 Td (- Optional engines \(INLA, brms, spBayes, ranger, fields, ncdf4, Python\) are) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 382.9 Td (  Suggests/opt-in, never mandatory. gs_disjunctive\(\) is experimental behind explicit) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 368.4 Td (  opt-in.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 350.9 Td (- Decision labels: posterior_probability is not ensemble_frequency; ROPE is never centred) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 336.4 Td (  by default; gs_table\(\) never recomputes numbers.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 310.9 Td (Registry and capabilities \(3\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 290.9 Td (gs_capabilities\(module = NULL, engine = NULL, installed_only = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 276.4 Td (  Report which optional engines and modules are installed and usable.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 261.9 Td (  Returns: A tibble of capability rows \(module, engine, installed, usable\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 243.4 Td (gs_blocks\(pattern = NULL, version = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 228.9 Td (  List the conceptual workflow blocks of the package, optionally filtered.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 214.4 Td (  Returns: A tibble of workflow blocks.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 195.9 Td (geostat_engines\(capability = NULL, python = NULL, available = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 181.4 Td (  Inspect the engine registry \(R and optional Python engines\) by capability.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 166.9 Td (  Returns: A tibble of registered engines and their capabilities.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 140.4 Td (Data, CRS and geometry \(5\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 120.4 Td (gs_data\(data, response = NULL, coords = c\("x", "y"\), crs = NULL, remove = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 105.9 Td (  Load packaged teaching data or normalise a data frame/sf object to spatial points.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 91.4 Td (  Returns: An sf point object with the declared CRS \(coordinate columns dropped only when) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 76.9 Td (  remove = TRUE\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 58.4 Td (gs_validate_data\(data, response = NULL, allow_missing = FALSE, allow_duplicates =) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 1/13) Tj ET
-endstream
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Length 5078 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Validate geometry, CRS, coordinates and response before modelling.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: The validated sf data, returned visibly; invalid data are an error naming the) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  failed check. No validation report is returned.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 737.9 Td (gs_crs_check\(data, require_projected = TRUE, action = c\("error", "warn", "return"\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Check that coordinates use a projected CRS suitable for distances.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 708.9 Td (  Returns: An agrigeostat_crs_check list \(valid, projected, crs, message\); `action`) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  controls whether an unsuitable CRS errors, warns or is only returned.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 675.9 Td (geom_2d\(x = NULL, y = NULL, units = "m"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 661.4 Td (  Declare two-dimensional geometry \(coordinate columns and units\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 646.9 Td (  Returns: A GeometrySpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 628.4 Td (GeometrySpec\(dimension = integer\(0\), x = character\(0\), y = character\(0\), units =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 613.9 Td (character\(0\), z = character\(0\), z_sign = character\(0\), z_units = character\(0\), z_scale) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 599.4 Td (= integer\(0\), mode = character\(0\), depths = integer\(0\), method = character\(0\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 584.9 Td (extrapolate = logical\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 570.4 Td (  S7 class storing declared geometry \(dimension, axes, units, depth conventions\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 555.9 Td (  Returns: A GeometrySpec object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 529.4 Td (Specification grammar \(8\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 509.4 Td (gs_spec\(data, response, covariates = NULL, geometry = geom_2d\(\), variogram = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 494.9 Td (neighborhood = NULL, transform = NULL, engine = "gstat", ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 480.4 Td (  Assemble a full geostatistical specification \(data, response, variogram, neighbourhood,) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 465.9 Td (  transform\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 451.4 Td (  Returns: A GeoStatSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 432.9 Td (vgm_spec\(models = "Sph", nugget = NULL, psill = NULL, range = NULL, kappa = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 418.4 Td (anisotropy = NULL, fit = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 403.9 Td (  Declare a variogram model specification \(structures, nugget, sill, range, anisotropy\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 389.4 Td (  Returns: A VariogramSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 370.9 Td (nb\(shape = c\("circle", "ellipse"\), radius = Inf, min_n = 1L, max_n = Inf, sectors =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 356.4 Td (1L, major = NULL, minor = NULL, angle = 0\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 341.9 Td (  Declare a prediction neighbourhood \(shape, radius, min/max neighbours, sectors\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 327.4 Td (  Returns: A NeighborhoodSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 308.9 Td (aniso\(range_ratio = 1, rotation = 0\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 294.4 Td (  Declare geometric anisotropy \(azimuth of the major axis, range ratio\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 279.9 Td (  Returns: An AnisotropySpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 261.4 Td (GeoStatSpec\(data = NULL, response = character\(0\), covariates = character\(0\), geometry) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 246.9 Td (= NULL, variogram = NULL, neighborhood = NULL, transform = NULL, engine =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 232.4 Td (character\(0\), options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 217.9 Td (  S7 class storing a complete model specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 203.4 Td (  Returns: A GeoStatSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 184.9 Td (VariogramSpec\(models = character\(0\), nugget = integer\(0\), psill = integer\(0\), range =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 170.4 Td (integer\(0\), kappa = integer\(0\), anisotropy = NULL, fit = logical\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 155.9 Td (  S7 class storing a variogram model specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Returns: A VariogramSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 122.9 Td (NeighborhoodSpec\(shape = character\(0\), radius = integer\(0\), min_n = integer\(0\), max_n) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 108.4 Td (= integer\(0\), sectors = integer\(0\), major = integer\(0\), minor = integer\(0\), angle =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 93.9 Td (integer\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 79.4 Td (  S7 class storing a neighbourhood specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 64.9 Td (  Returns: A NeighborhoodSpec object.) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 2/13) Tj ET
-endstream
+<<
+/BaseFont /Courier-Bold /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
 endobj
 5 0 obj
-<< /Length 4841 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (AnisotropySpec\(rotation = integer\(0\), range_ratio = integer\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  S7 class storing an anisotropy specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: An AnisotropySpec object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 744.4 Td (Exploratory spatial data analysis \(8\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 724.4 Td (gs_esda\(data, response, views = c\("hist", "qq", "voronoi", "trend", "cloud"\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 709.9 Td (  Run the exploratory spatial data analysis bundle for a response.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 695.4 Td (  Returns: A GeoStatESDA object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td (gs_hist\(data, response, bins = 12, transform = "none"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 662.4 Td (  Histogram and summary statistics for a spatial response.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Returns: A list\(summary, plot\): a one-row summary tibble and a ggplot histogram. Always) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 633.4 Td (  both; there is no output selector.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td (gs_qq\(data, response, against = "normal"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 600.4 Td (  Normal QQ diagnostic for a spatial response.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Returns: A ggplot QQ plot \(against the normal distribution, a column, or a numeric) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 571.4 Td (  vector\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 552.9 Td (gs_voronoi\(data, response, stat = c\("mean", "median", "mode", "cluster", "entropy",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 538.4 Td ("sd", "iqr"\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 523.9 Td (  Local neighbourhood statistic around each sampling point \(Voronoi-style ESDA\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 509.4 Td (  Returns: The input sf points with an added local_stat column \(statistic over the nearest) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 494.9 Td (  neighbours\); no polygons are returned.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 476.4 Td (gs_trend\(data, response, order = 2L\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Fit and summarise polynomial spatial trend surfaces.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 447.4 Td (  Returns: A GeoStatTrend object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 428.9 Td (gs_vario_cloud\(data, response, direction = NULL, tolerance = 22.5\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 414.4 Td (  Variogram cloud \(pairwise semivariances against distance\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 399.9 Td (  Returns: A tibble of pairwise semivariances \(gstat cloud variogram\); no plot is) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 385.4 Td (  returned.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 366.9 Td (GeoStatESDA\(components = NULL, response = character\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 352.4 Td (  S7 class storing ESDA components and metadata.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 337.9 Td (  Returns: A GeoStatESDA object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 319.4 Td (GeoStatTrend\(fits = NULL, data = NULL, response = character\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 304.9 Td (  S7 class storing fitted trend surfaces.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 290.4 Td (  Returns: A GeoStatTrend object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 263.9 Td (Variography, fitting and prediction \(10\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 243.9 Td (gs_variogram\(data, response, lag = NULL, n_lags = 12L, direction = NULL, tolerance =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 229.4 Td (22.5, estimator = c\("matheron", "cressie", "cressie_hawkins", "median"\), cutoff =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 214.9 Td (NULL, geometry = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 200.4 Td (  Compute the empirical \(semi\)variogram, honouring declustering weights when declared.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 185.9 Td (  Returns: A GeoStatVariogram object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 167.4 Td (gs_fit_variogram\(spec, empirical, weights = c\("cressie", "equal"\), ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 152.9 Td (  Fit a variogram model to the empirical variogram \(with computed envelope when declared\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 138.4 Td (  Returns: A GeoStatVariogramFit object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 119.9 Td (gs_fit\(spec, data = NULL, engine = NULL, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 105.4 Td (  Fit a kriging model from a specification \(universal kriging uses trend residuals\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 90.9 Td (  Returns: A GeoStatFit object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 72.4 Td (gs_predict\(object, newdata, type = c\("prediction", "se", "probability",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 57.9 Td ("se_indicator", "quantile"\), ..., chunk_size = NULL, quantiles = NULL\)) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 3/13) Tj ET
-endstream
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F4 /Subtype /Type1 /Type /Font
+>>
 endobj
 6 0 obj
-<< /Length 4936 >>
-stream
-BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  Predict from a fitted model at new locations \(one declared product type per call\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Returns: A GeoStatSurface object for grid prediction \(sf points for point prediction\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Prediction SE is a separate call with type = "se"; the default surface carries only the) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  prediction attribute.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 737.9 Td (gs_interpolate\(data, response, method = c\("ok", "sk", "uk", "block", "idw"\), variogram) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 723.4 Td (= "auto", engine = "gstat", geometry = NULL, neighborhood = NULL, covariates = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 708.9 Td (...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  One-step interpolation: specify, fit and predict on a grid.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 679.9 Td (  Returns: A GeoStatSurface object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 661.4 Td (gs_prediction_grid\(data, resolution = NULL, nx = NULL, ny = NULL, mask = NULL, crs =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 646.9 Td (NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 632.4 Td (  Build a regular prediction grid over the data extent.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 617.9 Td (  Returns: An sf/stars prediction grid.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 599.4 Td (GeoStatVariogram\(data = NULL, backend_data = NULL, response = character\(0\), settings =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 584.9 Td (NULL, engine = character\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 570.4 Td (  S7 class storing an empirical variogram and its settings.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 555.9 Td (  Returns: A GeoStatVariogram object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 537.4 Td (GeoStatVariogramFit\(model = NULL, backend_fit = NULL, spec = NULL, empirical = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 522.9 Td (engine = character\(0\), diagnostics = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 508.4 Td (  S7 class storing a fitted variogram model and diagnostics.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 493.9 Td (  Returns: A GeoStatVariogramFit object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 475.4 Td (GeoStatFit\(spec = NULL, engine_fit = NULL, engine = character\(0\), method =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 460.9 Td (character\(0\), data = NULL, response = character\(0\), variogram_fit = NULL, provenance =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 446.4 Td (NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 431.9 Td (  S7 class storing a fitted model, engine object and provenance.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 417.4 Td (  Returns: A GeoStatFit object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 398.9 Td (GeoStatSurface\(data = NULL, type = character\(0\), provenance = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 384.4 Td (  S7 class storing a prediction surface and its provenance.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 369.9 Td (  Returns: A GeoStatSurface object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 343.4 Td (Validation, comparison and diagnostics \(7\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 323.4 Td (gs_cv\(object, scheme = "loo", metrics = c\("me", "rmse", "mean_se", "rms_std"\), seed =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 308.9 Td (NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 294.4 Td (  Cross-validate a specification, faithful to the declared model and resampling scheme.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 279.9 Td (  Returns: A GeoStatCV object with predictions, metrics and calibration components.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 261.4 Td (gs_compare\(..., criterion = NULL, rank = FALSE, level = 0.95, n_boot = 999L, seed =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 246.9 Td (20261224L\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 232.4 Td (  Compare candidate models on a declared criterion with uncertainty.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 217.9 Td (  Returns: A GeoStatCompare object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 199.4 Td (gs_diagnostics\(object\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 184.9 Td (  Run model diagnostics \(residuals, standardisation, calibration checks\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 170.4 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 151.9 Td (gs_validate\(object, test, metrics = c\("me", "rmse", "mae"\), ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 137.4 Td (  Validate a fitted model on withheld/external data.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 122.9 Td (  Returns: A GeoStatCV object with predictions, metrics and calibration components.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 104.4 Td (GeoStatCV\(predictions = NULL, metrics = NULL, engine = character\(0\), method =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 89.9 Td (character\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 75.4 Td (  S7 class storing cross-validation predictions, metrics and metadata.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 60.9 Td (  Returns: A GeoStatCV object.) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 4/13) Tj ET
-endstream
+<<
+/Contents 30 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 7 0 obj
-<< /Length 4896 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (GeoStatCompare\(table = NULL, criterion = character\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  S7 class storing a model-comparison table and criterion.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: A GeoStatCompare object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 752.4 Td (GeoStatDiagnostics\(checks = NULL, details = NULL, context = character\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 737.9 Td (  S7 class storing diagnostic checks and details.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 696.9 Td (Preprocessing: transform, decluster, detrend \(12\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td (transform_spec\(method = c\("none", "log", "boxcox", "arcsine", "nst"\), lambda = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 662.4 Td (backtransform = c\("naive", "bias_corrected"\), options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Declare a response transformation \(log, Box-Cox, normal-score, etc.\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 633.4 Td (  Returns: A TransformSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td (nst_options\(approx = c\("direct", "linear", "gaussian"\), tails = c\("linear", "none"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 600.4 Td (decluster_weights = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Declare normal-score transform options \(approximation and tail behaviour\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 571.4 Td (  Returns: A list of NST options for transform_spec\("nst"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 552.9 Td (gs_transform\(data, response, spec, inverse = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 538.4 Td (  Apply or invert a declared response transformation \(domain-checked back-transform\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 523.9 Td (  Returns: The input data with the response column transformed and the transform state) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 509.4 Td (  attached as an attribute.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 490.9 Td (decluster\(cell = NULL, aspect = 1, angle = 0, origin = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 476.4 Td (  Declare declustering cells for preferential-sampling weights.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Returns: A DeclusterSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 443.4 Td (gs_decluster\(data, response, spec, diagnostic = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 428.9 Td (  Compute declustering weights and diagnostics.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 414.4 Td (  Returns: A GeoStatDecluster object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 395.9 Td (gs_detrend\(data, response, formula = NULL, order = 1L, keep_trend = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 381.4 Td (  Remove a fitted spatial trend, returning residuals for variography.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 366.9 Td (  Returns: A GeoStatDetrend object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 348.4 Td (meas_error\(variance = NULL, fraction = NULL, known = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 333.9 Td (  Declare measurement-error variance for filtered \(latent-signal\) prediction.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 319.4 Td (  Returns: A MeasurementErrorSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 300.9 Td (TransformSpec\(method = character\(0\), lambda = integer\(0\), backtransform =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 286.4 Td (character\(0\), options = NULL, state = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 271.9 Td (  S7 class storing a transformation specification and state.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 257.4 Td (  Returns: A TransformSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 238.9 Td (DeclusterSpec\(cell = integer\(0\), aspect = integer\(0\), angle = integer\(0\), origin =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 224.4 Td (integer\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 209.9 Td (  S7 class storing a declustering specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 195.4 Td (  Returns: A DeclusterSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 176.9 Td (MeasurementErrorSpec\(variance = integer\(0\), fraction = integer\(0\), known = logical\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 162.4 Td (  S7 class storing a measurement-error specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 147.9 Td (  Returns: A MeasurementErrorSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 129.4 Td (GeoStatDecluster\(data = NULL, weights = integer\(0\), diagnostics = NULL, spec = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 114.9 Td (response = character\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 100.4 Td (  S7 class storing declustering weights and diagnostics.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 85.9 Td (  Returns: A GeoStatDecluster object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 67.4 Td (GeoStatDetrend\(data = NULL, model = NULL, trend = integer\(0\), residuals = integer\(0\),) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 5/13) Tj ET
-endstream
+<<
+/Contents 31 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 8 0 obj
-<< /Length 5001 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (response = character\(0\), formula = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  S7 class storing detrended data, trend and residuals.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: A GeoStatDetrend object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 744.4 Td (Deterministic interpolation and subsets \(5\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 724.4 Td (gs_idw\(data, response, newdata, power = 2, neighborhood = nb\(\), engine = "gstat"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 709.9 Td (  Inverse-distance-weighted interpolation \(deterministic baseline\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 695.4 Td (  Returns: A GeoStatSurface object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td (gs_polynomial\(data, response, newdata, order = 1L, local = FALSE, span = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 662.4 Td (  Polynomial trend-surface interpolation \(deterministic baseline\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Returns: A GeoStatSurface object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 629.4 Td (gs_rbf\(data, response, newdata, kernel = c\("tps", "crs", "tension", "multiquadric",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td ("inverse_multiquadric"\), smooth = 0, engine = "fields"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 600.4 Td (  Radial-basis-function interpolation \(deterministic baseline\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Returns: A GeoStatSurface object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 567.4 Td (gs_subset\(data, p = 0.7, scheme = c\("random", "spatial"\), groups = NULL, seed = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 552.9 Td (  Split spatial data into train/test partitions by a declared scheme.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 538.4 Td (  Returns: A GeoStatPartition object \(train, test, assignment, scheme\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 519.9 Td (gs_engine_fit\(object\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 505.4 Td (  Extract the stored backend \(engine\) object from a fit.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 490.9 Td (  Returns: The stored engine fit object \(e.g. the gstat object\) of a) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 476.4 Td (  GeoStatFit/GeoStatVariogramFit.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 449.9 Td (Spatial sampling design \(9\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 429.9 Td (sampling_spec\(method, n = NULL, probs = NULL, covariates = NULL, legacy = NULL, cost =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 415.4 Td (NULL, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 400.9 Td (  Declare a spatial sampling design \(method, size, probabilities, inference\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 386.4 Td (  Returns: A SamplingSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 367.9 Td (gs_inclusion_probs\(x, formula = NULL, weights = NULL, n = NULL, normalize = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 353.4 Td (  Compute first-order inclusion probabilities from auxiliary covariates.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 338.9 Td (  Returns: A numeric vector of inclusion probabilities over the candidate population.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 320.4 Td (gs_sample\(x, n = NULL, method = c\("random", "regular", "hexagonal", "balanced",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 305.9 Td ("clhs", "annealing"\), probs = NULL, covariates = NULL, legacy = NULL, cost = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 291.4 Td (seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 276.9 Td (  Draw a spatial sample under a declared design.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 262.4 Td (  Returns: A GeoStatDesign object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 243.9 Td (gs_balance\(design, reference = c\("srs", "random"\), metrics = c\("spread", "balance"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 229.4 Td (nsim = 199, seed = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 214.9 Td (  Assess spatial balance of a realised sample against reference designs.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 200.4 Td (  Returns: A GeoStatDiagnostics object with balance metrics.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 181.9 Td (gs_partition\(data, n_groups, min_n = 1L, compact = TRUE, seed = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 167.4 Td (  Partition data into train/test under a spatial scheme \(anti-leakage aware\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 152.9 Td (  Returns: A GeoStatPartition object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 134.4 Td (gs_next_campaign\(fit, n, method = "balanced", target = c\("variance", "se", "entropy"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 119.9 Td (legacy = NULL, protection_radius = 0, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 105.4 Td (  Propose the next sampling campaign from current prediction uncertainty \(candidate grid) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 90.9 Td (  supplied via grid= in ...\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 76.4 Td (  Returns: A GeoStatDesign object for the proposed campaign.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 57.9 Td (SamplingSpec\(method = character\(0\), n = integer\(0\), probs = NULL, covariates =) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 6/13) Tj ET
-endstream
+<<
+/Contents 32 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 9 0 obj
-<< /Length 5000 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (character\(0\), legacy = NULL, cost = NULL, seed = integer\(0\), inference = character\(0\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 785.4 Td (options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  S7 class storing a sampling-design specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  Returns: A SamplingSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 737.9 Td (GeoStatDesign\(sites = NULL, method = character\(0\), inference = character\(0\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 723.4 Td (inclusion_probs = integer\(0\), seed = integer\(0\), engine_object = NULL, diagnostics =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 708.9 Td (NULL, provenance = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  S7 class storing a realised/proposed design and diagnostics.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 679.9 Td (  Returns: A GeoStatDesign object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 661.4 Td (GeoStatPartition\(train = NULL, test = NULL, assignment = integer\(0\), scheme =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 646.9 Td (character\(0\), seed = integer\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 632.4 Td (  S7 class storing a train/test partition and scheme.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 617.9 Td (  Returns: A GeoStatPartition object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 591.4 Td (Multivariate and advanced kriging \(8\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 571.4 Td (gs_cross_variogram\(data, primary, secondary, lag = NULL, n_lags = 15L, direction =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 556.9 Td (NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 542.4 Td (  Empirical direct and cross-variograms for multivariate data.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 527.9 Td (  Returns: A GeoStatVariogram object flagged as cross-variogram \(input to gs_lmc\(\)\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 509.4 Td (gs_lmc\(empirical, models = c\("Sph"\), fit_method = "gstat", constraints =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 494.9 Td ("positive_semidefinite", ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 480.4 Td (  Fit a linear model of coregionalization \(common range estimated\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 465.9 Td (  Returns: A GeoStatLMC object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 447.4 Td (gs_interpolate_multi\(data, primary, secondary, method = "cok", variogram = "auto.lmc",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 432.9 Td (engine = "gstat", ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 418.4 Td (  Fit multivariate cokriging under an LMC \(predict with gs_predict\(\)\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 403.9 Td (  Returns: A GeoStatFit object \(method "cok"\); no surface is returned directly.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 385.4 Td (gs_indicator\(data, response, thresholds, ordered = TRUE, engine = "gstat", ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 370.9 Td (  Fit indicator kriging for threshold exceedance probabilities \(predict with) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 356.4 Td (  gs_predict\(\)\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 341.9 Td (  Returns: A GeoStatFit object \(method "ik"\); probabilities come from gs_predict\(type =) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 327.4 Td (  "probability"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 308.9 Td (gs_probability\(data, response, threshold, engine = "gstat", ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 294.4 Td (  Fit probability kriging using indicator plus continuous information \(predict with) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 279.9 Td (  gs_predict\(\)\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 265.4 Td (  Returns: A GeoStatFit object \(method "pk"\); probabilities come from gs_predict\(type =) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 250.9 Td (  "probability"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 232.4 Td (gs_disjunctive\(data, response, thresholds, n_hermite = 20L, check_bivariate = TRUE,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 217.9 Td (...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 203.4 Td (  Fit experimental bi-Gaussian disjunctive kriging \(allow_experimental = TRUE required\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 188.9 Td (  Returns: A GeoStatFit object \(method "dk", status experimental\); predict with) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 174.4 Td (  gs_predict\(\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 155.9 Td (gs_check_bivariate\(object, pairs = NULL, simulations = 999L, seed = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Check the bivariate-Gaussian assumption for disjunctive kriging \(Mardia statistics on) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 126.9 Td (  normal scores\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 112.4 Td (  Returns: A GeoStatDiagnostics object with simulation-reference p-values.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 93.9 Td (GeoStatLMC\(empirical = NULL, gstat_object = NULL, variables = character\(0\), models =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 79.4 Td (character\(0\), eigenvalues = NULL, diagnostics = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 64.9 Td (  S7 class storing an LMC fit, eigenvalues and diagnostics.) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 7/13) Tj ET
-endstream
+<<
+/Contents 33 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 10 0 obj
-<< /Length 4842 >>
-stream
-BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  Returns: A GeoStatLMC object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 773.4 Td (Three-dimensional soil geostatistics \(13\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 753.4 Td (geom_3d\(z, z_sign = c\("down", "up"\), z_units = NULL, z_scale = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 738.9 Td (  Declare three-dimensional geometry \(axes, depth sign/units/scale\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 724.4 Td (  Returns: A GeometrySpec object \(3D\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 705.9 Td (dirs_3d\(azimuth, dip, tol_hor = NULL, tol_ver = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 691.4 Td (  Declare 3D variogram directions.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 676.9 Td (  Returns: A Direction3DSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 658.4 Td (aniso_3d\(azimuth = 0, dip = 0, roll = 0, ratio_h = 1, ratio_v = 1, allow_roll = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 643.9 Td (  Declare 3D anisotropy.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 629.4 Td (  Returns: An Anisotropy3DSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 610.9 Td (depth_function\(depths, method = c\("equal_area_spline", "layerwise"\), extrapolate =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 596.4 Td (FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 581.9 Td (  Declare a depth-function geometry route for profile standardisation.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 567.4 Td (  Returns: A GeometrySpec object \(3D, mode "depth_function"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 548.9 Td (gs_depth_standardise\(data, top, bottom, response, depths, id, method =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 534.4 Td ("equal_area_spline", ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 519.9 Td (  Standardise soil-profile values to declared standard depths.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 505.4 Td (  Returns: A data frame \(sf if the input was sf\) with standard_depth and standard_value) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 490.9 Td (  columns; method = "layerwise" needs no optional engine, "equal_area_spline" needs) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 476.4 Td (  mpspline2.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 457.9 Td (gs_validate_3d\(data, geometry, check_duplicates = TRUE, check_units = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 443.4 Td (  Validate 3D soil-profile data against the declared geometry contract.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 428.9 Td (  Returns: A GeoStatDiagnostics object with PASS/FAIL checks; contract violations are) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 414.4 Td (  errors.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 395.9 Td (gs_voxel_grid\(data, nx = 100L, ny = 100L, z, geometry = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 381.4 Td (  Build a 3D voxel prediction grid \(predict onto it with a 3D fit\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 366.9 Td (  Returns: A stars x-y-z grid carrying the 3D geometry; the GeoStatVoxel product comes) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 352.4 Td (  from gs_predict\(\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 333.9 Td (gs_slice\(object, depth, tolerance = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 319.4 Td (  Extract a horizontal slice from a voxel product.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 304.9 Td (  Returns: A stars slice at the requested depth.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 286.4 Td (gs_section\(object, orientation = c\("NS", "EW"\), at = NULL, tolerance = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 271.9 Td (  Extract a vertical section from a voxel product.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 257.4 Td (  Returns: A stars section along the requested orientation/coordinate.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 238.9 Td (gs_write_ncdf\(object, path, variable = NULL, overwrite = FALSE, compression = 4L\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 224.4 Td (  Write a voxel/surface product to NetCDF \(requires the optional ncdf4 package\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 209.9 Td (  Returns: The output path, invisibly.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 191.4 Td (Direction3DSpec\(azimuth = integer\(0\), dip = integer\(0\), tol_hor = integer\(0\), tol_ver) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 176.9 Td (= integer\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 162.4 Td (  S7 class storing 3D direction declarations.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 147.9 Td (  Returns: A Direction3DSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 129.4 Td (Anisotropy3DSpec\(azimuth = integer\(0\), dip = integer\(0\), roll = integer\(0\), ratio_h =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 114.9 Td (integer\(0\), ratio_v = integer\(0\), allow_roll = logical\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 100.4 Td (  S7 class storing 3D anisotropy declarations.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 85.9 Td (  Returns: An Anisotropy3DSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 67.4 Td (GeoStatVoxel\(data = NULL, type = character\(0\), geometry = NULL, provenance = NULL\)) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 8/13) Tj ET
-endstream
+<<
+/Contents 34 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 11 0 obj
-<< /Length 4592 >>
-stream
-BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  S7 class storing a voxel product and provenance.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Returns: A GeoStatVoxel object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 758.9 Td (Spatiotemporal geostatistics \(9\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 738.9 Td (st_spec\(time, units = NULL, regular = NULL, geometry = geom_2d\(\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 724.4 Td (  Declare a spatiotemporal model specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 709.9 Td (  Returns: An STSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 691.4 Td (st_cov\(model = c\("separable", "product_sum", "metric", "sum_metric",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 676.9 Td ("simple_sum_metric"\), space = NULL, time = NULL, joint = NULL, sill = NULL, nugget =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 662.4 Td (NULL, st_ani = NULL, k = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 647.9 Td (  Declare a spatiotemporal covariance structure.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 633.4 Td (  Returns: An STCovSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 614.9 Td (gs_variogram_st\(data, response, st, spatial_lags = NULL, temporal_lags = NULL, cutoff) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 600.4 Td (= NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 585.9 Td (  Empirical spatiotemporal variogram.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 571.4 Td (  Returns: A GeoStatVariogramST object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 552.9 Td (gs_fit_st\(spec, empirical = NULL, engine = "gstat-st", fit_method = 6L, bounds = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 538.4 Td (...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 523.9 Td (  Fit a spatiotemporal covariance model \(gstat-ST\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 509.4 Td (  Returns: A GeoStatFit object \(method "st"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 490.9 Td (gs_predict_st\(object, newdata, type = c\("prediction", "se"\), neighborhood = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 476.4 Td (chunk_size = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Predict from a spatiotemporal fit over space-time locations.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 447.4 Td (  Returns: A GeoStatSurface object for stars temporal grids; sf points with prediction/se) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 432.9 Td (  columns for point newdata.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 414.4 Td (gs_temporal_grid\(data, times, spatial_grid = NULL, geometry = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 399.9 Td (  Build a space-time prediction grid.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 385.4 Td (  Returns: A stars x-y-time grid for gs_predict_st\(\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 366.9 Td (STSpec\(time = character\(0\), units = character\(0\), regular = logical\(0\), geometry =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 352.4 Td (NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 337.9 Td (  S7 class storing a spatiotemporal specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 323.4 Td (  Returns: An STSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 304.9 Td (STCovSpec\(model = character\(0\), space = NULL, time = NULL, joint = NULL, sill =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 290.4 Td (integer\(0\), nugget = integer\(0\), st_ani = integer\(0\), k = integer\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 275.9 Td (  S7 class storing a spatiotemporal covariance specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 261.4 Td (  Returns: An STCovSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 242.9 Td (GeoStatVariogramST\(data = NULL, backend_data = NULL, response = character\(0\), st =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 228.4 Td (NULL, settings = NULL, engine = character\(0\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 213.9 Td (  S7 class storing a spatiotemporal variogram.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 199.4 Td (  Returns: A GeoStatVariogramST object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 172.9 Td (Resampling, simulation and uncertainty \(11\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 152.9 Td (spcv_blocks\(size = NULL, k = NULL, reps = 1L, buffer = 0, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 138.4 Td (  Declare spatial block cross-validation folds.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 123.9 Td (  Returns: A SpatialCVSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 105.4 Td (spcv_kmeans\(k = 5L, reps = 1L, scale = TRUE, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 90.9 Td (  Declare coordinate k-means cross-validation folds.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 76.4 Td (  Returns: A SpatialCVSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 57.9 Td (spcv_buffer\(radius, reps = NULL, leave_one = TRUE, ...\)) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 9/13) Tj ET
-endstream
+<<
+/Contents 35 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 12 0 obj
-<< /Length 4915 >>
-stream
-BT /F1 11.5 Tf 0 0 0 rg 42 799.9 Td (  Declare buffered \(leave-out with exclusion radius\) cross-validation.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Returns: A SpatialCVSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 766.9 Td (spcv_ltlo\(space_group = NULL, time_group = NULL, buffer_space = 0, buffer_time = 0,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 752.4 Td (...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 737.9 Td (  Declare leave-time/location-out cross-validation.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Returns: A SpatialCVSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 704.9 Td (gs_simulate\(object, newdata, nsim = 100L, conditional = TRUE, engine = NULL, seed =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 690.4 Td (NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 675.9 Td (  Conditional/unconditional simulation from a fitted model.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 661.4 Td (  Returns: A GeoStatSimulation object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 642.9 Td (gs_bootstrap\(object, newdata = NULL, n = 999L, scheme = c\("variogram", "parametric",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 628.4 Td ("spatial_blocks"\), level = 0.95, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 613.9 Td (  Bootstrap uncertainty \(predictive bootstrap; coverage labelled, approx. 0.90 in) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 599.4 Td (  known-truth checks\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 584.9 Td (  Returns: A GeoStatBootstrap object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 566.4 Td (gs_uncertainty\(object, type = c\("se", "interval", "simulation", "coverage",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 551.9 Td ("calibration", "exceedance", "ccdf", "expected_loss", "management_zones",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 537.4 Td ("posterior_hdi", "conformal"\), level = 0.95, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 522.9 Td (  Uncertainty and decision products \(intervals, exceedance, conformal, zones\) with) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 508.4 Td (  labelled estimands.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 493.9 Td (  Returns: A GeoStatUncertainty object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 475.4 Td (SpatialCVSpec\(method = character\(0\), size = integer\(0\), k = integer\(0\), reps =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 460.9 Td (integer\(0\), buffer = integer\(0\), scale = logical\(0\), leave_one = logical\(0\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 446.4 Td (space_group = character\(0\), time_group = character\(0\), buffer_space = integer\(0\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 431.9 Td (buffer_time = integer\(0\), seed = integer\(0\), options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 417.4 Td (  S7 class storing a spatial resampling specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 402.9 Td (  Returns: A SpatialCVSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 384.4 Td (GeoStatSimulation\(data = NULL, nsim = integer\(0\), conditional = logical\(0\), engine =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 369.9 Td (character\(0\), seed = integer\(0\), support = character\(0\), provenance = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 355.4 Td (  S7 class storing simulations and metadata.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 340.9 Td (  Returns: A GeoStatSimulation object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 322.4 Td (GeoStatBootstrap\(predictions = NULL, scheme = character\(0\), n = integer\(0\), level =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 307.9 Td (integer\(0\), seed = integer\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 293.4 Td (  S7 class storing bootstrap replicates and summaries.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 278.9 Td (  Returns: A GeoStatBootstrap object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 260.4 Td (GeoStatUncertainty\(data = NULL, source = character\(0\), type = character\(0\), level =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 245.9 Td (integer\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 231.4 Td (  S7 class storing uncertainty/decision products and provenance.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 216.9 Td (  Returns: A GeoStatUncertainty object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 190.4 Td (Bayesian model-based geostatistics \(10\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 170.4 Td (prior_spec\(range = NULL, sigma = NULL, nugget = NULL, fixed = NULL, reference = FALSE,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 155.9 Td (options = list\(\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Declare engine-neutral prior intent \(translated per engine; unhonourable priors error\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 126.9 Td (  Returns: A PriorSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 108.4 Td (mesh_auto\(data, strategy = c\("conservative", "balanced", "fast"\), max_edge = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 93.9 Td (cutoff = NULL, offset = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 79.4 Td (  Propose an SPDE mesh for Bayesian engines.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 64.9 Td (  Returns: A MeshSpec object.) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 10/13) Tj ET
-endstream
+<<
+/Contents 36 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 13 0 obj
-<< /Length 5067 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (gs_bayes\(data, response, covariates = NULL, engine = c\("inla-spde", "brms", "spbayes",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 785.4 Td ("sptimer", "sdmTMB"\), family = stats::gaussian\(\), priors = prior_spec\(reference =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 770.9 Td (TRUE\), mesh = NULL, time = NULL, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  Fit a Bayesian model-based geostatistical model via a declared engine) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 741.9 Td (  \(INLA/brms/spBayes/...\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 727.4 Td (  Returns: A Bayesian GeoStatFit object with prior-translation table.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 708.9 Td (gs_prior_predictive\(object, draws = 500L, seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 694.4 Td (  Prior predictive simulation for a Bayesian fit \(brms adapter only; other engines are a) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 679.9 Td (  declared gate\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 665.4 Td (  Returns: A matrix of prior predictive draws.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 646.9 Td (gs_posterior_predict\(object, newdata, draws = 1000L, probs = c\(0.025, 0.5, 0.975\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 632.4 Td (seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 617.9 Td (  Posterior prediction with HDI/ETI, exceedance, pd and ROPE \(MCSE/ESS where draws exist\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 603.4 Td (  Returns: A GeoStatSurface object with posterior summaries.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 584.9 Td (gs_pp_check\(object, type = c\("distribution", "residual", "spatial", "coverage"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 570.4 Td (ndraws = 200L, level = 0.95, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 555.9 Td (  Posterior predictive checks \(engine-gated check types are declared errors\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 541.4 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 522.9 Td (gs_loo\(..., moment_match = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 508.4 Td (  PSIS-LOO comparison of brms fits with pointwise log likelihood \(other engines are a) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 493.9 Td (  declared gate\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 479.4 Td (  Returns: A GeoStatCompare object \(criterion elpd_loo\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 460.9 Td (gs_bayes_diagnostics\(object, rhat = 1.01, ess_bulk = 400, ess_tail = 400, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 446.4 Td (  Bayesian sampling diagnostics \(R-hat, ESS, divergences; FAILED warns downstream\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 431.9 Td (  Returns: A GeoStatDiagnostics object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 413.4 Td (PriorSpec\(range = NULL, sigma = integer\(0\), nugget = integer\(0\), fixed = integer\(0\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 398.9 Td (reference = logical\(0\), options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 384.4 Td (  S7 class storing prior declarations and options.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 369.9 Td (  Returns: A PriorSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 351.4 Td (MeshSpec\(strategy = character\(0\), max_edge = integer\(0\), cutoff = integer\(0\), offset =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 336.9 Td (integer\(0\), crs = NULL, engine_object = NULL, provenance = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 322.4 Td (  S7 class storing a mesh proposal and provenance.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 307.9 Td (  Returns: A MeshSpec object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 281.4 Td (Geo machine learning \(8\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 261.4 Td (ml_ranger\(mtry = NULL, min_node_size = NULL, num_trees = 1000L, quantiles = c\(0.05,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 246.9 Td (0.5, 0.95\), importance = "permutation", num_threads = 1L, replace = TRUE,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 232.4 Td (sample_fraction = 1, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 217.9 Td (  Declare a ranger \(quantile\) random-forest learner specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 203.4 Td (  Returns: An MLSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 184.9 Td (gs_ml\(data, response, predictors, learner = ml_ranger\(\), resampling = spcv_blocks\(k =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 170.4 Td (5\), seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 155.9 Td (  Fit a spatial machine-learning model under spatial resampling \(leakage-checked\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 141.4 Td (  Returns: A GeoStatFit object \(method "ml"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 122.9 Td (gs_ml_tune\(object_or_spec, grid = NULL, metric = "rmse", resampling = NULL, seed =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 108.4 Td (NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 93.9 Td (  Tune ML hyperparameters under a spatial resampling plan \(selection-bias labelled\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 79.4 Td (  Returns: A GeoStatCompare object with the tuning ledger.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 60.9 Td (gs_residual_kriging\(ml_fit, variogram = "auto", engine = "gstat", crossfit = TRUE,) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 11/13) Tj ET
-endstream
+<<
+/Contents 37 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 14 0 obj
-<< /Length 5045 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 785.4 Td (  Hybrid ML + residual kriging using out-of-fold residuals by default.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  Returns: A GeoStatFit object \(method "rk"\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 752.4 Td (gs_aoa\(object, newdata, threshold = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 737.9 Td (  Area of applicability \(AOA\) / dissimilarity index for ML predictions \(requires CAST\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 723.4 Td (  Returns: A GeoStatSurface object \(type "aoa"\) with DI/AOA values.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 704.9 Td (gs_explain\(object, method = c\("permutation", "pdp", "ale"\), variables = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 690.4 Td (  Model explanation \(importance/partial dependence via optional backends\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 675.9 Td (  Returns: A GeoStatExplain object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 657.4 Td (MLSpec\(mtry = NULL, min_node_size = NULL, num_trees = integer\(0\), quantiles =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 642.9 Td (integer\(0\), importance = character\(0\), engine = character\(0\), num_threads =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 628.4 Td (integer\(0\), replace = logical\(0\), sample_fraction = integer\(0\), options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 613.9 Td (  S7 class storing an ML learner specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 599.4 Td (  Returns: An MLSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 580.9 Td (GeoStatExplain\(table = NULL, method = character\(0\), variables = character\(0\), metadata) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 566.4 Td (= NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 551.9 Td (  S7 class storing explanation products.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 537.4 Td (  Returns: A GeoStatExplain object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 510.9 Td (Automation, Python and provenance \(8\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 490.9 Td (auto_search\(transforms = c\("none", "log", "nst"\), models = c\("Sph", "Exp", "Mat"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 476.4 Td (anisotropy = c\(FALSE, TRUE\), methods = "ok", engines = "gstat", max_candidates = 100L\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 461.9 Td (  Declare an auditable automated model-search space.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 447.4 Td (  Returns: An AutoSearchSpec object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 428.9 Td (gs_auto\(data, response, search = auto_search\(\), criterion = "rmse", resampling =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 414.4 Td ("loo", geometry = geom_2d\(\), seed = NULL, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 399.9 Td (  Run auditable automated model search \(candidate ledger, failures retained\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 385.4 Td (  Returns: A GeoStatAuto object.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 366.9 Td (gs_rank_models\(compare, criteria = c\("rmse", "abs_me", "rms_std"\), weights = NULL,) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 352.4 Td (pareto = TRUE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 337.9 Td (  Rank candidate models on declared criteria, with Pareto-frontier flags \(recomputable) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 323.4 Td (  from the ledger\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 308.9 Td (  Returns: A GeoStatCompare object with scores, ranks and Pareto flags in its table.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 290.4 Td (gs_py_status\(envname = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 275.9 Td (  Report optional Python interoperability status \(never imported on load\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 261.4 Td (  Returns: A tibble of Python engine packages and availability.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 242.9 Td (gs_py_install\(envname = "r-agrigeostatflow", method = c\("virtualenv", "conda"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 228.4 Td (packages = NULL, recreate = FALSE\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 213.9 Td (  Explicit opt-in installation of optional Python engines \(side effect: creates/installs a) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 199.4 Td (  Python environment\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 184.9 Td (  Returns: Invisibly, a list\(environment, method, packages, status\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 166.4 Td (gs_provenance\(object, format = c\("list", "json", "text"\)\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 151.9 Td (  Extract provenance from a package object.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 137.4 Td (  Returns: Provenance as a list, JSON character, or text, as declared in `format`.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 118.9 Td (AutoSearchSpec\(transforms = character\(0\), models = character\(0\), anisotropy =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 104.4 Td (logical\(0\), methods = character\(0\), engines = character\(0\), max_candidates =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 89.9 Td (integer\(0\), options = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 75.4 Td (  S7 class storing an automated-search specification.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 60.9 Td (  Returns: An AutoSearchSpec object.) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 12/13) Tj ET
-endstream
+<<
+/Contents 38 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 15 0 obj
-<< /Length 2864 >>
-stream
-BT /F2 11.5 Tf 0 0 0 rg 42 799.9 Td (GeoStatAuto\(candidates = NULL, fits = NULL, failures = NULL, comparison = NULL, search) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 785.4 Td (= NULL, criterion = character\(0\), metadata = NULL\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 770.9 Td (  S7 class storing an automated-search ledger and results.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 756.4 Td (  Returns: A GeoStatAuto object.) Tj ET
-BT /F2 15 Tf 0 0 0 rg 42 729.9 Td (Tables, figures, reports and teaching \(5\)) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 709.9 Td (gs_table\(object, component = NULL, format = c\("data.frame", "markdown", "html", "csv",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 695.4 Td ("flextable"\), digits = 3, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 680.9 Td (  Publication-ready table from a package object without numerical recomputation.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 666.4 Td (  Returns: A data.frame by default; character \(markdown/html/csv\) or flextable when) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 651.9 Td (  declared in `format`.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 633.4 Td (gs_plot\(object, type = NULL, file = NULL, width = 7, height = 5, dpi = 600, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 618.9 Td (  Plot a package object \(uncertainty labelled in the figure\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 604.4 Td (  Returns: A ggplot object \(written to `file` instead when a file is declared\).) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 585.9 Td (gs_report\(object, file, title = "agriGeoStatFlow analysis", format = c\("md", "qmd"\),) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 571.4 Td (include_provenance = TRUE, ...\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 556.9 Td (  Assemble a Markdown/Quarto report file from a package object \(stored numbers only\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 542.4 Td (  Returns: The normalised output file path, invisibly.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 523.9 Td (gs_reproducibility_bundle\(object, path, include_data = FALSE, include_predictions =) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 509.4 Td (TRUE, include_session = TRUE, checksum = "sha256"\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 494.9 Td (  Create a checksummed reproducibility bundle \(raw data excluded unless requested\).) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 480.4 Td (  Returns: The normalised bundle path, invisibly.) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 461.9 Td (gs_tour\(topic = c\("soil_mapping", "sampling", "3d_soil", "spatiotemporal", "bayesian",) Tj ET
-BT /F2 11.5 Tf 0 0 0 rg 42 447.4 Td ("geo_ml"\), run = FALSE, seed = 260901\)) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 432.9 Td (  Guided teaching tour of the workflow blocks.) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 418.4 Td (  Returns: A list\(topic, dataset, steps, seed, artifact, package_version\), returned) Tj ET
-BT /F1 11.5 Tf 0 0 0 rg 42 403.9 Td (  visibly.) Tj ET
-BT /F1 9 Tf 0.4 0.4 0.4 rg 42 24 Td (agriGeoStatFlow 1.3.0 (2026-12-24) - page 13/13) Tj ET
-endstream
+<<
+/Contents 39 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 16 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+<<
+/Contents 40 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 17 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+<<
+/Contents 41 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 18 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+<<
+/Contents 42 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 19 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+<<
+/Contents 43 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 20 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+<<
+/Contents 44 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 21 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+<<
+/Contents 45 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 22 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+<<
+/Contents 46 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 23 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
+<<
+/Contents 47 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 24 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+<<
+/Contents 48 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 25 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 12 0 R >>
+<<
+/Contents 49 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 26 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+<<
+/Contents 50 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 29 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 27 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 14 0 R >>
+<<
+/PageMode /UseNone /Pages 29 0 R /Type /Catalog
+>>
 endobj
 28 0 obj
-<< /Type /Page /Parent 29 /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+<<
+/Author (Walter Pereira) /CreationDate (D:20261224235225+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261224235225+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (agriGeoStatFlow cheatsheet 1.3.0 \(2026-12-24\)) /Trapped /False
+>>
 endobj
 29 0 obj
-<< /Type /Pages /Kids [16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R] /Count 13 >>
+<<
+/Count 21 /Kids [ 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 
+  16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 
+  26 0 R ] /Type /Pages
+>>
 endobj
 30 0 obj
-<< /Type /Catalog /Pages 29 0 R >>
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3299
+>>
+stream
+Gb!#^>BAQ/'n5n\37E%`PZ4LdP2aHPIFogj:-(s*Z(:9?B/1/)8PFA5K(>be+5cMe,UM-N*$sk#fs(RH^qmj2mY<=6`d^>T:3*'F(Nf:QODsDm:;X>"\p-lG(C,F0=;+Jd^aI<H!cK:(Ea7Q-/tMrei6_-_6*="d7la9jOlZ]ZrKP_*5t`u]'Q#@:.9]ILJg":"reE3:*HsjCJp3$:0+`9A92;7,;5_1Oo"9gKf3*An_K%5t/k:rhpkQ^HFM,e0F@aMO`f4.og#,0+d1LguhGe(BW+U5BR4b*&ko3,d>[[f"og)TjO<ca8I_b@&r)gIO8:Kc,@2O[u%<$`bb!fK1'2LDU[7hK2ZEsZ[Jp.5.iF:"bL=X9L0qUEX!StQ=1Fu2Q8]8es#4QnP[mc*DPMn7T%6Va9)EbM+/[d!ikRgJSG*2T;)kI[Gd_DAPEU]/CB(m.Ollbq*aOkV^?:5RimKJ22;ij#-=Zkb:/SY4^^t.uld:rQa[BuK2HTM(X:XBsgRc)4JiWcS;K;7$.3BiXGD'j6uphM<sam$_:8Pm2C-TSUm0o*$Jo,JbI4Q=0J.W3ZoUP166%S]re-Apqs:!?58b*l=ifCMsR1Rc9W$uJq.9[\3T@!Po%U5nh-Y/g12:8&Yc0jVb$3n#b&*S7&&nZ>c)>`^M@81KK?NZ%%/VGYn*Cm?j"g3$&no9Sga-11Dhg8INVb?>uCBLr/s%D1RHgSXeH8=4aQ`lmrRaq?3Nq>&j9MZFn!JY17M4U3sXek5$bCa[RZ9\=-.\8tO"V]U/sbmi@%(Q,E$8\[.)^mHCs^_M<2PE+a[Xt`P`ZcOobCbfbWp7"J2C.^T8fYM(K&`EtA]ueiifIVGfQ0kSpYVfe"c*E\?[R*/]>9P?j=s8@jJ\gSZ>Mn#,c7Xgu+mm9>D[KT:Q>*1E=@`0DEE?oMX)C3HW^)Kb$[aNU08Q^VO8-O!TdZ#6mHH(;b%&@%7o'2mZJQjBU$;'6?p0QR7tMiLIZM`a=A48];nJnICsCFQGu*QJA@Z-SYM:*)>-Zn-RR2A(UXpJ1o_qlqBN30fCns*U:5ubI/^e7ARU2#]a@:Y6_mQTDkie&)h-+golsUbn]eoKBXGXb4+61r`B#SOQN9*D,[R1hR_[XZolmRN$*sao6a.J1hJ#-r=6tO?k%;11)=tHJ$4)B?<nLbRg^A`%k)C'i5cqIRf.D58uFE.$EF>m[VT.%=TAaaLBJ6>S$!B9"[d^FT%K9Ya]ZP4(u1%.]'1TEVcMDce"OhWGUO`,7\oo9XC`h_blC#W<UBiUr<L'8q-A#ck;#PFnOG>1,P'>Vd[Q'I=bVK[#YV`/,^XND_[)n_W9X??irJ#@"^A=ioW3H_]DdS(\CZ<<JLFns7Uh`A121BXic0A1'uNh!n^E'Tq1-I<(Kl0iKrDZ[Q71N4jb`5I_DO=pbW:)E]uM4:G,N&Zg<#^^@>3q\'*TKfj-0-8Ch*oIu_"_SS>k"HZ4&"?)'dQQWu(#]$3Uc:q47H8JW:6m!S+_#ZZ#p#'Xf1^RUGD@MgLbOJi$GCUCVZMGl4)0n^*7'>C%aH/-\%&mtn'2`3K3/dI*?1L\ph`dSALFAMd*.m$TjsqR4)nH0>?p"!H$cF!dDilep+Ujb.!pB(fs!ZZcl51/a.lko4.3G"p?M$2VC$Arks57"*SBiIcQ#Dm+GodhBP.r.4L">8P?:mS0Y=F2Y]8X(1_toThD-rEj&FURqIJ/>g?[",9CmKC=t>JX,YKgM';j%$-;#jgSDp"%r^j7+Bb#9)kfc\eUI9=U=(JiXF^1?W/3sS$X\F@jM0L&e:]f4JfbIb[%F;7up[>iJYr<Mm#$gg'[kKH+48e].Z><KmHQpBbZ::gn-n2?1/S>bV'MlnP6ad`_\cse04QXqC5>4$`I4<>)iioC`8=*;EY=q64OuSAt1<\a[%sDrHReA)Q@uc@6fq?9BP@eGYEs?Cb7#Rsogrlu',WX5uG]E='<J8METcmS_c`*mH8h/g?@*4sLM8V^"dhHN4m1DZFd"#jS9t3?[6@q[f<`0^>ZqUXQB3(JX_?ok=^i:d8.OEgoC3YV@P$4aS8+:VP6#@<5n5QdbI@W^JEZ#[-Z!]Oc%Wp?G=C?LE?W,-.dZjkdMo(8m_a;p?fVs=`(4]?*_ZfdDH<@B13fT%c,0r:nD8]8n.p;B!r`8RBT3r"[12:XQa'r0ejf6ngCF51/YZ^1D@'-TTH7.VpnqQ)r]r(o)Rt&0NKrS%elksrRWol+@@85!I1J-\-YsZkR?'HcPmW&G@AC2CI;H79/Hs'F=[(cP$c.g]Ke9/0F`+Ncm&Xb!"F^,_>K>W5SO`A)S3o;"0<GsXkWt4C's"!_V3JWfOir%##%-qZ0qgjN+#@[(HQ.@DH7UPXh.bX#n_E]NXCUX%C"HqSa.m.GM$/muU2<m6"07ScQ/S33GUjZGl8QujI1<+>9l"f1KP^15J9sMj=0N3jm\l>]aDUB=u.e?u'5T0'+%gahYJp=V:!3o.)p.]_B)a-8&e>+47.SfGBOg;:pKPec>a%tsp_-X2'Xtn8f1'a\H;*g]"fa?.'"=f\:ZDl%4QKkb1p<)[qDZjTgA'B9BR9CY]k%=<]MW-KZ@/4ifQE;URQT!$X?j8thHFn,YZn5Jb'9mVUf7,-GpT!FMmI/%OX`N9&<SCH49e<9aVP0(6,+6]h0tk=j4V#f8Msmh>4t<Vq0J1<!_:n%@NB!0C9j-@WZr!B,WVW]3k::g<!Yp`+2\l7,%YY'b;n5R0c3^L%:""b)iLS>B@b;i]VkV27\rRXgpJ],ud..K?G1u(Ag6+Jp6hJG3<^4iEq8Whk'KOOnDspKRQC\(+%_'pAFYo6PGa1-6%'_E61q7-XM@4Zo'cTm5<ZZ1DCiod`EBt0Xm+YFj7;1SA[k$@G.MA6D1m__O7a^N_Xqg<Z;Wr>tjh9u)<k-OT0GTu4f8&ZqEMM7V.^lc4mV2=4nJ6=EZ*j(<3.FG>@Cn-.>r/21gRgNci';WT\5(pF\GJm7Fr%gXZd67([`[Z-B5W,9ip@:%So=H$"1l[Z"94KI8,N8?G)YoFipLC[:M@K46t&0F?p;tXL]SXo%m1nW0"U^6P=ROlm#g^h#),n7C0tUB)QL5/!Lh6OU%_9@$%HUal<17((2_ZOQhroJF@`6HgBL)X4=k^-2gVWfG$IQ*NZJCki'3Cd=%JFno^_?Ro=U/r0)5QqnN5F[Eu?I1^5:J5Ts+=iYo5e-m187M'T#4\lhgjaNQK66s-sWF"hI^uSglJ=pRUe3&6l_aq@8#32qG%-k.CVA1cEUno6>BH?Q)V``;~>endstream
+endobj
+31 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2929
+>>
+stream
+Gb"/)>BAOW(4Ol=33tE3OY\ltJG8L(+`677GHtpu/);#dA1.eJ&G*=UA_6s2cN-:g:*eLb1hi,<4Z3<R3&ikTqZ)c]_dBSHV`DPR'6nuJJI@hrJ:!:]P?76o1A^I\nNG18!$"dfT$P4b/pBZ!Y'q5p\/Q1@#2jfhKC?j@#^p"%i-Jp&``aR-+tM%Q0a`lTEV0iKUI_mYe4])CX^3DTTIr6`P@^kFOl^_T[$Op@#Ma;>#1Khb,.QRj6?ps8\:AZIPI=Ucfj]ZInT4U1q,^SID0#oFG;+;3UCW+K?1*CFAtUVV8e?W`J"ZI?@kVd&2iJku>pkNh#b?]G^RN?A.\KLJR=nb@/Ynf7cmKu[b/'!a]OlDJS1'0qXS>J>lYr29\emc6Y<3NONqM"#s0iI)Kk[M8XPc=hTGW))MtmT&4#)K4$c.[JE\h$Un&=AB_Fg`R/uVT>=?INWD4g@3:&q0/-2R+T%_r>)G9,QX5&_aGl&u3(COGEE`GcIMYQ0/L)eMI_NE5]b`d]>C.[P9UXmXMDU"WN^91[F*Wg7^k[]1lDa5Zokkeul06kVF!F#H1.&A2HH7)4kcI\u66BmC2&R9+&rK,TpSF-S;7Z>!=m*+hLH`rL-E&%:baRN8L/n$T7^16kRdDZ:d33[pLd=m+s%QYEmG>$4e/XYIpYSXpf,nQ6oW)"LOTpfX>o\LJ:R*)qKsWm#QqF>THZXHDn$Omr*8,5.%nrH3g_-5eX3?=bqqk-@k-"#E/j`8AU6pYY;<<O\@]8Lq2mPPK&nUiHr([9Aam#:U_]GB:idQR7nr/`jrVjg&PR29=mUb$ZZ<U1+Bl@^^=O&[ri\I@V`s.s&Y8jHJ*MQRq?A"H+M(HmQD#5)2VhlbT)rA'3;<Js5m,5bIX<I""3NIn]9M.OG>[j]lC6Z_YDgs-.WY#>aQ.EPs^Hkn<&K\l+689I=n%e<rmW5,PbAenpgZ./j+Y?.gJhI(GRHXY*+L<0"C&:5F3R`*J\pRL0>"6oMIDXjlc'd-LR:7qXdFDJoF]s5&`s<K\>@OHD<Z]3QGf3LXu$8=p].3B&cnQ\h6u-X:JZk]6DCB(gDlqKkN\2qGt9^=V362YY-ZYit-hX>b1LHpE^q[6o[$60]N\Yc$Ll+!G8d]'`)J.<I`$FPZ,7Y5:?$p]t?a^2PM_64=_H,GOLK'u\Gk1N$Ci?#V#U@doOiCR7`(rEU&m[:^a/`Cj`u^1h%/9^D9Ud:ZnK\X5Xb-MWUurOaBOU]kLW6//CABtagq$0>-5Dc_[.S#N,<>#,s!&sAJ6GMihagU-XeScWV(,r:gc<lnrd<dQ$f]qN2Z89Za5ZU=$F.;m+0:4&_W*6.FDS%Xa=j*oo<3TPtprZ#CWiI!bC!h2QNaW\K>oH:G",b,utKe<QfLP!<uC_h`KiRG=)'OoX.;7_iu+'lrK3P*6,I`r(mHjXsZfk0rpZu5d4WHUM%Nu=N%8='hD.JfWGh;rV%B5uGino7%>r?2(^aF"Z^aMsU0AC$=Yq)6<\DdNH#q=V5KI>f71hR_K`X2iN]nhA[S'!=C%5V65^E%tZWDhf2n*@!4>UC2R%f5G!/3X8e=$#[AT.Zc&hR@M#DMsML'?bUc-rGk+Z\K@UinH-0U?l'OEQn<u"erq$&OH@lfJ@h(==&;r"Tts3:K3H8?/7ZVF!t8[T-srKmg.-L?e\\?M<SEuZUh@<BMro?oSJsY6T,bZa?9kQ'Pge`'Zh3$??/@Hc"fmR0+?\i<[-?7%j"+C$:_qG.5d8rIAg'?&5Z@c+,Sc.'P(OF$/Ad5`H(64dkI@B#R+ZB.&1g50k=;+\*lLfI2(Jhh,0ZhC)I5S-D"2tP]GhiW!\Rs0WM!=ITNe)c[>N<eEWR08Xs1AFfp_?s$gn954OiX`]Bu92Sq5G9%`X5JZ-=u"6U-Bl[sa3FqmQ9->f6a*5;(W+LS7_u%^Z<H]&ELWh2#8u[ft*j39]mI)kM>lFi4U4:3\\?b4Gn#X@h2IejYX*\$Dke&mPB?1$]SF8SD0<dLnKj<P(`=\h!*9"hb3rqU:$l/ZL)08X?lpGL2)K]20AK-Ke_DE4oo<$'J&FoPHi+%sl=M#"bu\3o11+rnem@S?BT6>E\5q^uILmWltKP=&!QGQ"`I4!FYS9d8Ufs66j)_XLf..l1dkhV##M+4mD<L4bMGd@,LO_!1'mN+SNW@&j;oQ#:Dba-p'`J2Z[JB@[=J<b.pG)D1?(m:.5([;!rEBrTT*b_L\>C2E?PbY-.GTK\2G\>_kV^8[SNF-da,sp*L@IodOf8%])b%mfYP&ilHrucm6mr4sX:.6q#.]HDY5QXRF>k^nXaQWrf,Z.3;6M,*s#?'$-4XD#8g>egEe&bCkW:B]n1!>PL3*q/eaNWF!cF.Z7n[#+_&k4`@Qn:<-PUnNY7ZY6VIVY_DrZ\#3jeTl,0j[EQfu'].M(I_prMmqs:RDKN87JMNX;qu4Dn=)nP12&'Vm-^d;^,j*sX:3-0C=[4uoVhnR`NVrjT.TOl6ALVt?(QXMq(Q;rS_n\t64q@rM!:A-:GLkQKG,;_sIDV6\-)8Ei=Yut+.d3(e[*7*HdD3CIWsTg0G8#0N=kMq]jtec&qu]WqhRrbI:WDdjL5!td)h*?R<&iePEK&]aj_eA%Sjm_>:tlG)1TOL%YF(g0F24fe<R!;"?:N7.L:Vei%.8'FIfb6A6BiLnn(E]1eT4qkQ6YMGpV%FmU57e_32,\?O0VPDP3DCZf0T57q:Jd:LYF)tb.G-ndbiPtDg]lX\2990lRGg^as(4NbNn$kT_9mJg!aG*Qn<C+OC@kS]ra*$-o!IK2f\J(ha[e2kJ5.F@UU(a3Pf8C3"gsiDH3HDg&4-$'tTeV$2!dM.6uHA;2?Kq?kTIl&k-`Ve!3UFHF(YqbAIT3@q%V&"4d$rS?VU<S_k!%#(2&_IuIe-5KTD+V>~>endstream
+endobj
+32 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2880
+>>
+stream
+Gb"/iD/\/g&qIao<t#R@^aU7XUu(Re&&$i.fL=.S)gD%7JZL'E[^peT8og-hfADZ6.G7aLFdp'eH>/h(Pk[!RNoo;^@R0I=WP;"7nBWOg]OJZ99GbKLikk=#I[lGt(_P)*/F\5#4E*FfKKIBa*-h4(`8Pl=JE):B64TS'&KZ0HQbh3C2]8S1.1(-TKLa[&#fKU?n/@&:nXs(.)GJ>.NH170LN0u.dat5+C?"AU<o*m&%\YQqF3=H&`m;1W4+hTF<[)GHPn4C:QkNc`08R5_=Z,ji9L$>bRI%W=L$(-&G[3i*GU^GmQ$nRcn)PWOl4=$^&fsLc.Li$LE$LZ_!DRs*$)g8?5a%sZe;96O:a7O,CBbiX`*n+N)36kpM'"c`-%/>62=cR,$=Yb9OXt8u1!9!ZCo^8V=K>/-VPuIHD-bjRQs`7HU8FHp:aKHM/,8cT'Vca<1#EoPg&h93U_IkIXU$?2H(1l</=qj";GK;nb'L"TCMn"0BFc2<NYG#6NA/tZ;.q>K7%AOOZss+290>3f(U#fO1:^6K?\42Z7`,L)9]n*Yp&<4Zkth>.A*30+l`lnt\(d'j>)r!qHtf66>#&k3(U"fqZjS!5#[IZehr1.G!Pu7]%A[lL]WA<#$@c,$q0b/ma%\Z^h>FNL.ri8*aq(FG0o+pGIJ<`]$,fE!Q3ClafiZ?Xr`a^]<E3((G:&sr[rGDa5;=B?2_*3kG08%SAnP>&]W2*(WaP"eUQ(^=+9)L(D#L(`:VO,]oAc56_:hRYO=,00IOWeJbpl1e.a)Ru(3(R6f[Kt3kg]1oh%eG/['dP8=i!5&S%)!W9b%IO%S^<_$I]>)9u`!2^U:oQS^LdAGL]oI*;B=Y(rM75Ueb0O&uBHVq1fBt8&t6VcI2Na)s7@.a96N\fB?XTBE*M>>!r&o[8Sn^RFQ8g'$X$JG&$%=2MK\@<0T-MCe!,G%B-?Brta98BW#4]LNN5GrdMBOKgQC=UB`0?00MB.FDDS]VTIk.'&`@+ROUS6<1fXQ%`AlkLjg^nRIiKlES<hHS@%%g6pS6u]"0l4Ys@Gn.oCuMV0.g$ri<9BDPc-1c6u+q,Aq%**LUi:C?K!P&#2;`8cnDT.)#g6X5!,',@!.aQYh6E]'FN=]s1Ml+78ek]7/H@[M.KRE$#UmiF8ut"<$Cdr$$$iOX/9oh+'3USZQUP*7WcuS[TT4m)p/$BSSk>F'PM'4G\F-JT_;":<"'*"!#!h8gPa;<PhX9jf#:OgVt9C_JT%1_('RiJj#HRVh&6OahA:0^4sCsbcghi2SMPY^3P3R3Issa[40P$`ghcm^4XKoN,eRX%W?CNT`FmAO^p1A?uoPDcdQ,52<#b(5Rp:@eL..`#>V'_[`Qq]a(QW29XD(#!U9Lmq$=1s0WrtNJau9>n1i?_qZ9HE`9hrM+-EMb3s.t9d<%.//0aSKAj&,Q2r$?P`ql2H/[RI`^bF<@GO8%GMHi2K\)4utSl7T(fp\eY6-TjYM$92,6X92\o4J2^N/!#O0eiDADMO#bZ1E,BUJ`R0<2hK<<*@pTVRk$-$PHYe<04&A`tKrnV*Oj-?&('[Pg>/D/taN?<<+[*?X-lZK^(cc7&YIcZRpp4G"hHYC`/J.;o/W94+lcLN;L=$,=^_k&Q<DkLo%%^@lc]@J-9&]MCT)Mm(H0spCn1_\>\\%^X2.pMP%*<FBK#9d,;:Ya?\9$7RPgn3A9Q)TY\0@2lh86Zu$i6Yq"o=ou(-7`To:C%"&Of\P080p$=>c2]<@X]<7iFaso!/3'Ke&Gotpe@PR/_'=FDZXU?$@I2%Bo!P^FVhnN6;1s6CgFY%His-+r@4?DImJ*?Nd_\achd6+nG\o8<iJ$0r3.[T@'#MhE+I^l@_W!PCW)]ebNd[_T6^J<,4_"K?6RP&G_gZu'J#Pd^Z"qC,DglNQc8R9sF'(gqtrLTU@#Ygi$)Z;YS6-tWGe0F%**hL:'P-t_3V6UuO,Zks<RAmC:B$+'*KUeQU`FXq6(TQOVN;<>o.(M"-OO0=Xj%/1A&@KZd$]-H*a#gfkMp_CZ5l"fCJ94?H!g0/L<0pUTkAbXJ.s6+__<`3-cKTIAFa**j`,Taa($N%n\9k5phLB?'*\o;p4D6s>a)L;9i(HSI>-f^m3]gs^Ts'Lm<'i2V<PkmW<K>dZZu,0GQAf\TdWeaVp]Vlpk>1/<@;nm"lVA8\G'U"s'^@QY'Z:.+%3OU[<L`5bPJaO`SqGi-Oc(SiY`s&pD]RH\-q(XOh3?Hi<3*1q-Ea_5H;R_R]d!k@5LF>?/ELdDc5?d/j=aer]r5_/9DaTTZ,tMpM3Kct)nAq$HHSbDX4-@T.V5B^dSn12=J!Wud7:q"U0SH[G^l%uh+iHd3cr-r*5GOZMkeYR3X/E@a#F"D]#*;b8NSB7<&3"kJtapK.B^aPfBkMu`qldq4!t$*a$IrZi6oH7g-:*\CgFX5-X?Ycj7;4cf=[=e&6Wqps(]7$+]bjN/k'7n\#rZJL<6.<?OE;"4^P>P4aP+:>*hr`Y.Jb07G?rMrf]<@LjSJi$JFHIh,KjHGpE&0>(oX8.RIpD5KHddh_/T?:BZ%hi:f]+NWC:d5X=K3.;.R7"FP"g/8ih6YMur,ppM_FX!A@r+.%fm2-b&aPegiEcdRm7kYK0,!dRsSbC]kNXNTWcQ'Mq3)/GbDZDqc(%qT>2Lm<<I`/?Z8TI3(KFX?0aqc2KR":/2'7MTYX(HD2m(uEa%5'9?/klpu\R!cd3pP)9%*BoVs<?)nO:S3Mm0d]]b;m@u<Lj/8KKcd@_Ai<[%c?1F#+iu6Vn7<:!ca$?!8pWud:&;-WC`Iq"o1cQCEWOEWBZe>=Bl2j125V%";1\blQl\8FT"Y\]qDrF'77#:ok3WFDrrI(Zi5,~>endstream
+endobj
+33 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2585
+>>
+stream
+Gb"/iD/\1;(<>>0;]H2oi"QJj;GYdpqBF\J4Wqg7RdAli"q&@NA9G3=8931.q]/Q[/_dQi\)%m1:6:8EFa+Cgr]egf",aieru]Pe^:T#!D](5=G7VK:iksRe]X\tD%S5M6(55#$*r,g=_EI$M*k_Ai^u9!(J/<h#_[M,>-9MY->n4=G;e2t&UdUR_$'2>V!Q<GOGSPgW!E?&(?m[KWP[c7#(s95.IS@o=7Q,2Vnd-0'#_gZf;]]7!I_l!1)-jt%R`M@t-:rhKb_oie+!dK@A_#:CE;'D$?7PCa(P0Ut'J(9LAX\/,H1qMY^PmqUXT_*L+MNX82B(_l\51PSJ4ADY#uo$VJT7:+Yt[PA_A6Pl??6B3,p!Eth?;U9:.!oZSIAr.YH_j4]M1j@;XZXk7O_rLZJ*eFXkH`lMe[10Z__Mi@n_RN(:EV!$e=d,@1*$a$,tgk;G9"6J7AV0Yu;!0s#("=m\3EV#s>j?:u+*Ja6Cu=F^K2KG&6JQL>XPSfo?*@3WSZ1"KGg8^#^A9nj/Ul"b+OKNroT)-8<)li;9RugKWEN(G"1M(N3>!nX55d7`+oH^W-F@#(eT*&_dT/UEj[9nB<T+5eM8"&'_o&SL<IFE$?5-YMo?0X/g;XTmC#\Fb1.D;d%4^P>n;#*M&b=\GRbU9K#JUR;&]V9TsL_1t?5?TX$#q9$Z4U,0A9tI9B:fEoJ,uPq;3UZ?!.Z&sEC;C0s*b]ZDj,@k]rJR0%/`kNS,Dp(58uC!dKA+s>B/E>GLp^=f<jB@309XpoK"@W.9J=k?J/AX*uZ88PE]4AVCKB&t;[TuNtT*jW%M0p>n:RQ9*b\b2ghQM"%@+4++L2'Obf5o=+q0RT3DMlN_je]t`lDjN3r_Bj:.#F+s)E,,'bq[<COfVPksW[naUH4C(SLSD$+Hd!fKk3l/H!D<&PDD*dg@7196KCG;W"eU$V,1H['U^7\XTn2^XlR4WA\hg2$JqUiV*/!!1%(97sRT\fn9HkO!)a^S_U!p]O#,5'P1tD[ED5'#DnCA?eE(7>e]GoO9h2UI':7[hPj,S:gdA<>`^c=.2p%p^jq\C-"&N-)RNlBeb;-IfVD<$Rpk:EaUhNkcVRpUur&G%I\qbS0i1_GL5V,2Kn<^CsU?9tCn0i&O\'+0sbiAdh*W3`79@0a\\lX!FdVtPmV-r`/r#Y>d]+Dubks"(]a9PPU:5p$f!1r\S2CWMA[8_rEPS`T\D;b&^`?(,T^r$LTJ\a`W7=^<pc3F>\W+]AmB1.@quqR,M+^ErW8%Y-&MJ&DULP+rhuHn!Gk,>gt*KobBn,1%5g&r?TmIYg<A,b`aE-Z'kP)::0DZK=p#]2:^]r9`CM?\,sE4,c76Bg)0u>T`sDn*nn`^B!k$42oZDd6R34ZWV'(=AS%kD`_"A8[bQVi&/]8pBA3Qi*4BiT2b6I9oY]C<]t$9%qW-`WT\%P(ZCeEl_&ZDX>E#u7Csj0,#YS)N[';?BtnoH0D5Ir7tY+E7A'G_SV%##<*PQp$5%I$$8<^+]e2o)'J=OFd8Jk!B1L^n%L1,-]jdg5m>oE*-fR*_\WrAFDNE@HZ76fqh]"]+)o)-4b'`&F._>N&j'bgdX'K_`82:gN5@<rIOr;7bmRUs.#i-Fkf#WsSB/8cq8Pe^"lALjp%O?u=(f"1S-`Z"$Sg09hDqhJ2;+Jg34(i7jp9n3JN`b@]Z^sV=QE6BO*ld^t80n\D!n.T5%VP2K;W1T8U:,6^e;d%rDB<TNF=&sr<AA_9j4eh#XhE:rq`\"KkY8JQ&c51ITfSe$FP<nS$<J\a"Y1l2H_Ll!=`%Y/riPB&?W)aV7SY0[V`oYjTB:EU3aYo[5#F:N%f3+u(,GnpBD#:?om*V='C9c,F^.l*=s&3?*j-)!"%9DCP^Lm'G)gp(R2<e'`tB3I?h#T@^LYm$'mkFNeUsD[7;P$\mB>.!hu3K1lfG.ES%WUfZamNLl^@/ZBC"o9@9UEAlA9?'OI(aCkO:3!T(H[WUS/05pe?+'Ap(HNi#GGMnZi,ia0I1Q1@*8&.dXVCXDqQ!<jVea("Tu#:691aB&mi8JGVbi_/]6H<Zk\;53kY(4YqP.qnqM;0=\Ics,mQ;m\3GaY1&!gWu##'MKaMWc=3s+p>G,QbZ-q3CEsUV+e_ZpoAZ]A6@D@p*Gl0Ggj*mM8Z5QpE*aMK(D6r2iCKp"[Rn@59RfKfn^[(f)($)0OfUi`Qd,hB&#)1+-q+#e2/(<P-'!P&0q1`<.J68%h.5R"+N[OIMp]J]hoVa#pPZ#q3?Wa>dFl!2%rD-$WdJh%D6eLGl;cXdUoAYPVRB&%>iniQ1X`gMVZ1Xk%S1[]rs8"dKQ>Ja(CekcY0Sb]OaooDoQO"j.P:Q5Q,^63rWKStb9Q%\Kn*?"67ZbFh7?+r;3ugaI!P3!5&UMjhmQm5ADG"V[miXKZ+&h@#fmQ&F;Frq-iC=f4RE:o+#j!C;i(Wn]#^pa1>`1[J+:8>>/p_(2_`?a>*OndLB?;h\d(%0_M[RCBP<lAm5j!&a"#Y7Q/++Ca8"io>KZbNL+-Ea@PLM*XSbSJYL2#X!pm:J4)Nq7!Cd.rW1*erIKrq2N7e~>endstream
+endobj
+34 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2712
+>>
+stream
+Gb"/iD/\Gm&qIao<t#Qei%,j#7D7TP+85DsiXWd?gUQVe"+aLID/CTH/'5ophqni2ag*M1okrK+H;9QX'&SG]iB.f3(3'2Zo`$lUpu`>thcO7mR*NNgQikfAphi.h1h*Ut=hY-b&\d:/^k?RX^(!;U58*HF._tbnFs%%A%@Q]kI@%e+a>=e"(-)arMbJfV?i\F%5BmV=@Co>gW.nmE_F=^OP/B7_Pj.p?h:5ANPGq'VR*@V7`e"Teg(N#SR9dWd`(LuuePaO.D_*ttNIN)N]2E3G?,?.X9OCZc]e3RE@_TJ=BGE*E\@o3:EV(2q(lgWWT0#^L@=Utfgi#Bt79VqsIE3[u19MeGdM;&c_b-j>bK"B&Y2IO4]DukT@=qro?jiOt+P,/kAY(N1aaf(E[]<qY$T"ca-5C$m-C(u527L6!bF8]G9Md1pQ89>[jbmOR^V#/-oSkDb]eQ03i%Iht6/ulO5j>G@A1:sdC;dN#RYfME_t@8mc?<CY@7FXg5bp5K3A(hpDW4eI/Ct8R$ip<p9Cq`N7R05\\ShE_*4.LCKNM]P_"d&iGAjDZro%-EDqA4HH5>CV9B$jM[QF*%5]a<&`_^%"fZ%Uf^pkIG2HmgH>UKZ/X24<t2_\Q;pCF9'Kh?"<,c[UGC8P16U661gcsks<LhC3Lg\>^3-'qK6oj@i,:6H[B;i)L>M6h>)bAo\NeOKF$(3QTW:W"b`ameoodrqduX4c%So%6sD9o@bPBUbj8\;*:4.aoqub9]Z_2sYWKlWDmse*bYCN,M]9APgHiZ2C9Gj\i'GlSu$31kqr.CG]N=`Cm/(I$LPI!`gd&C@i6*2fj(HePBl>hqe7sc0U<.)bMep,!dGW,7^,Q/)XioL@L>1?C++RGMQJQ</:DpN+';^O;=m>%Fr*/70S`d]nE>7-qRqN)/8,;gK:P_F^Eu[2qh(=Z@j,8.:e)I=a0SdWNVarr<!C\NFu#p1g!^"/UnC6-:>B?&,pu>\9O,?*n#QB*`2tU\k%hk\@oq!k%"As9bfq]fb<a!#NkhE5T^b$(ATV=fhJ2\FN0#D_Ip^p*)dh_U/-!1Pq^/AA<We#h\<NOXd$;c>F_IqTkJ"NS>+Uqk`)o<T8n*TBaK_3j_4Mef!OBCM[=.40AHKi:"RXgH=Q-85MkjeDu+/tFIefmLAQ45%2XBi+r#_r7iI8n)kr5SkR\>#G?rJ%a$It`hc\20G`Q#^clReM-ZHupr)!-D.ErEOS;]%uq`&oXPYMe<FeU+l^>iK^hDFqB5]=4]T'Onj3-QAYS-R?%+U0V*.)!Nb7YhN0>N-=>lOl(a:NBG^kYAkrEI/[Up7?us6X`1q!,p:(rBEVeS``k<<`2$J6KKY:Z!*jia/^6_(+JED/?=sXBE*79HNRka5LgsY%j02"?Qsd>3laY(S;gnJ65K:mU2Mc813qSGSbpIhCA#B;=0L4:Oj9Tk875K0JO*MRo:16.cB1,blh1^RdrX/YG?rJ%a$IrZ0uriHV@53"FWC&0(ZtYQ1ZndE\[mhX[2pGdP*.S!<?Q_HrH*BJJQcWjN/C^MNs'O=.Zo0,fb\4aK9dTd5upid4qa;6RAVku&f"b+(/\7723%q!;=M\?]RKgYA?+)hAB>0c^4lkL_l;,R?@(B;XWH2_W_Cs)<\O;tl9_ldeb5s(g3uPo+f[ODqWJ=;5*K^d:>11VeNAaM\F:H;h>-R6p<DFLL2-\R5Eonp?a%f/`j*YuAs,on>)'G4UXRV%<(:jZbLr9/XsT7R3[+iuZ<rl7W51HOWX>b0Q#rNe"+oBSk[gh1pq1n'RuuTWd5q3Ak@>hYDsDqM$^/4@8WN+\a;I=-*OrJE^EDcm,]hHl)pctSNI&)pJu8,`&ItJ"a^=hIn%t_*K3f%?O>@neG-a;N+Nr\7pqI&0J\dOcVBJ?K(663EY%-@-7MhH>$/^]d[[N@b'jQmN$smBoNL-`KY8qUeSl6:Z.F!gY7@FV9nf10J@@']I+t8=Ej<%.XP656gX:BP\:/,P$A3%YfqV$k=%,(faeadFKSL?Ksg;^<gRAB\Tm@Y,86qCR&O*,@73p3A]*D2$lm.ft!,E?Ug1?lBBht9*BBt3GgR?PF#rWA1G6])08^;g"2nO]62k*%a#ReS/2.s1;QFN_;-]P6jQj--hU9mdR"59i?`O?huN\@cZ\S9^_ET@BE+m[YtCdA#Cj'_ciBRj(M\%\,V)!@5;?cP)C?S`UN%9SS.iU3\7]FWdV37T$2X:g?q_H,#:ZInbjdG^Rt*kS0R7`9UUOkM6sk;W6qfq/d+%$ZB%Z>1ZXWl,\7;Q756]c,OkL4M0l*D$!@1W3tLS-.9_XdENm>nk`<4;AM;@.Yl?<cY`utq.T8<5PZ4IL^B.4?7:cYgjUX[DO+$.2DUQ/%9XN'Ik0*+*1YV@gPt7LMD],gU=l9K9l'lCHBOiZ:@NB(IS$J8%rS8V9rO3=EDU]YHkr#-H9cB$iT5UfV183p5BAe)bIIB7UUaRMGd7@dV"='P9Kc!Bq.Uj\HQ6RTIJq6`bu[f9B]]_<[6q]'J_=-q]>b:*'9L1cbg]7&j6k^;,4>SoeF7LHG<,K/S:'\ncEbF:ds"U&Y57"/G;#>-cOo;m]PAt*Fl4k[Zj>@@<YE)oHZL7\qR'!5oZ#EHCL4"\+4<^.3DrMb,gXKr,(5PaKb/$XY:EbD"*t)nRNRrt(BUZGV_4M9MfHnI2]R-.K$jSuA-`$M~>endstream
+endobj
+35 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2770
+>>
+stream
+Gb"/j>ArQ1&qJm<.g?.a3"(M8W-]'Ock]@',1q(.[-,CnTZFL8?!21oH*cb=5JsNSOhL):"EdJ'^_%lTSDfQuDoP`rT_Rio^ZcZpq^XWfGJIX+[04Mp*aE!dO&qO[-H,Wu-ObNM/G+;p#]h"FFQ)td-4K;h"h4TC*j!3PA&:Q>T&joOd9Xbt7nOu],@N<M(]eX<%j%L%\NWtCdDF:W@AaNV=i3(!<S:0\]PNbn4>60=+YKHBT/+Q@;hpo!DghbcOP]Q(WGae8nAK>,1].7QYUQWM5(TcDE:lgomtgI=LP1+,BToMW"J*,BE:g7r"@jIu83Oha3'sD!h61bl.P%/`DK64%:E)jrCkFVPYRt'W$1XC8cR<e(+Mnea\\L`I\P*b@8EDT"8K]Nm0d<m$CE#:`_4./P<D'N].cmNXF\6LTW]EhY+DObP:EQOb083X*mjfe5?h7as?jsO\n/!IK&E?hATQ[65=E.HWRS[]<20![0:c[.OXrV"8]Fh\@+^m4eGWq*347OS.NZZ2l"b7]SMg7<EB+TpZ;YGS@*j.:;`E;/8!RpX)?N5!;o<5@B]Ueb6b?95Af>Q9eoS!HXJZa"SW.fP@mcm6Q"@C#IF)g<RbkGQhpb[5hYRO9-p%>3AM_&`-e+2WQ>&OTK^KVsX15"_<_r4fjk>SA8oIG(2%C3;'?(QU"e9q2jVCHMIRk2mSqgJ])oVq693\+#pdZi:,=+>(NU<2u?T_Z\<#U)!OPd\QClT4oIB`IpiMi/I?#.;0#5Nt<Y6OUNC_LmcLIV&ipn0^W)C-UYO_BV11Ib.7X[W_<@qdO<;^F99%Z7=If^bT[D^4:@:i&N'BYWq1pNZKcWUSB4F%L\lj#rVlBiaRg_jkOZs"_j._o+SEJ376B)M3N<Y-*]q!P.R&>9Rl6M[OUQ\UpTR2Fur-[_KV[OhrV:M-7K2-dU63YJBh"#b,d!2DS:]tR2&FJn&o1<!Y,roCTChABGXHFUFg8q8ZJTFdO]@(27I04O"\fY5]\HW]1fYY"1?]59r]\\[8Ie9]r]RX0PQt*]@f)ibiHOskNu"LJ]%kV3$\h6M1D6<VWd*c3Sl)+hER[6!X&Q+Ae&T!5tE6mPEG#6+6aA='pLN)DAim+@=I;%lKECYEMe)>@r*c`qrI=CaqhlaCEqW.'X`pgd6TeL^d=[t!ceC0@j!YUNges+,u8Y*5'$uCh04!g3-m/[NN+dXWo_X2/DA6D%BL,shmeWc[W(b%/qTEEFOi0&@Ka6KTO$'tibV74ER]#I##55PLd:U*",!ko_2j^4:CoLA:sBIn*!?`cDlRq(8h+eQZ@NH)`$r*2WTrsb!sbfW$62J(1BIe.'KUua!?q+I">7YNoN?_I3bD]8arK7)I&\BFMUrf#(8&F32n.mX,^Llrm>)[(>i4tZIY3I3E@Y8K%0H]*M>'T,Q)cB;[n'&u9f_En(V%%<e6(6lY<e]o06**(]o=`RSulmKb3HF"".'h+gp@cYd8[NUO0Qk,0Z8D/0]GO`5#rNkCV`g4L2W`U8-I^,:iCTI/am<r0S-%(GQpGu$1*;>%JLqT2P)4sQ#FT-5\Pp!+n</q6(ArjCYd&U'Bp)%?nImS?la1OKR9q(c;?sYFO:`!UY/MMqI'2L$*-.\e)FP3CPegP)e$,r`KnK<XJYDa,l&%[i<Eo3r?OT7FH/!^K%.)65qUE]D+@T=O2bl[?=6s&%]=C[*D:]s.(p;.j,&8PgP4gfPV=RmjOINpf1.cL/c9hugL\*al&CDMLUPhZDOo;GL1m?fo<eA$eG>#ipAHnm(J(N_YI9fPG7up'BpS3BAX4be%NP8!L)6Uu3#\5#:bU-KqEXW^`pt++VEK_DMEBK'HA-6['R?=5J!rhB/<Sg_5G_]mN-hk%Wl#\@6SrCKF6f%%=rej4%_(gAd&`-,2TS"?`)4^;d*+ium`R^U)C#u'B_H^.gTgYGaYXAFio,NnBQb91%i=,/?FD]VhL8q&9m'kDVb,h]^+>dlP4Tc`p:>IqA>CC_]hPLP`DgJ6V;7B?k"V$SX#;]=fjDM5570<UI$uF*%<YTMW%B?.^t5'Wb0hPj2QISg>1R(=4fG-1)[pBOj2p$Cc+J\V[_JjZ[(W."bL&eI7FrC1&2k^MGX:*!*,Qlso/rF3%:.t=f$(%,Df>tCnbnug-GHj&!G91;D*L\JbI8??Z=Ht"Fd&XlOj#t!T%PW2H)Gj\ES5K!IpUL>)1LQ$$hsXm\ED;mEc$b^N(-U*df$4)';$*>bVnLq`(m&0%l-_V*p@dabNq3s>Acg>I9Kt0_PJd7p:@6GpUj%SPTMh.,oEbpoG]`(2pVoj=^^fGe+$uWmpulFP`SSOkd6,,%Z?q<FdkWA+_h9+:.C;++c]lP,n#<cZ=*2Nc_t\N<G.@^7jVKW;3h])U[O?/H*ZsM@+;A8%)20eYNHDbFnC4LlslG"0$Ukkc\tSjr//VDnk&]\q6c+3qTg92EQ<Q`%\X.!aY^;j^rP0nn4>h*JT3U!mrXAZ4bAECBl6(M=0#hAe)@b6!]G0@]+J[[)Mt5T)e"q_ou:>l_2$@oqrS4%!H3b08$E_BD#&Aq@U.4&e(DMb3=OI%,!@t&lERm[WbIs\1F]oO6]/;AOIPsl6(@^MF<ORt3?tDY3`)g%IT5]Xjapc)$UHE(+V*QK#$oAR(5=u]``bbjT(]7ZoW/(E5Ee36aLCkTOI#2A-8)]N8[&/2fM56-Yui-hh^@=KaJW4Ur80!U`Mas0L^](=WH?k-D$?!6G3lXFk04#UrrW_"pau~>endstream
+endobj
+36 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2479
+>>
+stream
+Gb"/jD/\/e&:hOm<u_DY:^W[8WV6Glct1D)+m@LsgV+L1BUOn2b*",$D>*FBUe"(;/[*hg,i5%6'ii!'*I5:f,UEX/J!p9p=Ta%-L%@qAN5K`DbTe0&YMd%Wkk>\Z4iY>=LrVm/B0`uMgsCb!hiBaE)Wfl]i-MU3hiA'SI=7HuouJs-lP:q+9T+SEfO+j#eN\;<,4>;(hPqL<k_5":e7B)L\1Q1uAT;"6qD'Qb!@'4j0QT58_1_=bpL\%lJRg&q?*0p(nV4UE3W=TBh\9X-S\aq]9OB:64V>EO8Eb8L2W@b(fIQh7Xmbm*BQXG$6R/?c_G8#((NXkkk"pt]-D?Yq%7uk'YYP>%KK[1=]Op)C8mE-"GiNi]3!gdqlXU!P^.+=i\f`>*'!&<TV's,AeW`fS=@X_ogQ'"CD*?T0Q=*#oU:-H":p!q'/,8KXjJ*MH?gR!;IXo0m+Lu5]Mat`53`SdS^)U#+/^9Ak^S,t<H0[>rh_6:2PWGhV#kNE^8*uD%Qnps_*t1=3&RUO=q'?rWP"XX1'mSqN1lAQVF90\K05iJ?5Q(/nNn@km>E@[rD,!.Dkcl]j:p.?`#t=;op]FH:1:Qf*o1R^1mLfd7,L==8i,[_5J`*?n6Iefggf?AUa-flMhd[agTgEBs96^VIC#,;\.%5h"+2_:5AXZS#,agYsH#*5KW(E6>C*7.@7=I%WM:HLDHEi_q3ucp<UWQ]:P&c,R]_U[SC(,cWg"Fq-GgMAOG5_aHM>km20b*V"`6L-ESG?p6mgQI:LDXe_1WI/oETa&IWbV*%AEcG1&d2/QRAA"_&Tq:<@p"Vq?7kV$W!fP*&f*7E7#;,LMhTA?TKedK''i8Xk-nqNa<>o)4\fG8CK+2\BU'Q\@;t)FqQA&CYI1UKA]#Z%*-_o>\m>4@N<@!EZk,-/;jo,(X3P(:FU<69][XUq8[7+d\]jAST8>elhtt5mLB0NQ!)B7R"a2"*eL8F2H]Qi*`;E+^Q%Osm!OnCQO<C>2L7ZIr.dVDuD%]Qj1/SPqS8^^`9Q?#%Tt3%^6loB1:,fc`94d^MQ.Au\jJ0"8[jpTD(>+`&7TU#7%)\?nDW2^+%p!nO]$D8QWo:Zm]65-eNBKG*W=_VsP%Z5?WR(u,mHp81V>E1.Oc'A&*5c(+XVf"X,A7?i7U00H9&/0BD]_YCUiFJ#9A"Xq%_.QF3t_7d#s?;WrG:n3fV2M9(W.?7rgADc)FIE"[4G<[Zn*^rrW-pi?XI)g2hk"T6pSBd8n*8Yq9?Q#C:oPdpo4LlAYFF]A=S!J:WpVp4q.8_U;<OX>Qnf9kfD?nY/t[M-aKgBRb*$/#Pa7C%K0$E4+Z`_!O=t5b5m_#Skl(6&$eI>bf5;I#@e-P+^2(=dKp(4SS1<dmq>pd2N<,>O>Z#4aE6_;+S.`/*@8e^6PNb#i\iHi)B\J9)Y-J!oBn4iMlE:[0QV29PqMJmL?ju%7O!\0O]H'o[^@MdalGfH4$*fEI+pIIGQD>%]meK&\f_m/po)XFacI,2BE6^X/IQOcZ6"Pg<"<_4BnK%h$YJ*31>(l/)!u,3*!,^,^AS9:l:#VAY,uCamd7PJ!:nsE"jB.1GpnWC!-Hurg;V:rpFbiF>IT5fbGtQY]9GWGgk:(GXi=_[9u^aJfBjWR=\,Z*[Q'WJ\?sB^Z;B'1.#@TsgIFBRmmOo2qO%UM83[oG_E7-0rlol0JOADBVI.,pLD.FrhfT2@=0Jg248SWVs6Y6Q2Jg[/?E@u;&3C.UpG,6/;29M?8sCMc3m8SDBSH[l`<'AR>D[\6#Xo?Se<?U;]0+2'<T-QQ.+LUddQ_nR8/UEB2<22SG^sSI0/u(_CPSB?D(@dlXrZo<U)WkZ\+XeNg\a"Ua8RHe]&Vf(n@%?MdE9[I3m]X`Io:GhPS24JD:0F%V,^r0>;'Zk<Q@D&cTUrI[Wjhb]2$PP*B`l55BuJ4)*a[<Saa"-pbHoZA##>e$fk-QFn\IifCHZ4+kH5d<-Me`NkmQ?N%IQ9V+2P^S_/$ndh/jAq?$t3^nUV^=W(.(pogq;)/T+\(h.T"mMTj"C_"A&]#\!o6XuV/RZ_M&S<p5n]HgSt0:ArG"10XU<>0[AX%1)DBeEBNEu7opTj4iqBq`VEU;S:ej[%[D<XZgId)J.81!def:rh(I^sAk4PXQds$=iAQ:mWB0Q:8>*lZ_4R.ZF<E&1(L:(fNR=/+E=hZuC@q:nraDoS&(=$gm0uReP`5P"@mQQ+Y0!Qkph9.jQa.i\3@Z6@\^hd.;URFm+/bQhl3lA!5EtDq(*a1WSo6mi94,76Y\CRME=/1ZlZ);V^`e'4ldED4nk\WcsJA1U3N)7(;.2Hq_sNXj'<*Tf$AQmNVTh+DRJTok&-Ar($1&\H9aI^H_ao:Oh7[0AqFY?^tq/.G9ETAeTTiL11SK'_dfLidM<Hb/ktFRO?,ul\%Cpf;,:pTPJYh,CW#F[$Q6q9Ab.bb3S9gFp+R)!<f_&l2~>endstream
+endobj
+37 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2399
+>>
+stream
+Gb"/i>Ar7S'S,*>.h2atE/L"tWN-9r+`!QV6e7s=MnKr5(n%h_ki,0Se,K4b;C!PM9%pXDiNu@AL_;B(6LoMu8.#k+;Y<9"!</A&ZVq3q_/o_-,9BP)i72r=hgkJCV-sABA"i'a+O$["keas`!sVhZ*8CO!%l3YQ0k$cZmS]D\FH^4bU-g-\,%4tt0EU76+1t&TF+#I'Z3Jj*@A=6Ra^E2VAb'"=PFC+$BlO<@\AWsOO?"j/;)Vn?lj-&lY6;&0Pn5h0:j;gGs$1s8(M-km_=Rh'T1\>g&\^n0kdQ/pHmp3'P^SJ@\,$ZC3eEHfOjQ-TVd]"W$aEBGW;/k3TG2ATELNuV-NR77O3eHA.JV+1/e'#;nX0cD"Hgl,14WJ4,DQE%+=:ALQ=Xp0.)7suPY/kr7jV'^Nk0:J4f<!F`e5o(Qt#pO.,A?7_7rbh+$:/2r0mUE%e(8r,aYV^nYk)2V+LcHVZTH"V<K`mDB.3Mb`3V%2p;OOWK)':Tq:_3,MV<jbbuVBGIejqLbF,9fdRgeP7,q?)0e-XS7mj-VK3TG^45``qWC(]9TP1AZ;pq<h:BN>N?6ik!]`(n*&GhNI<Oo@iOT$KKTYHWR!4teNIg"Mn3Z@W)!4hH?EEIgaK+!UYLd@U$(aLH)_,ub^GV@',/(S\kSSCc9le(nrk'Q7<)pg,Xk_UW0m6Q[<]u'2)DdC.&+Un\f,C0;38IQA.*o(bZ<YqcnMfp_c=TRN1L\=fY*o>P%rmObh<Y:>';G6n9W,Upo@LS,2;O5!WU=D+G/<Yo.`HD'j[GU-FB$3_hUEjtWs(Zfm<:7E:GOOE!*<Yj8`<";prB2_Pd;TTRi,)LGgKVOR`HXcFLuhj_XO+p2e?=oY(Up,\iJK\&5F?BWZ$`u]U;Hq<G5iWlZolR]7#Z+Dl4QON;O(`528-Z0R<s@]h&pZW"&qtRY(Xigg`5K1&h_XjWMHT^s"),&qj#5E@:=UN&_r!Rm[p[FND?&,Ku32>o^aa..;7.Ob_KKBH'XZW,01P.5Sgc+-dj&UOih`JVg9_Zsrs0(osHS*V:<k](/TtpDG8N2VcjJ]%pP'@o(-[7gjCLP+5QH;o&ggmIeZ4Dr9^/j<D;T_n\3C7Z<"N(3C5%ZoD:=8F6$)gRSY--k7]4GjWCe_!on8!Ur`:hJ3dP6FZJ(@\+J_1841VWmV*do$4N5S>NRg_lj]Vn1.GpJDW)<p&i(DGn%9?W]PdA;50nl+nT_VS_F-))pW`RO3o]4)Pa2i"rT.V+ius+Z4]^7e!%,[X4qXV]0/,pU\hp]aa0M,"q9fiW>`:@/cop.eSZU\K/,9aaEWl/n@^`o`.Adf^)XO]hjnO>qJfo4Xp!IihUEZ0#Hj59"nbKpf#C.ian""r1f2#8e\uoiYP\HH?#t,)gqM&&$HpT4ATG&T`M6sN'5uAn]@Vnc*Z91^F$Q8-ZVOY;fbY:TAY4o*JI,pHY'&FL6la*.?+l6U*Nf$uI<YDPpTUh'%P=hpT9e-q\K:GJ1ph)bA"W48aH1a]?P$<Q6>)(%+k,dV$->ArYj>;4NihJ$NSPQN)Y&u=.Wot/q;/iicR_5oRsfIn2B0X[:%`8g(q@LjNOKVNq(e5rF,ghnM&[jh[&1/6,l&(K$-e???&F=a7:%?^_8im).eE>%FMAW309&C6liJRf5%$lC7OmXnTYB'#+t()iFsCWj^O]"SOp(t`kUr.Mr!lDfYn<nO$69L2/kgC,>J")+,F.]bg[Ce5-_q]$[\f2>la\&dq/0lFdmk];^_hEkdP"?A>`j0EeA!2s-[_<u<Lq'aUZoDb?W`LT0TKHR)6QbYE+D.`b-ad@m[iH/DiRp,*=-a0d*G*&cOVU9q?Z.O^5R(;!Z_PGirW\=SNl[\dO+(!X]1O+%$S2#_XsZ9lZ6'E+/ng,AAq%>*#;+OM`Hrab68J+"f4d'&X$+,>Vb2U]m0CpbG87+I(fCS86FDer'77aWI?$h+cS%0H:d5n%rljT5cR=CW_DpI>a/fN.jZ(CGod?OVFAU:[/jeZ>is"*rcPhT5Ni3@e:1DS9]Yk;R/tkGaeD4eiZ\NY2&iF*QA)>LRIbND,erlo'4p$L;sNi&_H51$_frcrX*us-Z#OmO8IL8ojT0OoIZ]8C2k6<7C/tM&GW>44<_Yo*EHX+*[&iP)hZKq'&]e9`:!J.b7%H`h7(k)2=t*ctaX[,"c]JG=;k@:=jVfYkCU(7-jgg(g9E2QY`S[e8:;7\724OVmY]#6P8+'@lC/h-mKRENqLA\]P/<[M+KW(-mDoQX:l^-RRo-*Tb_sR/p%`\kL#B#Ur(a3t5>;r['?9H.R_ZS[8)r.m1md5jgD1^H)'g%KL+cEJ#(2rp%75oSN34?6h[7.A!B%J%6>TDC=@+XFI(WAtmIRJk*s1ED9=T~>endstream
+endobj
+38 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2306
+>>
+stream
+Gb"/iD3*.*&:hOi=,]m@lCtE4G2?$S"37\1:4!u-7JEVk8e\ZCUe+-UHMmXZ4*I($BjlQ+?-'0lA&g5Yj-P&2DAc:KAa4cP"Sh@"Y-&Wr%_"6%2R267#+jZ]h@GEP1Zl55D!osd"2ZX%Go"&=2W1eWA72rUfrtV"#mg8FPtPOJcs6jU7nS0b,N/ZHkQA*>%mGE6>7M?gfn*qOYZ$Rn/7BC@Mr^;Ia&Q5IVtgN6Ym?'*OAkS-(a!aEEWID@(*]j&Kb+u2Qk`lb+,GDJGu9hCE;LDg+%kcL&WXhdkA1=(_RY2i<VIeC^X\+4eNS3dNV!;p#7X<J9Z9-9TF.TrJ3lX=6trsD0laH1NX57GR=`=*Z'aie`o.\PiqaEl8J`TDoI4c[78-l1OEI$^^5HR./!YppNCp"D+-iTq4'HhD@7""hVODs1V-='1pu`f2K*NTY&+mnbJA4&eRI!Y)8&[qI<="sT*)JLDoouFu6e*aZB%<8g_ZJGVl7>^^V;8,k5N9a%\[k8jA9+RD^B*)#`5\X*R2CZg&"_Q=*fnR)NHU30r4Un9`+E0`lM7lBnh':^!>*c&p=Q&WY$A>3%neQ`<5bdQo'e:EQKpjg792Q'MS'e06o5d1#`BtP+p!`IaXT"]`FMLe(RHg+_Pg)tm%E9BQ>c8p0k-O4o-=ZA<B@\C=cIdZ=DAH9]u53E-G'!4!MOhK0h:ZD!uigJeC^5SZ$)@_34r*,Q6hbq?6n2D6<J,B*XQO;P\>1p6\V@RjHR*!a)hWk"j5LV.M-2R2"2IA5Q]4N2aHb=pe"NO+tJ.C_V0;XG:YG$a3Z\POAFcnWp`j`:],Qdb5&U3r.sgapH[(M;"Q[nO2]&TniLrYJb2Da2if6rf:tNI>Mj%5bM'n7'D:55*Wm(GE6#G1Fn>a,birG])k5$)1)PL=fkeFNdKoRfS:H,/'pKeZNB:l;'=oiO>?skQ5(hjpP<%ISiJ_a/EEfJ2]=$#>SsIo+$_qQ1F=X5+cj8%tFj'R2A"+L[7ISP_3gbF:1"(hl6-!6F(>#oM&j&VOjk_=OP'N!FFR#Teb8mBD:TpC]?6b?N#t)?7%!?7V]84mX=\10`@20u`T"i"M\V,r5k)66%^fHtYo.2Pq,V#:p&dDR';:U)#;M]@YB;NOUZj7rbF[tU`\C_4AbS\Mj>[f:#cPpp%Ze5G`#Mb@C3*-U5$,AP:-aX-6:CjreeuAe,E"?^,4;MXp;`,$bLWE*IFdSJsZe7X(DQ)N.0/&XWe-J/qa=2`F;@U[bQnKo?R!_[H=)6Y+Xs`!86oYF4BXEtBJ33!d;%5bEZTe\D^4r8TV]ik;b\[eRgrZ-h>N]ef\>O2M=C&7IJpUC=K9$:Rj!-GKQ('`*WU)rGMOG,UV1)7;cY;;X#D+4oe3`_%HAFZ2c\A)6X9PXcDN/R#a)(-C4lo[l!pG,%YtVGk*X`ZEMH-7JM_O6ebOr4V4*T#_F)CM6@`pd.JCRPJC'E,3]ObO@iG$_$qtJm@G&\b:A$O^iGB-,T\?bKcSGL*Al6uNn1RrL8G1Vq*rVH>RgHY[d^(%!o`M^SPcCi8^9'tR$kVe(P]R5p]RlZM^7R!0#M,!q`Q#H0!q$=KXLBm!V?7bYPL/loK16aMUaDg[*<]'K-8n$<Wo/`l.I+NW-O6hKI8hl3C?d"r:;1/t*iR7-0a0F9:!7S.d.2k1V\/3QAG[8P18:3IE3hjKX6r0_mlD(7@HMZpj$)@"p=Ih^Po`)E$GGSBC:%3*WG(A_Kor9O-O?ca$#&#JVRs)1,m$e$X(,(69;KiA7@h\mTJG,E*"4jI+DpEb&On+5Fd=tEpA!Sb]q6B6__W=4f#fgg8+jHcY?6EK;^)9/#(Z/YEE7S+bhqnHB0,e?cU]%.@Y.j)N=n,/^$l(MN>9E/8,\[!UNtH\NI[NY78oX+&(;H(]E/d5"HrGqQg1tB+R-'AEDJOBTr4;dXIKdJicJOFn=rN6g,M0ab*`sfY[lO-XqsFAJVPmKgB.%Zk:)',-jGkS)S^UTH.X1HMTG(1BUnA?'M9+=$gcre1f4gM_?\`W`7,?ZEouZLDd@0Wj=>'3X>+jSkHX\fPbS$&XjnTl2?\L44G(epMb0b$reR.h20mcrgm>m,&1%>g]GRQ]Wn&^sIhg>'a<LBoWnI926&l$;3:dkbs'HMQQ_CX!!h$CrO@YMl_T\d?&f;mI=WJ$'H^7N5TaK%.s5V'$%2O9TNnU)3$fi9?@$<CS4-'EL!9KtkB^.K+U,1bdr04=OkfV!5>n5^<2Ji*!1_QlktRJ[,kRJq)]pIOY5Gjga8W8"mDKu&99jF*R~>endstream
+endobj
+39 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2741
+>>
+stream
+Gb"/)D/\1M&cSq?0dq!k'%h!fo"@:P>jpZ>M]ckGV>VUR=Ap`,3Jpd-.X([S48VWBU=@Z27HB)13*^cRB4beBo?=Nd"V6*]qEJ0br+,pg[hL6CaW+tZ!gpWQ\!,4S7jJKkN?]PHMh@)m@6X?o+$TZZ@dl?,_2lAB?j0u+&f-8fY(4-H&Xb,**_D;Y_GV)8!:eT(]I!sV6`:fA"uURt:klE[@*BF0rem`C>2J*OeK[oM'+^sMk-=-=Z>14L?bnU19>T@p.7B(Qe5(#P(W=e6WnZYN9KpAT[FF&3&[I5260]/dq*LaJ]tke0q40eSQ^pD.U\Z61cth;2_h2(P-+*TD&5\:dKriAIk`c?#ThB'Xf)ert`2?Ia2^.dDOXTafC.=<LCP30I<&=4RQ"/XGQslU$V&C5s;2rH8;0SV$k@n@mCu?G^%Pnnsfp9Gerq.2Pd1;tAmFdO>!IldIV3J%1ULDcS<=>2/*dPm[3bE-eGUgq]D&_e"lj*]&gdPlfH>2AJ:/XR!.,B_CrfU*4jQ;ao,+EX"ruD6P`R+E?@PWT+mAK\C:&b"`pGQL4>MUcX+1<a-W3O6uPJG5Pm'AB:J`-M;@_-3,YDr%rp-gKZ]oC'jk$F8hH#Z'pgZc4opl)qV^=q:&41]k%K:P6$=,fKXrel>Pk2Du,Hqa5cZAucSe9E<>(;5-2CQ@q#QNEVaWl5AfGkS1smW>OI`TKW.$M1i4!=-!&*&H89D9)d\<<gOuEB(B\r[?Jp>rI15b50+":'ND,8[fDI!,8ZC!\T?]Lg'5@_;##K##NQaBf9J^m>YiZPLk)fW;5_%Gh%;]hp2OO-t^'sZQ2U]R0A.L#4O=_fR)s31%q4^Wl/2'fok%3$:kkX#sP4X5ij4/&77@?r@I7CJW5<c@1nsd;+a`3B;EJ1G_+XbUV$P?Cq2WAAX2;.:0G`@$0o'^D#/.>#h'M_80kU4*.]!Kgo9N]UP)4TIB3(nD3X>YoN(>sAR8`-f;[.2S.[&b=N>L[[bT>ifq'ol-n2K;ABm#h%]"EOcHW^7#<hfik6^fm80WgY]3Uf2L:]:(7</*,J1NE?(7HqQ=9l(G!#[,937b-'bj&;Hf&fmodS7PJ5`3BNL849:f_N5qDT@*%KFE`uL`N3CT!IN=GTBQI'$[3e'$FgK3>'@7XC[X&*'A+M7b3,+(/R%Na!s$G"RajRc$9=!?`f7!>ej#iq4^!=I05d-e-V0boQpp.UJTKX=JGTU\WJ;N<s;n(]:Ir4bn]424LTmZ"@Mn\V,606aR#V=-g=Y\PXO.O7B)"mKiGsT6L)j;o/nVkfh*Ei?>^k83kZ4oO%(e.'V[?s*NFk\VS7!",+FToU0Ug+.k'?c]`7Wlh%d$WlCi3A=nMs'R(&ge;]uo=q[.8CrF7ppC#,.G?m/or#U/*5h"k/a"ipCZBSN-qkkrfgrt3rir#m`a2AaUQjQ0XrU<Khk46IOK8%:A@]#30h,3pP@:F<,MK+Z[#4D'J\#Or*uQ'9B=43:JX8VkB0jcdh%O\Jt2HhE77P?1F`A#Hp_TPr@@Q;=FUp)D/P5!0[)DPkrDkd^_I$ff#GfFYn'8PG9T_Hd]_q0lX^`MUbXnm8$CFSp4ao;Z,6$LUaT;<3XHgVI'KJ0g6:"Tgt#j!Gj4^&>)Vp/AA&Dd#`5l__@ulC"Te/TVl8b`Ta($1E0<[>3`(NF(^Y-0dUF0=]i=>+Q0C>%%",="fUJ11&8s)(lBLeJb4;in+Xu>nHH8JTq2&99(-dO8](`:7'*^$@3"m9]@YBUE6F7Z?/`KSo-R8e$kp<lY1prL3giB$%'7/3ppEeK(HjmmA)9,ONb9?dJ>88&0M_U.:+55gi[S5W=@].h,BW!s.h;*-I6G7oqs=EI:@clZl\X?MC6-:8mZ=X40UPkGi/`qdPMmYOql/P\;-EIi0))rF\cBC+h;=3+*WR@J5%KOSKg9tb]RNBl?U:V3P5;o;sK^m5#)$o7RXm!0/0#P4hO;tZ;/DK43><JRZb19`B'\]0"H.^[KhsR!?.W<+rmWT/NZHb52F!2JB*'l1[<ahX)ZL-"*j1Qr_WmBYY_nbckjtm#C5Ir88PMK3nB_r$@QF0&-m`qW=L-1!('<q6psP:e-noPf7M=t'.iTD/Xq-A,&*K`@H;Wd`ugd?1l[,XA%I,+>g"=b5s#Nhncd?4`;.^-g@o7*H7`sqHr4@@,3*EERm6'&dOj.jr$;F0L"p"Um2hY#3'BlOR295Eh7A!Ge_I?Rh<+95&$_A.*-(7m;-060K/f6bpQF];7IaDoq+]BYO@Q_AK4+_`k(C#^o!5BjXV%OMOLMZYkrAg4/]C>t'M385?Pe=o._g)dO2qCKrT0dTZ>RK3QNCL-hn"3M[?"GHnW1&=4X)tHUZXh$%3=Z,L32T<Q5]b#>P^=Fp)0O;p"WeJ$[ftS=DBjhDZ5[V=T;Vs?l2$W#qX%oH_2HCiCH>5j*BK*HM%bYO.VWE]O$D;JE3\.cWpb<3+F1ndm$^<Fg_4[8,qr'C%iKAM\2<E:hr8<2j/$(V]MFar\Iq49b)e+Y,#fcH5.j!h0mpc]rp7HAt'\V@>g$VZWo'hJN"6bM`BL@7C;I=,;/7$)<GIi@SB1cn%Rjfot3Qjf?8UT=M/bl/)Pk-:T_%VB$Nt$&Y`!'<:?6$`!=arTD55Hmi[m=P!_lfigOa*do&UbD:7eanCB<Gm5%B_UH<<dc^S+0mbr(EVsU0_]L+9Q`^.o[!-Lmq+T='Hd=22ER*0:~>endstream
+endobj
+40 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2637
+>>
+stream
+Gb"/iD/\/g&qIao<t#R@^aX#QUu(QZ+81$*iXXZ0[Ror%(^Lh4G1b?'=&RbsrV@I2,V@cVgU(+bZZ(LaUaXLsLZCRn6j=?TRJrhD!<9Q`o*Yb]_t=(u:OK[dK\+h>?RI,g)2gg(5*,Vl!T>*k+qNQ/0]DM8;LoX9k<fPAO:WH:3`j,I`/%*o6qUo5OmiJW`]uZbK@`*F?3&5JeR6BL'["gh&uOp!O["ZuW_9s^UAb:SG_Eq]asdj6N6f!u5D'haG9ZG.4!?Z/0J>H,57kT3lDA@Ci;*O\^JNVh.KUZSaA8>#<Orm[f\k_tf_i-C"IgE!6j)Gh8W6unddM(m;HD/@[tT?%A0#37>bP(_XFr37&RGiE7>](%(c)3eJ<M\\\5%d?l"d"u?M)?q7-[oVM,B.a8lhS,YZ@AGXJe<U?!Z.lbV0Xg;q+!D/l^Sl_&`IJ"]U]S7$[5J!=&`+@]rb2rOiMNh5jC1!Z!F9<'.#H3B_bgmVM:qO7aP0`*=0Z*Z.bD,67a7TK;65JjZW&$SDAkr/_L47gs!MQsN5NlLOhQ/),!KNFL_%D`99<RB_B6Z1"B8NsC+8"E!]S[UY%^8_DeVR;n1?Gl;lY;8RaO/"b1KZs4?O>$e=!2P6;0];p#J4-%Lk8[D/Ko-p6&]n?a]af6"IGA#IU[k6HboD\=O-"Q\h[#o&Mn<Ro(eI&`2'k3SC%tfaVk;'.Nq2QY%/OUh`9WTQ/#d%1!X=J)3r+ok$D#)K-P@3]'%M@aV&:YlHe4b'%W/8:T?/*J'S!dRmP\X:>AjtF^cusPaNeJ0Nj5X8p>.L`-7:45lbYi"/3Fo1YY@FSZF_[.D!snK#R`$g8ObC%`9[IsM^(]=N;mh,*b(`scO)$G'mpS1<TYCATo5)Y/J)fFA6SUO<QqQF8h$8OOLglaXGq:9SQ9R]8KsM1t2Rf"c8/T_k"%DQ4'dS1doncL8',.8t&J?##^3L^Y:7uVs8eR?7=2SNgoiYe*m7O3TSg5T@$+D8RJL>P*E#fKEDDJ;p%5<?jicrAB'bPD>',?33/_b-S;;AWpcuNmNd@i&$<mt,h8rUE&*Dc([C.BptLN<l=$+FYKi&6Jd6-#pF26Fkqcb8/'?qBSpb:OON\/A[74`U)3:!Lq^=jd1Ha78u4Po=n%?@1Wk+P:k*,FY^>ik@i&gfUdu;K*>0U;Gk;DYgkZm;O7jR4^#.X3B-QU@=5<8pad&Od1ns$e^F8*%bIHQiI65'F4#u7E:D4NH'!uk)#RW2Jr^*F'K^H-M;kLrFW-_F5MZ',KU-Kit0Cu.%O2ae-Q@SSYN>/m=d\@1OJd%R6("c@YV-Ck8=nrKo1nGM>;5HFAct"k0pJ)A`\Gq!+#'n&-Wn(92TiDr6+LrH"[RF$:mR*R\sG;Up/=N37fcb=U/ZforWWXN,q/ZN%nt^MI*^]FVr+p&IlTrlso_/@a8"p[#"m,rYfi==G/SE\aVHVNsR@l4gqp0e3g9s&TNm+m5H/*a9SKce[-5b4Z@sP+.5+&2$?-U#Bu0A++=Op@RIoGF@1YtRJV_f31$D=Dd@0_a!9%kO7c;[.QArD(qaDS1gUMn?cRHh4B3SIVs#2,O7X6gm5[kQrBsHf<)tCIWYk7sr8HA3GEub(7UY7ldP9WIeOW21":k?S?Za`/J(3F5bs/3[:(G#q&m`9-)b5=J-tEL:FF+,GeEGK@)*AEG*g*.4]`$E12Cs$/a2XO6*#qXYJ7JScPkrP!e6_WmiDM-re2l3'o#:JbYHIoue!p#.C0:C\0;Y!%:"Ig2H_Z=A]kl,;5#mL[[B#X*g,u<&:f^Z.:)<*BXfJH@bc-p//D,23T_u"7D4`&+r1QcZfB#U_1.r#=D:=\O[s@,igqoe'TH$^Pjb.9O<r.koKNThA!rHPcE@Ph7RgJ\cXB,'9F>[IH(M,LscHkWc#F8G<m/EI8eR;=Qjje'jp!(Z1cOV#H`j!M6GPMpGSi?@4iF[X!K\TltC@(3K-S-6V>@6Qf:cuYMg8O7CqTIFSDBl@A!A%c*j'L!"qo]bMn]$dX96A_L%='o-L2DiMFc2aEO5d#OV9HnF<jEBC!rckZ?:Y2G'XA?ce%5nN"ZEEtWDcl4+oeH)3$VS3\h#S`Ut&@nBKKH^F<Vf^bL&WJo#Fh(J(8LIiJE97LP6_WGl.OL=Vr8[:+SN4Ye<me\=6K(@)Te,]:_N\^hrLNoe0Or>&QBDR$ZZR2*pkPe`]4Y+(jalTQ"D!L^if["i5VPMZu,+TK"^!Xr<Eq*.jenGGd?&-GP&:F`]`FD)L'>GCXU-GL+V7##u-"IBuI#!OB\$V0&cAm!?QT4Ihdb@d9S;WTXT-bgA)nOUBi?ps^\'!nW)NhI7t0bWrR3od@B(&?C5F]"56bpk1$,Qj%8tr/-\DhQ`/"#bRKc\N5pY2jUD%BNM\m'JH/l_t75?jR#U=)[(urepRGarTc,rTd/l9\JTQ9>kI$RjJ$FerApZ[W4Earpam.'f13d/;7,sr(:a#Pm?>GN`Q(D?\I6ST#N3$.B1l0i)f>$b<at-DJZJUN-1s82ejMBDicIEdN)E"M,fs+!elHgq;eN\)NItV41Y0RiFo:#S#f_UdFY_P2R?HUmm,L8,/LS@=OG^J+CGh,uDX8Vc?$#Z*"=F-R2#-]"~>endstream
+endobj
+41 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2607
+>>
+stream
+Gb"/iD/\1?'nF'r<u_XYJ5b*Z8Et=b5BKUuCrl"j`l5Y/0GKq[g$6OXP1/1bqAiJ0/3C9V[g?G\DX*%`8=gW\k;f>)_8.4nIjZ,Lha_X29n>&:h#heV$_nYc2sU@h,G%PBhudt%i-H(Cj-0cg5/$D>pt!W>qnQLY_"/be!`.^ME8*0S7_2*FKVh8V,4$ud_Y$.+L*>RuPV^jA)SN@RL:UpBO(Y;:08eLFY-6=6)c4D."62RdQp7B_aP?:h$mD$s\?=s\e9F?+FGV(NIkHVaXtF,S"\,\[oSs3<q'9pS<mW%^$$8G1njbNdV%>r!6O7?rS1k;tC\[P24#)pZeF?foTG0s,8LbP?'H\9f95&k-'Lb$8;a82>O)\RG%lr*-*tiu2.68koMB8IkDVHQJn<rQ6(D:PZ$`WM`h`5O8Vs,bKJrc0:>KpCmX]kjJq"H;[HbYDbqFH++#l'#sP,mHHGZ8LX9;R19=$9'cV&;'PE?%-cXIV9#Dtq,/LiF6)Y3/2]46@eteFTGpZ,[CFe<!pAUN*;YYPZ'8(T/*2+)?h4d(fSXiU,hNs8$+nCq01@O5J!#9lP,f4k>:+-&V8*JmMc)1Kj0t3'lbKSFN+pD?L)DJK$#H5^ug/(1hJ%hoSjKhoG\0>fQqg9slD?8dqAa@sMCVdfG7EB8D)in/&2S2T;*>'[8Q=+G>\,egB7Ni`mqHnKkYNFaX*'TY>#L;,==!7pb<.X4WjZ[sH3\rjAi$@h3r=,q;'1AYjk!Hn(>i/kT6Ab6jCVY@YF!YUK,?U<MV#(-/P=74GHM%Gt\Z#ON[_5OORc`YW0XH/Y&tTja^6US=1a<pAGH#l:/]]e&d?Y?G,]dbS=:qX=]*KL&*BG@/id)##g`c\nbC\&Ht,5oX2/XlD/cP[?1N)J,&5fj9/8i8@i"D<m4g2gX<BVgm^hbKe(ZJ_8".9L<(iBHS.^*/o=>*ZpRGT-)E[NXHC#3O>%\L`\T"7Zbun.XJUX2[*QD)&'Ze^kqB2Y,NJR,Z8i`Qd@+?X6+6ep:i)HD`5b>E/[)I7Ehd)6]u@4@iH[JP2cE0Q#m\R**a6'SSmjM8snnRX4:^lNR5\:Nn'.%k&_n0.ksbN<f$!Y]8YqHD>m'YJqu.?@M,qU<&cggG#?>:CKju!><V_#@ne2^"'g*ePhSIg1X%U\!2L+p=!g?$+SG8mSg18.60ddi(8U6@C"kXBB?pf\/RF'/Q$re1+n:TqUdu;SSfNXB:r?@&c.;)nM5s`>Q.;44T%*<slsXTcJ:'*gAL;33;s)jD<8*[dS_V>B\<M!hNO5HVTAMe_XSgHK`@i*Y:9n=E.S?+c]T,q#PJd.bZDqH*6c\O/\`8./@[]A]C\/O02<^5gQ4h%)'/\gk"k2_fN=8?(7@6nnX_nEV1Sm'&:c?,r$]M;b0^%*$'?j`uIP<0EUD51?<42m$'ln[@q:ZtD"_A@=/1=6a<OhL2Fd/O]fXJTsapr!A\.pEO`3#Wc!_T'h/I8h:&jm-1kIfh;koJq#6-8juEeAMpIM5rkY_Zjn+XB7!^-O#F10^W%:StjaU.B\[`7.c]M2gYk34)o!/NeE]Cd=d(B^Jpl0WqEe[a;WXgfNpZj6ptJQ*COJXD4/&JCS_K%8C(#=%Rs'_hhdl9#e3M0W$\:e@8_Bj006lU(hks?nm%be"s!<P()S2id%$'8O(bPha9UE$SQMVqZ!fpgi7N;AGZ+d\@D#IqV;AFp?'Wem>?AKa"P,#1stmVpUB1sa;2(GM;B+-d*nnm',*RsQPqRABuRo!*g^kEMfRTs`YX7C'j37+l';Z!j@nW/Y\cIlG!bk#B_oT89,s$=7;*kRMc.q7)2eEEHWdQ<+6/mWk^F.H</*6i\VG=>hb>-8])>p*GBuct\l7GL\LcHS,`7_Iml`8AcVlM7)@Uq((a>KqbV^6U<?).$FeQ(#"i`GqS!n1->`Ym(]HgSu0<&fl"2:o+W%R_8kRk("RZ!s6foNl'BM^6Z=st#`k\qXL?&0D3[;]CZBl&JclC+XikbsAI$:aVbLuD=(6rfV),A=)DVD&\&C>Z9PLuL*=I!PV-o8\(9LtD+N=[:cXmPcTPI"a`M5&V`cR;4q;J,ITdOKdooX*hZV%0L8'<$>Z3<'_="?DS$H?D[+\[[klhp2#"S,@8VA>rk*Oo%[_8<Npc!YJ8*n75j,REW=&ZIS;4Ob>flGm]W2,:5a&d`c8+0//K7D03'[K>h5s?$%'WR9cQO3F<rVF_I9Vi/T0YS;4$1jl2.*I_F.0NoF?87?YXX7[1Od*TV0Q>?&3$6o$4F6o<@#''"sq%Ch`i]D+gqHgqbG(D:E/R(_O@""ZepD2GUY'X-;2'?t+-qgUp5`\lp+a$?`jsIj'O20YrW^>?Zkf4gtT1/>=`)[UK^%p&]/tcWE9G\&u;nbGVYI1tLY.10`=N[<#[`TJ"[7]I6uBWVZot*YY%<Ps2T(An@L+dV@"V62kkFkK<)3Y<(l-1ZuuPrse,K1>)>QQ84Dlk9K9`?S]U2XGSWSO=ZE(:K&["1c6TP?>lR0;g\,_gbaNZUM@5-e?@j-c->XfA)WW[Z7_'SpS4T`NrQ5U-dSX\EUrobq%8rA%9i1Ilp:))#./>C~>endstream
+endobj
+42 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2760
+>>
+stream
+Gb"/jfl#Qc&r,lJ'SQPl:]e8RI6#-SnAKL3J`/DAPf\mbUJ8.lc;:<';I8qdVg9((9:j50-h9M\*&X'hWiGlEXB*@F#Cg%TD`.doXUdp70";tp8)ORsJGqR!p,cVC,Rdp:Ndq7=*/#pUcZf??LQCmb*o(iEn0@E)QpMXe`/@!.PXDXLRnRCO%S:c#`(RAO"Ge^\n2!Wu5D3c&C:JRpfVjR8R6m7#/,kQo]nSFXH$KKEnVI@#Y31&WU$E_F_;H%J68i8ZW@*W^Gi8G_&cMgCSX!2R^OlG$ke@nH\%2jYLr;So4.=PO_j[]s5G7h1!>..MJ_3CAP;GS/iRM;=fU*K%d&W[&`Nf]RSBoP2&QV5b\1rHpfTegO2bNQ^oR-.!Pk^h$7Zba<`$(8U&W8hE`P&]X'&b^qPUp?I7i$-oN]_>u4\%Aq@6r]0R+q7g,KH+d"?sSTU@TlcLA/]K'*3S;,)'])G)l_ePbj8Rk]Oq.DG`-P'??5Dp?].@I_uOj,).>t7GK#-d_s.qUn/Mpkt:=4O+\]&7qZM*.#qj8k7HPcF-77+kRXA6p?CRRs8DsM9Z.F-0$F$<=<:&lWc9S6(5]R^`R(YGH?A<8q)ST:`(AnIV"_PV8:f]O&B)FAclKDp1V"LMMlblK0i5p`!DHWP.>RD"a9Gp1ZL0C2K70<>r/t*>?IlHQ(Mr@$!U)jFmoX_MlfH<B<sQah0"YsM3\,:*0^Rrgpq1f3GdTAF=3UC"CgB&X!ECjo,5d;F<;g(5Tm/om`Pa\i_:l%%8gsVf4^hKRAcW)"K1"Z4(pajg;;FN<c>fq\Z@Z4ZN]>=l\tR*)<^U1lE@Z<JprSttl-ZFALj<IL[!@NppEOJ9<DicdG1JQ^ZR.sSNo?P;UGl[#PZM51F#)tU-Q)2ja@tNX-cAXLef"6ErdEJp9VB*hW37J'K^Jn-c#HS.bV<EN0j`b3W</\Be7[*T9S#U:PFsTTJLa,3+MK<Rp!B.\"cmn:''S(IB4>kV>=emt/nS4`pU>c,<\$m=k=LJ^9g(98WAK_L4KElYO=lEIkZt6PK@<g?l0=u*&l1@>*n>\NFf3BRQIV#`b\?h4/@n[nCaZg-omJs1Di8u@,%!GCPpuB"2aX?`8"8G2]<a@hO)$oQ@HCoc.`\])q6uBF&P?^.oR'>"CI4JknBlA`%7jJ3KN'7U89O.K\rLOpaV_"4+<[Y@gJ\^eYp5JAUSjmJ\@tqR\.F%BXJ?:gJ>ShW^fB&Ejn&Nn<mSp_Ad;^/b(g@l>5!@l9*laP,;JiB+ONuV$AlHM[8<2P5;_0-VYQb4BKDS2WB%=6e:qn$69"]f=XZTAUP_ea,-W*h+$h\k^l-mYJK%c[4i6s`)r=8i@;5uH*\:&X5<r93o4_(:Z/N)D:E*VpTO;S<6W$01'9o=RYQ>Pog"3,r1IKcacI?"c,m%5-+;Wrp1f2]Ucq)VU!81>WCig\1M9&<?+tKo+\S\%gaIpPLD8X5e4gnY7o(F.(!A(^J(9_-!oXNInCTnd=^;]M$/;HE(p![D2&l_[S`#+FZ/B;G;Ce>HGP\%Zd=WTT3Std3N1*ipg"d*A1HQ\(E8Tk3W->hS[fbH';5qMeIQn<!1_TPfofqgni*&_NbJQP=^rjj)p;'Ig/Va_itJ,FD'0$F^[QubJLj8;gp!WL1r?6u0+R.?th,aU&nD(_9B"fBUKZh#WD=ReH2FBk&Q_mA&BSeA/T*;=bLB?0Je<FkAReh">n@V#Pm=G'/e=]La;g6[\&Vk)BS\UG5DZoCZLg=#!5--k)K1R0M3:a4[1m%e)Y7_#OS[HOC970CV1[qa_?eLkl[Hf+f&k?<s$h:\6oa0hLC_`;POEblcZ!\?=WYWV5T'9[<gF%NGn-OXs?2K!S2*]^[#UDeKjjk8:*:6ls+4IbaGk=jn2,b-B'=aiB6\A_]mMs/#ZdW6trg#BIEs7"g_Vt9MPRQ1:)kP5[f!1U=qAdC&mQW)9K9Y0j65f#+)CEU\:,MoM/C##E[&Mq5&L>0VX_f*\jN)nIL0?+XVBS;5^)gObkn5&G0E]=jG!T$[`&mA%IieS2uIMofJeQ,aEEoOPS3=1us3Jef.4&]jug);X':'sL%oZKj0HaP_Kj3CV2X;OL>NP"S+q]i/D/QVWs\2-:Np"UJ@"^Yq`[LRM1(d5pKOo)NRV58;lAo);1<B5Y;6PV,Q3NHhUZ0t$61FI%;[jj\;0I\OO%Ill.OQ2X)Np!V#._ja6RDP=04]SIn`P0W#h(ZO(q[sdR:V$0Jf0'?662KLuIU4"V@*bL4c(Os0g&?oDRd$q.L-d<[$rpU\0DG4Y>kHTcJ3!S@](8?=X9.&",41h!%F51(PS7@Ude*<K?L"%s_6m<+O0Z'mL:j/ggOjAS\pjnI4KK)V!'3(/T&Vo>rRT:89X`/gQVI;,9uS&p=_,Ft!d?FMEis1]ETpChX:j2/D`=.C&&\P#XC?<(_._H)JtEFWcZ4s_=\&.t)H!<3=`\@N\7!S9P;=%t"VGu*[]pqrlp_EBMu]E1rC+cn&aPPY+RJr6h"+!O=]%KF`AOjp<IXZT@CG'k\_j<1%q]]!557QL,*TStg;E830\c)H@_NdnO\5b'n.j/n0t]Y6me%>LCL;O.R%<_=^%2%J@Xn9J9>C#]]U9nEGgW`MWs2j",[j&(]6=akZ-,^AXe*!m'A!hG/(]8#k0Vjc:2A'q)U)hJa72sP2!kCY?UX:RfO]XT_b/_Vp5fOS[JBiBD9]8>S(dILc`\GQ=5kh,oUuAXrrX4fOZi~>endstream
+endobj
+43 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2687
+>>
+stream
+Gb"/ilYkP!&\u0IY8@s55Rsm?mdf2.+4B4t\ACe+PHOj.5bP*A`105q,\:?NYOCgVPXMKJU*B0!D)g>45%aLG^Y&o2;#FniheWJc[h69eA&('_B#&fR_rr/U+8,W^,D"0C'E[fMj9H)!pQubBnC%n2%Ssb>]F[1I<Y,B?iDH7g9,R@rQ\k!iP1]CtG_-sU5Wn^lcT(&n!7b>_?q)g9PbTi]kbn#%s$;me->i1:jV'?-&IRP^V`YqQ52cG8"pU/@7,$,u+WAQY06rP,+F[U_<E%ejkTc$m8a.f=!=qc_-Vi#LSI6E`X7?K8r`11o_i>mL36F4;ERqAd]*C(:$Y[tDV1;0K%:mY0NKXua,FfA^iH'jM..LCV@j^+TE"^/3=32"/oo(=+<CKT-,a!4TUH$1Ifp,0?fL@0Q[NCd0XrZ&`AXJREW3'YQ<9]^b!ri-*MV`QOQlbIP)ZbG.71._;&s%nZ<2pQbHe"m+>4e8_NC25OF16#Q]O=)C96F8_p<rB_iu\TgP.\NH_9(b3om[L$aG>n("Z'*@%jQ=Gs(46t.lQ$/<pTKg<th2D4_PQ,*m45%i$Ucd-U2'qC4pWZ8j,;CK2E4Vn)XJ;,-T1e.bC<*GJgi0`r5P=I'mZ(n5m\h7a+:YmaL^N/PPd/_7Q^P0)&`,EV-<=aihe78,E2E_>A>2#@h5S>aFtD9:)YlI'^/KpL_<ARs=BJY-XOj&:YlHe/VO*aFegn8"O!9CsC1-"_rX.H*V!bf2+D;Po"N2hEgER%Aj2"eVK*OS5RfU[4\F^P2%Bb2IV&"PLs"QP&M1i$*"I5T1$#bMYbXk=BjbE-40P<VL\WAL@X:JSs:q1s,MRN:YEr'D'k*,q&Tgq&W12Ck-::A=FN_@"eHI9\_KAL5f/>sGh?Muab0!p:FEM<0QmX6SF@Zp9m*f`Oj'5"@NV)_mElmP:M#I_7OouO%WM+TDH0Na,IBqafeYI2$k7lSDCc79]d@ftH,(<VZK&AoLZ:9ZolsZ8VFDD>9;5WF\q(N(qWjGel+&AUj<?B>8$eG!.n3]K,NosuN&]G;9'i(Y%soZ48K0DPR+B6hO9`je(Zt\TR:lH%J!IbU"O&]>;?Y;BTC;5eU%u&2R)p+We$I&fBeIPnBW=k2hRY0Y7?J?'eonim7G#MY'HZ?YV7P+bDNPWWbZ=D;jqY7)klk'?W;8ZN.[8E1M(/c[5>n:+(51)u:b4L=$d:@O\=L0K.#-nEMY-+A1HHSFZ$B$pFA;6mb&6^2@;UBCD0oitD1*nG:lD&K`)b7rWq8;GY2bgRU.f;F5pl!:R2GPcnua=_Z#Rg_nL_#5Dp2pkbUNB%0O.9.^(Dm.Ju;6JJf9VH?8m.1+#TZS:F((7;e!G+=DGdSE/!JKmgp@5*aJ[Lm:%HQ@uCL64h6XO3$RnS]qJ8S=7;pjchi_]']B'k?)`MLL/c$86RkT34/tBSQoCh[b>"d1kBfRI:X!o$kM9cs6U=%PS<uaZqt^3Fd?"<P^\*?8`>A#u]VDW+h+VR+lYl?Z\:mY>2mm^I.P]i=jjrNt?B@iUpiP<k`jbP`lM<*ZdA_=#lDgAKgE=P&cgjccc`c'Y.:>.3]M&&4fjEb'SF5ZI)OmM*D@QT2`aM2s(6'P.kh2PfD<.2s4Me,\l)4\)>.`cf9[!GiLYoTa[^kF@>H;Q3FO$N5YOHX;2Va12/Zlt:RHqYMO)@mD!^e#pqj5?",%LY!#Y@FY*=OZ[,#qu2,se>*N^Pp$?!F<j]GQNb$Bdh=Gs726#PG8.7_?*-HHX`])Uc"WF-Kjc7p5XImVDER(\)KP.FS6[Iahhd2fkMBS[Z(9''>cIWAgmG$BebAem4#i-=,a$IW+Q6X7]@aN`;A(!b@E%%+ppKU=Eg=Q?glf>b.p'\&pZb`F_:MXZF]P/TR3V`MBXM]=<*"Q)hDch,LluS*IT&%$J5@bK"7U?=WCW&JD[o".HEdKnfd;FZ+P_,=fQq+]/W\g4"b$Q>Z))Mi$$A)(sVq*(8ML>pFgETAQifDjt$%S82gbG0X=tI_EgDGjW@$O2M"</as8`'>G1L?6CRY^r<"Gg(X,AogIO'EaGTC8_rS1\\&@%la!IC"OaD1qrr.,9]t1-U8>ZN><<h)3mT]Y3LdPpKTL,pZ0tc[]TW<@][&;k"'5pb(F-EC%S+h^@P<l7QUpoQ^j)*6]K`^?Hhicf\HAoH;hu^eqiVk1hB<J=Zb00!P4?:k&C/F&mYCqRM7f(@9A<\Uo`oWGG;5?<i"^0-:9ePim2jDE0s,Y^FtG8WbF=^i0n#l>S$<Gnj-s\t2E<>51t:>4L:rC%HT1C0lFg$_G<nBH'7]:G->XaC8JGJlC)XT*i4Uo!MjcDR4e:"u;q;/Fc;N8[l4,Ha2.[PO3r&qV;t!oB(PF0gG<YQJQ'g^%VOf]4[nql.I<W#)2=1QG9q/dHNW_bh6"I;5q0_^/<f9j2ETbNC>K@SLig36-s!Br0JerYP;"Wa?61LRnLbPmPeKGrGOtD`hdK/*R$Ig]OljLSjAaq^pj)@rAA?a`0E`V1-R^B)'qoM0i:[>b\4bL/$4kK1f2[e9@rTdX[S$:\LMHVo^CT;.(4nK`9C93j"?_!GT8*e[5r^lYaA@7C:jCEcsfnkSA`E$b)[rug?.a$IiFa\(YHc^F%p&#^,R]pH5:=1+iXi/MQlhXR?g@Fi&%sn6Zq^Hui~>endstream
+endobj
+44 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2247
+>>
+stream
+Gb"/i>Ar7S'S,*>/'^cgVl1JrU2C)0ct6"W+m>$?m9U2<MTe%PABC%rUtr63iC1&"?%N6YgW>!khTt.(Gs5+_",_S%s,Z=Cmmh>Cc@BmOh#J*V^uth`N-^!HLas>64Wo@R_IZ!B_]7QbX,fCRO1brA%ibUkE8?UphpntGL-=:%W*?&CYUpJ/@Y4[m7t:"G"Pe!jR&M"Jl@k4<e7B-gBN?B#ANm2il9*<5JJ!Z6)#$&PhLP+s(ZQ/G5^Y)WWk=V&_?b5";uD7F]#]f04Ftm#N*\%!/J0W0LbHV7cm"oM?uE%7-$Fd7&A`5hi&`>N#QqFPk.\EmZQt/Q\kXOc19M`pP6DlD_b+STk2S6d;3X&a$S^R\#<;5TL[1T<Z$CY/TMu/E8sh*_<:W'3WMXb[`]?/Bf'VZ<D<b!I=KDR+Lt9Q3K504O\:m.S6e6T1Zg!eT3"bWj7jM%#C@S7T5_f[Q2m7R-S&L>SSiB[[1N0-bD)][X"gR269XlnfRP?05B<E%gN'2WHX+o^-S3rs$2nJqq&3.YUpfLu^L&Uo2:M6H[rqKHRfO-:8O5K'1-A#A`W#l9MkH`!2&H]fE/UY"'L1?Hem.<^u*&ETOZZ8sc3DQ_*S`'F9Nr.;(MV^U`b[pSSb!f8U2@JBYVp?.qDdXp`\ZC[,2IV!=2UaQ@FgT+G&oe>]qAt*5+Oi"ik,LkXXab1WXNdge?*4/(AWfe3;MrJ7TX9GB+f@n:-$]\eD/r0/4.Np9)$+L5C6AAu*VrjC=r(9:M\ampF2+&l5.lNRMM`%\%_`h:[@M7,!cVC\5:0r!mZ1.eFlR]DhX-klkgqrhCF&D6^B9('SY@X6j-WPgb^W)\)9umeMnFM_JTs?fE'X\[WPp9A@fi6)[Dj"j+<\N1KIuVG,ZHMQMU)PCC7=dLs/KnD=_V1Ma!JuTaD2O_$MS:*e+ao)9Iq<XP&@r6qAL=%eQpH+<t2XHg?uEbCAQEE27:;7>7t4u0bkTM[_:KP?J;j@Q<a(JS>5BUGqDL27k886;m4.t2/A%1/U+b1j;^$&?Gi=>>k4DHLmR:&5`'-c&3(q?j&4fDSn^k&'UNp7iKB5KVB.US]bm)pGf:sLH9R[79K_W;pZumkbU&;^JIC@SC$<If`Ok)J`MIbO$ZLs%H*n/W_pNEHj)JEf`j`H2MM`gbA23N$n];_PAk?"j82'%?R77ABV"lQuUXZ*kIHVad^!OQ7)O2UX+>8moAjD+7WgSfC)(.Aq%E5ZK7Tfq-^`^D+_g-]]=8VaNcfWd:VOm*PXcL6t-[b#SES^LDT,QW?nCbIS.lHMr>dX<a=*itT[0(/k;2ZXL93@;*eJk^Hf'4)tomGNn#@=g/]bT/KX<m;Ag^[Y9%W?U!Mc['#8^R"-j4/*jQ9Q3sc1@o.GHaZ2;OVZk"e1A(j[iK1Yqeo"L0/?pZfJ3%-!SZ,;O(N`/uqR.-!SLc)_"8e]JtCsMBp?k:-TNkm,3*_lgXX)iQlXu#&h-C-X;n_iNL.kIC9"W]luXjUA8b=hBb'R]8klt2""m+Z&n&kccR75]EWjs$]D<jO;_\o+>]O*gQdhiE=]I:NZ)Z:4e`tP3k5,^E"dJ>j#c3(Jqn]Y%/68g4GA-5jdp7C+iNWhL#jAYB&>P\$Z,:ADu8ZN;mNBSlV]TmNu1OM,H^9I%pt[$WX1g:H:7$Bk!?C=LKV*Y"U]]N$\^e+-(YE,!MM5K6dmpE``J+/_E(Y'4&eTV>feai02cnil>SReVYX*h&U%Q=B8*(;n;QsUY<0_N<5`ef.H%QITN2)AHd$m^r;*RVZ-CJE5s)iD]OSB1JU_o:WU&j;7eV=\,?le[LWO\-a7n]*?RC9+?4ku%G"i@P#@_FL[Cj&4l>8I[gEX8?V'UeBf58m<&pHWqXKR^OG7!7Q0?_1!PU9>8JoC4%=s!E%BP;^2p>p#OqsHMR]8li0Y%&L;++1cH*J)MLK2MrNao,I6)+$o7aBb]?)+UY-e`c;iLEknWSEIjJaeDDErBU+QK2DlK%S"JA,E>8Cmf8<6Eig@@3Z-f^8Y:@Lr?@[WbHc\]@88;I#<Bo4'p=T26:Ph1j1):X*9>9M*g>k)jOZ@sQAS#+9B23f5':E$aOH@:]9%jUs55c5a4..Qhs7F2T1l-52<^)iVF/t."%p)Ln,oFU9<,?ko5S.;oOfp0o&X?J#='5"L(BLELI/@>;.]&7;;Jb-4Vk1<Qmj=We(jk18#*1Rf_7X5GM1YTG&I>C8$!8Efn8-G>/t^M~>endstream
+endobj
+45 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2595
+>>
+stream
+Gb"/i?Z4[W&A[3%.1QFa3(:]GeGfu)fSXh(&9MUQDD)2&7A_*5ZD:'4dd>NP85YU^bO1mtR'Se=@S.>[a!5`A444Ncr\F.2=p+[VL$MeK(l.>gQq_CahS>3$d2sUmfSk).&=\$T_gl]a=e5e8Ii<<O(o:WN@+hag`sE%G*-IO^A>HgG<0*:=\jsU>m*GuHW?;'1I;V&AXCM^9otjHalEZ.a\16L16oM$]l;a!1!$`8Q0H5)Uh(-LK\37HS.u<U]=I"(s<-Z6\i#;V\I*Apk.PG3+*i:TdoSs34]>V#X,:F((!gq_fp^I_J<J]S;IIJ)6dLU`4)V0@c.opWs<Hsu=-q%$#Pf,R#`Pk;[''A.cJtaZuR-Wdd__'fboe!>(/k#!RVo2RG@aQBNI+C.F?*'5qWBu8T<$>uP;-28SUNL2](?@iiGt`]aV-=(HnG<Sa7ph0rZ(jN9"T64V8S)g44=YNN8qhfWM\/s$WTQr,*3,m(Rq:($%4b[jW[#bWR-i892fh^qc5\dqRX=rWNgu9u=#`0B>cRdA^r@Zir;`IW/n"VBh<UEVT7;:Fbh,q!>0Yro^*YbeH;Mqs/R6I7GO,;8Y&E')]5"ireOhtU]n0)nX'Wp.<B2_mod0tq0cOc7n'QBHOG\f^=G9km3qs1hd@3dbZ?-[[EL)=chOD6-pZ!QU'GleFbLc3#DD%D%N(Y<0btT=6bV"5-EGI\&>)$6?EMi@N?2X5C;#S6c8%s:2UU1qL@r%sDmAM2BD"YO!Utno3OlHTrMeihG/E<`se^rJ@,ik'4qTTmUTb].k]hr>?Jq<Gr;/M2tr'h"YC;8ZD^_jcjm7\ko&F.pfdeXdXHbXdXU'l(j"VT^XXq:rN"c?Wa\]/CD@JpdDV7?0FL%=A9%E.q<O705i1\on]`2X4<$a/:i(-(95DsPHk'mT:ApYsr[>cs@>jHI``gPsdDE8Nrm"5]uLS:TGi,ibKCLG=26V0))a-n[W-V40Q:&M?05C:--@/[QQpB@KlgUKpHu'iR%F6?I^p17m4.l&K":!9`QW!oA`qN`6D?kPqqLe$>)qBXp'+D]")TA)&2A#[o?0&-Z^"4_o][JuXB#(Kc#eV\"$@AQ;kJ@D9W56_P2e5nIG'`#rhIR2*ud9&oGCouDJ_`7_-rf=edJeb"h``(*3q`)6Opd"O5FIiKg,gE_\@PeC^A(RL5>HQ`D^8`66s-Uc*-F?UHLYl"L]*u^=E1/ele(oPoV(pN.V=N"&Oh[;,=rt]*sHVql*1C7tgP).('KR$m7+,Lsb"ai0lUtJ+]<>D"g:56;mRb<CG'pUOMRBs"UcBpb)p-445=.84NAfYW7M+j&ZJCo/V$q]p\5g,OI[Bd9Q,Z.d4$u>0%g,>h>cR6W4<^QAc/fkPY^lo+r!cT0(aH=VfoI/X@R*[%dqD051C+4ltM2arD+!u=_C(d#pqM$tb=WN2fHs7TS7XU/V^`a2#O-jUcgt+=%;2`CUai\Z!O`d%cL22oPo=qS1P_XD+ZP!][B>sdd&apZ\]$-')QHaTJMGFEhNqEO+"S;BMh![9Y6\mDL6:>fBP>mJI(7V6P0p654^V#5C(=Y604iU,k7[m]!6]<`e'3Q0YM6`#d_Mdtf,jJZn4Pp^EESJo'1.#3l8N6!X8B9)T\4;;dVNjG.@lEj<JOJm^?,MA^&KS_ISm,.Mo[*`LX5,4Z'9BKkB7ptI*c$n8XcYY\_1Ai-%bu]i]7keDr=WOm:O$Lhc;n%U@r8niA>p%hCt6CU(%RNrNN)@;$,[+H6lf=LiZl;I=":R@E3/Sj_[;_B)r3h$<_PW#H1UuFdY8Lml6k5A[agMan5_AXTA6kTmQ%7&ka0%Y&@&Pr-JNa4b`\__9YHS!`GA3ooZHq^)/r-.XN\p"4*M$oQge96eK"=U\D8^&U=a0^@e_&L,hXZeU;!+Qn6X>FFJl"lrm&DPbZ@6AaTo1BC@/4+24:Kd>+GoKS]d%:FfmY;qDY`c7R3g,B_YYQj)L&I8Q_9T<`p$4.gSFZR,C)liAscqbn;Bf?D;/1hP\WmhI?F?g@q4,*f]m2>oeurg3)!9n[lkN`9JM$'DiATf<%)Ia*HsD?$\lipu^.'pX!5n:P3iH7gD^.m7n>^O0S:hTtS@^7Uubk>3`<q#LI@6N^<CNg2[,,`5[14RfEW@lE1!d8t5b\<Dm4+V&&F_P+&hdmdTJF?E9a'Y):80*CD%J=^o(t7i4?shDqO)NVa[dobhfm=T,Sg6-=B1"`k$a'-I_"Yh\=1q\0-n@rclK;ON8WLC:#8c$"T4<#IRu8YNNWBuBKRVq*4'9^Rp@38Vd(d(sf;[(q/Z*o&S-]F'7>(9BWWCV3s=q7<NS*_@$Hl,*5kY%FR;b2_md)3F45`SJ[c)i935)ZV.-]n9PSb\(9,p\g_S>X'ku*rPTZp=Wo%]%SKHh=Kn`>c$1g1[/AT)uL4E_hK*XR2_S.AspOa1*%&dmE3\"*>Yo)*dbXl*$1_'mEUL-kJQ=#dP4Gg%]+ck7r1EZgb\3?Ut[p5gWBT@Cf<_hOD>>kqmSdU\s%kPkNr+mpKU\GXj'5*"l>8#g,oK*%(PI&3:+fgD#9,hG..fJIfnVW^+]~>endstream
+endobj
+46 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2874
+>>
+stream
+Gb"/i>Ar9+&qJm2.g?5\^aW`IV!_OT6SHQQ*2IG[G&^gs"H#l7lKYg@S>?2a$n7@*'00?jB!KW*.8l;%a;GIXo6J>b5k,pps!KhBgF4,7112*!$XbT,@<rD2dt9jpM!$N/pcr(*\/kah*TdJ7I/`eh_sK_jNXq-X3I"juGi5Q-#*T/&A>E8%,h+=W*oV\o&4c]W2%7%U6+rL=R+;W]jetf^UNfq>^P['[`pIJ@h?"o3TeIF*b5F'TA+%VP@1:8cLth&qL_`(rM2q*B`*HBoD0$!3Y:tANV>!B&ga@Xl=[?'#'Yo=Wc+i62f*W,FFpLBa>7%&9XbNT8?&<,r5T='A!c!k)OCW'Z7L=&IRY5s2c0uXFq7)>'O#u8200kH<-Ea,H4HR%o1"P/pVk@bb13cC[DS0Ll^*=FQpJ\UjJsR$eT_=]>6Bs_@>f2%u6#lCX.-;%^-8Z!6#LD#\Sf7^H1NrpJO/7s(GtP]R4=C5g<sM^XV)pNq3E2P*[shfqa'<]eALo0TpWaZ,-D!'onL9fRkG_G_\]P2in2C7mRPZW>0BXMu?cA"l_bu^.\jP2YC!pgf=9$3D*_F-<*Y[u6KMsI-\NUO[)anqkFH27*qjoY4O'B`@h9u@p3:IsS/jo'f#6Ef@G:-b0;p`&gVo3"mW83:D5BODMqV%K,8pp#&TgL#LYFQC(3$stiN<JFC7V:4K4_j0-DDCBZ^2bfRS%_^qgZ,GJD(e&O'/+c*[<D3iPSZr7Uq$bP4W9#4KTM!Gc]9-;10^AkW"5<=Q!K>N1c2+XqW6bLl.Mtqp5Cqb+1N+>iA.OUejj@O%:9<*WJ@5N+tDSoJT4Z>Bj"e$Pt5M^3\E*#r;n(US=^lhP:lIZp57C@M)!:t([2r(&>iNeKr@G&#d]<606$dMHua61A_!YhdGV,E4u]gqlu7-Xp!LUh3=f@1s+mSM2sfR#!/0W>c9)up[m+1YRq^&mC:iq'P/V\>U-OJMj$Kj$3mKun!Rd\W7>ilAs&LsZgu9)";<s^$L/i5!(?MPsDPj9f+R6P>B8>QQ4mAk\8B"=U'aM+?gRS^AT1-AlMrqD[f&,;,\A8I-^kL9\JnGMReQ7,\L:$mirdN\gg.5KkWCoQbdMN7E%Z6o8I2jR7Npj2OJWC%6S"!%\`"-O;cZeS.q/![]ko*h=d%LU^S8^-'p$ESK!nl&'KJ$#d5'/LSY-Q%F8\#ESHDkYuN=%.Cpa0n3&17410gSF`_1eUNb+>3mECRHC\?FH#I;>P4IX8W'=r?X"U2)L>"=lmD2_=!gD-K,aMjWEB,>lC=(`@.tTP]Y7ip9>`ER8_.QpW__`eH21iI_%:k+4No#%;*Deq_s[*l9<Ac1PY\C<P:D*k*lP%:ac9QJW6I83Wm"k[3-l6!fEE#!_>-LlHs1d#G(cMii2SiR(*LZl:6r_^!7_]1XlFGdWLsfU8C1MhOSK[N!EC^D3"MF]juh!;mBj\TiT*dY+hi9\Rh4*>b4DB&<hmqZVC$kkh9OcO5,Y[NY:R3;s_)G`f)TFBaP&&o=5%;+b*$<nEN(lWTU'?'j9UZs3%An>B9Jr9Kf`!t\8Jh.$FGdYDuNi3Ko+P&]7GY80hY3JRSaDrNfH(cE-r?!na>@p3F5\>eWF\6.q=k(n_^r^0U5/V^/^Qn.<nhD.(:V]XbZi9DN3dnEYE<b@fPYF"dZO`6bg;4XMbRCeULR]I6::Hs=h;4*Z21M2a&XOCV*96^adIk.!adh^s3(TB*p<C:_h`d%Nr97H'dHtT4\O6:GAjf'7ZQ!3QWm;0OoDRXK*ZY5:-mVnZ(fA3-]9b*e]3p]""o'9tI%A2!)SM5A94ZZ";aIUFk-<UUE&IEdEn%tu@6hrdEpQ04.Xi@YL_D83rffmi6GPh@>rVPg.ip9>`ER8_.oQU8tdDXX&$1?9khj<"t[ft!gf`qBWgq?l`2'i'!_kLN2W1?Gj`L`%dSTkHie_6SkSkHs!ir5ROmlF[2]*S?FGSN^H1m&+3Ct+0],FI*QX[Klnl(6jNN%Vub!2d4\$^I"1[JnOKq+?EbR>ghf\4C2u<mhE9H!IbOL9en7r=!7aD6(0+L9Ap6i=\BNoS?#6e@ie,*k-9<#N\9RX*Za%8,4/#VW3N53k=SOMnq"1`SZ1X\hi6f,`<NK$`qB-'d\5@XDH\W&P#>*%377\7d.QeqoH5%D>OEOl[cm.ZSRTZ6-B_Abm>W<Y!KKnrb&qPIjsZcK@g);Fe@[*98PT$G!mElCVCPC[S(`PkjZKi,[FE:=&#%9;F7p<"I+/s7$Wo`n74#Y:IH1.R!m\mO8Mr0cG/8/*M6$O0PS9p:h*Xp`]_Tj7]6+\l/Di.pu1&ijS37@JQq3.V?Pg/^Q74B<)7.OP?#;P0i-]JnuP9K<M%6R3a@KtG65M.G$f!r%g^6$n'SUg3/q8$hKeMlI#>*b,lt'ijB<hDYJJh>X+kAuF,]j9HF8q"(bW)EQq,D&EOMu1Mcn[1_>Eo]Uq@:^]G(nA["Y2-<tNZqNQA>Z[.X-TY*`0;X#>c0rN=LF]apq<W_D2ZP3\R:HkE<&-:!!O`lk)UmkMP(0D`Q2IhXt!4+++bb2cdhIfVX!9n;c82_1Y3TIZe;U"C7T/#0+7m6')Sp2oX09P%22rXX0Aqbe=)r26TSAn<tA+aK(j06:!tQ[.@5o#j8jk3Cthnsh)c&IZ&MBlZ*LT7?\?8XWYIgGG;bPm^Erbsg>E-3[#"p,6ajAE=H0oQQFof4?s4Aj'2c[*66cqV5^k]i0*Y);o=qe>YcX!@"T,l7`HeZM+c;\k7`tY#hI;+P3gF+\['_J=9&FL'8M2:_aFe'9m<\l8(!T=$Y%&FX6\T])oRUD1@4I4TIJ9.\K8jT]H@p`b<`"JAT/&!;E#-:B~>endstream
+endobj
+47 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2744
+>>
+stream
+Gb"/ilYkN;'#;9ZY8A7`JCCi-M0e'Q+1c<q]8(3HgUOaH"q3tuAMndY7Cd.#YJ9$`[-ZGuqDO,?Kc;;7`5`:A_tac+]&;M-X8\tB^lK.RId)GW@Bomb-U(5,i6>g%a++<,lUE$/T14:f!hl4O739,ABgCWp:k9F7k<fPAO:W<6lD]="JJg4?,<@).,8-I'J2%U2rPQr@VHs6s-@<6l0-$4N/gUp/f&T'cqRU8*APq?990D4LF@[DjNa4]Crq$93O=iP/`KKg.+'^IENk`@oYNhu"(GPXjP@md>:IIH8')@A!ZsjmX2srPPLXY-/6u^j76lq5HP8LEV[6NI9/?b^X2[+tkV_+]5^-\TJfEk:37eg,Z.#3%b(umtK4eO'Z4fXA_V"ul8!u7gQ3Q.2"D5W2!SK(6:;XC.c75p6QEbms1&!k?>2KHB@k/1'-V6GW&5D*_?"0^htoLDEe+'aq#NiU*n@UiDQ3%UX1*+]o!B$,*5[ER.39kQDd#^g+*79i&rP1Zot8Z3S]aj/W#0+$^&4MR['bMkjJIg&$I(`FK#9]e%Ar:'F1jHnc\Ft5K-W`JH[DHde320q5Zm!Is>*Y&#M#l;"P\I[3ZZkAsM?dusADEN(Jol5oF_(ZP/)g9QHCn@u7W^WDT@QLT/5,'c%cn&<-05s+83s%%=mCKgH(V\qnkEb3upIkj\??DBNjQQL'i$hmu]Yr>T'+=>;"N3$abRNWVHT8@W^t@C!((TELL-Ni&jK&F!b#OR*)>#81g[>"WV_iuaf@M7Kq8Ab]="+scKZf^s>ePClGH@bHbj2l5Zjg[0oR^oHW#`j:A*d,h.jTP9;t7*h_!jL*f-pG:8m$RLLZ8gPi?al<o"$bO]m0G(rYPQ_4Qsa$&OVM5,S"C]"G0Lf_'%5j@l9+IreR6toGigg[/28&KTQr.<fVT0DI];`\e+0*Y+l7<@c@WtDjlFf8`Z'Q,slhJV&KlHs&@Zd[o:rda'diRKQ\iDfFW3Lb!mliBl6U2.G_oSN)Je0FUtF/HO0rFC\;Z'7];nSDq9p\k4Br[)_npV'k52;0B9$K><S(+7%b6H:-q#s19MN]#B8%HZTUC,HS+u0B8_%U8O?(OI7+IVK_S>=[+HOqR6p8&A;b,@Lim_d<KKUI"\U]FjOepA*ph")VSu3&WRC<)__h`p^cdc"I50,9Qh\)\2:8QOG]i]MqKbN9Ie=?cc'<a#!,BF/S%NXA=$3#`)cgB&oE*lu\@NT0aKq&g;dQjoj3;]09J8k3Xg<tq%pgp[c[63U\g\&sCE("GN?e`%/*\Z]=^c(1<L_Tr%P;c)_QUa?>_]Un6@`b87Nudt/H^'SD]>S(AE[PnjjOF(?.D1&g>Pa*BWaK^e?Q:1`"FUt68u.cj$V=S]eSZ;7rtfuA.]I[B_;hd<.kOh5\4G+O#A>R(uTMlD052]Fc'EchR7obCOITJEOKL-ENeKtE%U^\jjlVu"b&_r1Y9oWqj!)9`Yomi(t.Uh+d4N5Pc(Ve;oq5Lpfp+'RonpdXVZoOf+r:,-h^@jD1okUYL)n99S[!PG1G*7Gf;KH:Ch^Z8i3$eE`EKJ.,Jf?5&KA'$[sGZR<[U&nH(AP7,+i\1&"a`)#A7E,qt8e$j3gEGVZ)E2_`05*(>0sZ'cVlbhP<^\$TF[2p,Ru,K87/;0;b:f^INUEX9'$C.5]\qSQ2,4:]0EJ<30`>"B^WfPi)FI7U`M/7Q'i)Voqioh?io<%)kk,&`a..-VB)4qsME'o(4j+k*?GKN@T033O^T1#g\'^#rhh&K/m6]/SU,I^Kp'a0g<ee&VC,_tsDN,s``iC![oc6mUJYVHa?pWj-Y;VGk':o-sY%fY3@enAu:mUOr+\>s(<I_G0Kkf&cY7?chd__/,:2IKFY2CVd5+B'P6Re"*d]mVPj#k1-Q5kBnWIs(q*6Wc^=;)pW"eKQ_J,eK8R-[<Wp&fi/:l1l"',#ggELT-TMd<*i1X2L3a.<9)qp2s%VN-ZT+%]JlRN%;0`.lq6+oX9p:9><.oA+5VtKrAL9"A/:!]aOWFSn6[=JH`aFf3+cOO]J(@LQC;.$GOrBc0C":M<lYqk+u%Kf(O<%)ERK\H"i"Al=^H9W2s_l!@3J$?[CHADTV.W5,ac:cSX4JiCl4H&,jOK&3Wb!n)K$a/04F,iQ:[OV+`)n\fBa2mZfCHM(NQiGI>g/?Z]hoNEdIeD\c/A5&JUGko52GGH5giJk^89BLeQ%8@QL$cQ:X&m<F#n`Y64P^:\!p+7Q.QeJ0&@rmCE0rG(VTU8jCR<ME8Ece"Q\[=^b6JGmeNjr3`eQRC@u/YsLj`U.^Hc?"+3gAdejEX1=smDUb0@FGMMe=iSMHP,Gd:rf)<'/8&fPI5"CTmBW=-#u"K<jXp?WFQtD>hbfp4-m!>h7`hD18N6/F4`g,Ik29S"*I3<;*1XG&MKf)+C0!8LH'fI8f&Rcp@H;7qFE@4m9#5^HI=3a5?5kqs&dKdD><E#(nfCT2/(QDE)fLBq+57#b4M4^N&&AXVcDfinS-^Ur%53TWL4lbqE[?dSL5'nt]7b@L!EWXRZ&i>*1hQr_&boWScpbk$7hCK3nh<h5n;P.=!\r-do//%1[nVm#OA4iel6:.:n;0#JSKT18jC@MahBANjDL'\V',YV2g8%Fp"HN<9$M8,onE9Zf$$la6hk;h/(dl)BaM7DZ*S65>U+YT:M1D(BR.CJc(OPT^:C_l8*!Dbco0Mk>_=*M<$/JGGh#IZZ"c\5!Y5~>endstream
+endobj
+48 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3075
+>>
+stream
+Gb"/iD/\/g'$&nm;[a.<^b$NqUn/CdMd3_sllkb6lP0(?JAFd`X]C`m8T(!ooJ_./,s/EAD@P)uUd](A'KO&Sp&B"[;fM4Z<W=F>J:CqD`G5gF_=\587m+;qJlgQ:T?i>^;&TX(4;N6,"i=O0L+^.=rJ\SK=TNC?Xp7VhrKsh9='%CUc:jS0lHpc;l&i1e4,e^"l48>5&T`B!k->.JIUT,_I9FFCc`?DV;,/%d]["\^TYr,dgl.W<Jof)[R<S62c66<rhUDoV)SD_\I"D;_HsN";;a5p#O)Y&&>47mK=[5;,[Y@h1/qCsTS)<2o4,4(O4+bgJo2-K9e?JY5>;=G2B_ZEsTFsfu8Y3%<-il6COO+P'F#;tiQNe%.prin2K#hN'(dOf[!t8#/MP3D9][o%K):lp4<$B(9WfX^gW%5osF*)&O/Ds5tH^jhMP]$jZi4mU33;Z,Ykl^s*+lH^tO[AcBbbJ\2W`0:l4[4!e=S/,_L#]+GAp2k7EPi.@,:6ZKHG1%_G0W\'W#rr^F-$?W0;mmj21nF8B<(t^n8O4mnF;P)'Lo8j]R>)(a.I;))*?`S<qH''dh@c\5FaFu>[5H)o=YtHY&>th&);-3'<YKPk_6((nRu6)H-'tojm>PHg)(0:Qh#llTik?h?Bf^B0Au5QX/drd6>iB3/?1;">SWd20/;8%dfBE$5TKCF:gZCN%pa#sL97E]RBKl/X9=<!#(3i$Z\74JH.Ld2o5j`j,sF:)OCiX+/[LsKo)#LZ`E/Fl'th)/<@-'EBsP%CYsB["Y;7.=]Y'b>h`N.\`an4Ya@5K^SD)QAh5^THmmXRcMY^CcX?X;P1'/]1"JZftFZ&39!'O+;Lus.4i*WLn&^I%%Qtm,N?.LRb[m)K!3:MXbCJbTOo0<$=j3GW&_AJq"OslED#mA5a5qQiTZ'p>JIm@'=4qK-DXSl6&#sp#V-T^gsI%!4Xl9_-cHS$RHLkt4aT"."?8M%&=0-MX%-Pt[njDUS@[Mpf&j/<9K`N42J8OUoTPnblM2B%]C=uUJR@V)]AF.Z=HAB0,%*fetle`5nRg+gU;^*T[5UDm;[VS?OYa,Y$,^b14i1";e^[:Z5I)FHTbd$h9m>Dn,rHaiZ=\oLCE$a(YW"`@#Hj+Aq(877/`\Kp#3>81J9lq/!<fMo\=9jKcfSYJ8.)VDEB#rYdE*,IS^_.eI;e!OB';K3/RqBXfe5fGY:2s!.P3kd17ZR@-KP+0jRB!+P0>bfXi,<!7X[j&FV=2Pb8(L-/d7`hbf3Fd2)cSbj"T2!]lAL_^sE@KCNOX8[YmOidILl3"ORZ-EkMA7a*JR?6[%'dF-\)R.k4SaXFocq<8.m<n:Ru\/47Wu#O#jZ">V'PELFG)a)K+Z`oZ8@GdFLFQ0&sK!=1b3K-0H&h(ChfGD+n'c#M?l=,[Qf;X5!OudgTn4H(qBYM"tm6<)a^2+)`p4bWIs#q0i7ZgDEs:m[`qci\g0#/99t5,dchZ3VU)$2co<1OW/HGK0FjmGb<73Wh[IDQ&e?9R_f-7*bH&h.Uk<*jq?U5qVbT<s,^OC3-7aYo>;k$F:$IsH0eEqBdlRAuYhp5^jg;"?Jlbu0@P4[MOX%.)H-M6o;cp@kgUs:KM.Gt)=$125V'p:'%TOp8QuMV<GL)O>.9G?fjW*m,gjEK#jXM(qRI!c0CtiT^Y("-+PWtGL\.Xspf/;&P=_5PlGTjEC>k"a)(">3?faNWa*C"8^9"3ofqKosE5'oAYYPYpmPQ@n`a\kg,NWN+Rg`?YJ7Emu_Z*oqZ*Q:Osmnm-/<+&/$'@7g">$3We[!d$Ql?d`4XSojmrr?sr@+C^QD6;@I#S&Q?`tiJ%F$8Y/Z_#Ujmn5_a(MVWWFHEl!WQ37Sa3Z$^-D4QOm&,eHFd?:bR*4Mme(\S&XIiFoW\Rj-c/>;UajBA3,k5Cgp66gd-&E._jjDEVBtMN]4/t-\g`ZA-Q:6O>^6s]mQS\4AbOA(56Tr$%N/iU(CbF7^g*ZSgb&6\n_7T4^DqcemDXVd[(MZjtN3p(X%nHH%T3o5'>lm`H+`ShDi]rlV&F3_,6>jj_laVX13A%#"P#4UR>csQ:WJ#=$J))=k$HrcR.AC0;+`jWR.dF9@!m'83g[3[;N,A5ggi[TU&K57Ng[CNUqpj9e^cHQ8Gjf*Nnoag!2b('rG4fm56P=8X75teIoM/STe5:lKF[m&/d]mX0h;Rl6,.%aC+@6eRh]AHmGUIkgmn0]Cr)B9J@\;5=l6Zno)caPLB4\KP#EIl'Z4OoDmWgf7XsiSt_--\6Sp1e=5?TRmHbg0-Aqf&kR4mFdLLtdneR_[EX*\^Kp#X`beJPIHIs@g&;#<H@L1sS8g+og,7s]C'lXn=8D^WW@:(n=u%(Ckh%5+rY]-$rFi-#YJ3CiUCVjVun\5kMMl<-*uo+(GN-fUrrL4p9%M/r@F:,l#B%>#0aFg1+P)]08Q^UJcNE=[3]k-/]5pM"V@_Z&5C;SKrHE2UeUZON[oB'7`g@CJ7FcVAJ4G^+Uc@"[+0ShXk^[MB)m2ZRaXZb7_)2"7,42#`Ujda'Z'%N;tVN`YLDdVhVO7q.a^=(P6e0c4>K!?69Mi(L)O&X>PJ2]+p;DhB'WP3;UC0lMj28G>S,3olW3:$/0<W2d<EZ8cEp2HU?,3^6ep^YXU\2JP/qMfQm-3Z$<`Aj"8gnjdG[BK5DfdRWlJ?"3C;_t*%;jln&P!@TZ4HS\nkPZf%2a3JXP3s6gS]TqGR6V:Y4)(t<_;I;JnXeRs?@YRN[>3b*kA@V',i6i-rqR\OWCHkO9iecZ$/m"DX=VUFX>]]t&mE`snlfiF[*O_Ef:&5tK]bB(Hd;6Sh*eSP:jnXVP9)%koGE9O.)XR_R7L2'AR3Wes$)u2p;]DjDr\="Ob4kL1<>J:U.[]=FY(+\Jj1El8'l0/_/F7r@8E9?)Yk+\t..*).eZeA8`*E@\O>("K3Yp4r0]PZsa`+!)kT;$fNQ.r=\/l;[ZhdA2SFCLS[Z.jWn!Ie.)qcZ?`,-6r;q$`mPkLedqrj3Epp@#IG_CPl4maCCgnJ\%EA2E#0AN+YWpe6km/P\Un+$~>endstream
+endobj
+49 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2917
+>>
+stream
+Gb"/ilYkN;'#;9ZY8A7`J5b)/7D8H"+**9_Z&>:0Y-YVk#$OKnD09F3-dd5;pG[K`@9`HVBmSqBBon2Z+#=n"oAbpQJDuWbs%cYqs13d)G7HS@DW]l%`.OOpG^D7Ac[be^j+IFEO+j1o!+E%jL+`DobCIG-+9sh*f7Oh5IS<l-laI9L"5@@f>GNOM/J8h/K+SYrs2/I`1"V2$TkZPf05QlH/h7e07@F-!MM^Eb>uoa56X2rd3b4HY@u$&32na_r,YPsb[1kseMrVgDp^?(i?'MY+J=A32o0u=?M""P468*3ZXnb9`URf7DZ2:Xi"M5[?kb@i#NmMO.qnoO<UcCtpRgCK3+sG(V2&[dV8n\hb`+Oh!-uke#_AAiT^do$I9IBp5bVMKdANC],ii'.WV3#,WC.]idXJ6G3h2ZrZ9g*5092ks#dCP]n:p!q'9DJ6#a9OqcI(#q;:'CL2&]n%b>!+8meu;Q_r69b,Z^<Jr'8Pj]B$I]^m=lLm8$'7Wj7tNlRP?0EF8R0;)129-^)E0XG75[\SEomP_8@^V`lA]N1Dmk'oDQuo^]+5H*jP69[N<2EgR<AIeUrU=kMf`iRIA*[E.3/-Z_rOnP]6$^74hb#NJEGWe,&T5Kl_959nsq-bP=cG:[nA0lg*fSeeHh8_:>F8q'-g0l4r6l&.#[Z`:;AmfiP8`&(Yp*JUFTP+%"4s.+U.*Eh:+&8%C0k8966&@P(3$RqAXI"J\"1UKlT2'%3&F->%d>Z\$N#(Z\[Glu;[_AFr\C=)2u(d$;1_;s)Vk>$/6qLV3g!i<j+AX(H0&Y<+.Q>_`C34S]AOE<R=p28A0cAinf"S_rr2bJ?2qr[gD87\W0D4Wq8s.Ctc?*OA=nq'S"aj1Ik]aQgeQ8.a2T(M;_gC/K;q22T,M?K2\Q&J<?M4Bjq(8Z^cb/"o>/Ve4Ieo!cd(]9QF)E*V*,Mcm06?KjcCE#RVd%a'W!TVPeqJ3M#fl0:HR#ZD1V[G()Y'l*Tokr#lcBNGg``L%!l&DLO+N9@Wd^*a`q4(IJ@@TJCa?IB0Ai7r*f:!HjNYN7t9/3R&D8^Qt)O&#dDGX"Eb@\3e3$ZSSo/Nu2E_+`CF8LZuo<.cUj8t3EA2#(mGZ777nRH3UsMHm")3Ddj/HJGQrk)f/;(-u4W*Q2(iW\d4qT4M;+rBom,/B;LT[1J#n_Ar;Ok0Gr0"=o&kFb]"Al#80=/hQ1>B@u-cNOkVP+-Ih?nZ="aMc&f<%5LFg>YEkf.F$^T>u0;uLT'Z*"%8^D+@Y0OXKs`T2+P]d_Paga=&;oDfu:"cO2>Urc3/t!*2i%^@(K<Cg?M3T>G3baRP-7NHmNfYhT5X1's5p=lu@]LaO3[U]=QVcU`J*Mh-osMlJ0Ks]cAFd_HK!npBj!(Lh!N8.XC>P%0R\D;;2l"`d\/O05^Z&LP`FRZWq>#BIM<Zm2YqK\qRnM^Kl(eED=\]@^"m>p_u2$_q.*OqOWHNH]8PCFF:S?"[2t!AT9)<SgRu./8i4qm7&c_aq^7+1fYT>LV,P8V6[V`bE:dMmXY!1)LB,GO<qpbdWQVmA[+R.==A\S_`;5p6`W;P/EoXngZ8,'O=[s-Sg[**Pb<t";IsGaa`rZ)1G8:FApchX7-)#cS$0Zj*pe85Cgbg!3tLr9G6g+Wq/aI>E$s;6Qt\HI.V43+W[fpBVL#(5?"t:*`aD`G@"M+<HpY'ZPX;Dqa6R)l]YG[3/q8Md8I.Of?VMk!o"*N#E?n.r.s:&ToP,V/M;VsNS?)l<%XF.;asX2KYOS76+]T]DWgJXE08&G%<QMIJ5Jg2jTTg1L1uVSC=%=3XQ0UuB7im0TPjj'dc;[KgBj.'e/t-5r[&_L2//JO)fhtfe8ekp+0@2JidDUhX0cO3JcqpF4dlH,OWI<'*]ujc1IN7#N=Mc)mGrch/a.#+MH8,m:'*4etkTqL'2gRceS/rd+8e&6`*XT<m6fi<>`r!08E%=%-*m0YIDPE,13guTa0Mf1H[mYulg/r?3FD)uo>-8*t*r8BM"IQ@TIZN\HU.p.W\N?^q;.'oIF[G%b-Q61R2qlcVVQjcdV%Kn5WDf^i&iVP]MaV-)@bZf5H_[]*icNhlP!'>HVm>p2dqhs+Eg't?js=Ilmr6K]=Y)BUb7kPeN\,U6-mV<^r5Glm'/Kd!^=u"jCbf.a2=R7pa=eBRf"(!=CZhW+*Cfe%0(PTQ(g:!UQkT:"B;+$j"L[E-S6-"\f"G/ee^YU_h::d16$KnW^B&F^9!Fjrcrsn^ja'2T,16636ZCFHa+?d8U\#90N%>'Z3t*i=BBE>$i\D!2e%<]pNeOo[Y%('^<H(7(B(1pjBmaH6II6Ffnl.K?#=X\E?,Sk(f&o$e%Wape:hcUWW8,:I&B#TZ0igZm/YC$dhDq2#WhK-d:.X;4BiumZ//1J$<L`t99"RqLGd9_]HdIau/6;92O3)T-nu7nX^E7N&gk(3F\,PgI=Q=:B,IhBhYqS4"Tq!h7*hQuV??s<<.rT:7p=NYfQ\o&/ZJA@u3f$l7+Yk_H9(X4:YB]lpXLR.JP2EtF?HQ:!?U(OXqD79%GgL3oh3H=7L"QmG,9VY%iF^l)Snjhh@<7pkZ\EHKq!?DRdGBM)\524lfLX(B/)5b(4B$;=a'p9cG$7c#f`,l5Ds^MSgIIWf3QE0'5MKI#9Uj^SW<W85a*)d&/dIiMK_qUe]2o-[7!ZmU"g>DqYIENs[Y7IIO+*XS`:9Q]$sq7E^)GFjo8b]<*Ij+@%s:10's_DXHsDTTkss==gnus-%Q)$7/4I-P.W#!<`H@&pJC9atInRiNI#.:nHaHSbl#;h6U6IdbjWe=6<b.W/0:#7>\)lfOn^eL,(2C51*o30^P__5#^h5N,TCjRP\03QEj(8GCp3QXJIL#Rmo^R8"Z2XuNcnatJ!!`H,o%Mbr~>endstream
+endobj
+50 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1556
+>>
+stream
+Gb"/&=`<=Y&:XAW(_g(;=Z?g]h$*Kq?,T$eFGhDNoYl>H9=1fh=!T9Kr;-u'_aj&-"U](XYROg43;3jE,8j>U1@lT!!5D4d@`!Y8QnEqM`.@.^>YR^a,N:bCq&U*&qi8jME1>Op%<pDK%PORsC_(=e12u'2E8NOZ'^eJ^aO!JR,j6Kd*hpFMLi#?N$j(=Y:ouPZlg-s3*,Wg5'!!LmQGpNMC6B>c^kb]5bUcN"GL#tDG@kK,%aeGe<Ni5u3+6uTJNo7Rb+_f,),),[qGD%c;W2YWpeEds.`G!]B3W<`kl/REJo1hO1\<F.",n/$ITXZkP(OC*<'hlU"]:_Q(_dLK0I4l_B8W];Z'cEd`8rmriWV5!6OtC4$n1WS+V&?%C>+4fn8M*[14ojXbTQ<7Ql-q>BIbXNJL7*S=neT/[KtIRk=<T`+(QG-Yoa>S^R1-g9/Gk\Y]DV#,V20?W!Q+d1K-9_UmVa)e&Mn6]Khs]_aTsQdP)MY:.!620AO`6reRURE\TlCoPeO*hgg>*7Y;7$VD22:Y?sIhJ,SD#T<\!YAWsm`>tZ0gg9I^&e$YTPdBkcW0sS?:>lp^Ki7M0(2Kt]'#]9dcf9$)L<R31pbA1])M['[H(m[`Ca.O'!_>FF#)8"bTYK00/=sn/a=re4G(0)[qZ:-QbB.8a_.=6"1(JfA\Za2A3H'C4lS<m7G/9?qDg7IQbf;gV;6=sjl280kOgQ_Eg9?_jS5jI=Ka1-5\R(7N)^Ib*S-P3gkQU+[Xf=J&!RH\H"n@PV?j5MB"\8=X1$>@=kU'SrBaH323dA,QaD1lo\f;bc[%!e$gA5u!ZVm!E_nt&(^JWtB@[3k,fl]"#5TO?SIePphmZVe0ug$t(,(/3<mEh1rAWR:40;.\5P=:2Ie\U%$9A<FSIo&;V+4WN99fRc8&_'JMlCBfB-M.5*&kI=35>lP&'Enkun_Kl1&J9X6eY]g3[ds]+WFus@V9\6^l^^52eV^'5_jQfqr-#erOf@B*aDiN$9RBg.Ei1dJ"mnGL\aQn34clTHI1@-r'He5bU(9*mJln2q(CVeb+^%K!9gA8/;2=6XUD,#,IVI^U/FRfq-ppXb&^X7rN`&T`ZOS<L3,OZ<e_k0][^tEKc(qJD7*J_Gt1Hn(b+UIbNMbnMIckD'N#d&uoM3:;j-L,`fB_"-J)bB@CA;b**:]cbqEd;_U[/n,Rg;u=2<)VfM!-eBF/aF;kLA,ptN#q:3gYd1e(>STVT_(;IjlZs]Zl19<;_s)f]l67V0#Y_$]RYj!r+6q/Tug7*)*+9,=XtBiY@+[-l\(?IK_uDodaMWM#9dBBlRmQOa:gnc<RFc%9,2"N*Om-@7?YqP;3jefg:L5U'I#'VUT8Q#f-66Z@fK.0,r<3#M=ga^kX)r)3YD0r8LmrfZZH^_a&"Yh!9[0OD#BoUHShPb]0bt/P@t)!;FG;Z*9\)%Ylob'ohnbM97;k.U]nX+Ii20<!Pq`X[50_]K3I9&$;Ub8h8XdMGk4[rU-37Z]Cu.?0@kAI1ANYN0bbu84ot/6"McWr60SBb0_u1=^+@S~>endstream
 endobj
 xref
-0 31
+0 51
 0000000000 65535 f 
-0000000009 00000 n 
-0000000106 00000 n 
-0000000208 00000 n 
-0000005114 00000 n 
-0000010244 00000 n 
-0000015137 00000 n 
-0000020125 00000 n 
-0000025073 00000 n 
-0000030126 00000 n 
-0000035178 00000 n 
-0000040073 00000 n 
-0000044718 00000 n 
-0000049686 00000 n 
-0000054806 00000 n 
-0000059904 00000 n 
-0000062821 00000 n 
-0000062961 00000 n 
-0000063101 00000 n 
-0000063241 00000 n 
-0000063381 00000 n 
-0000063521 00000 n 
-0000063661 00000 n 
-0000063801 00000 n 
-0000063942 00000 n 
-0000064083 00000 n 
-0000064224 00000 n 
-0000064365 00000 n 
-0000064506 00000 n 
-0000064647 00000 n 
-0000064791 00000 n 
+0000000061 00000 n 
+0000000122 00000 n 
+0000000229 00000 n 
+0000000341 00000 n 
+0000000451 00000 n 
+0000000556 00000 n 
+0000000761 00000 n 
+0000000966 00000 n 
+0000001171 00000 n 
+0000001376 00000 n 
+0000001582 00000 n 
+0000001788 00000 n 
+0000001994 00000 n 
+0000002200 00000 n 
+0000002406 00000 n 
+0000002612 00000 n 
+0000002818 00000 n 
+0000003024 00000 n 
+0000003230 00000 n 
+0000003436 00000 n 
+0000003642 00000 n 
+0000003848 00000 n 
+0000004054 00000 n 
+0000004260 00000 n 
+0000004466 00000 n 
+0000004672 00000 n 
+0000004878 00000 n 
+0000004948 00000 n 
+0000005264 00000 n 
+0000005468 00000 n 
+0000008859 00000 n 
+0000011880 00000 n 
+0000014852 00000 n 
+0000017529 00000 n 
+0000020333 00000 n 
+0000023195 00000 n 
+0000025766 00000 n 
+0000028257 00000 n 
+0000030655 00000 n 
+0000033488 00000 n 
+0000036217 00000 n 
+0000038916 00000 n 
+0000041768 00000 n 
+0000044547 00000 n 
+0000046886 00000 n 
+0000049573 00000 n 
+0000052539 00000 n 
+0000055375 00000 n 
+0000058542 00000 n 
+0000061551 00000 n 
 trailer
-<< /Size 31 /Root 30 0 R >>
+<<
+/ID 
+[<6ad9378b2cfc8e6b7389718c8049337d><6ad9378b2cfc8e6b7389718c8049337d>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 28 0 R
+/Root 27 0 R
+/Size 51
+>>
 startxref
-64842
+63199
 %%EOF
